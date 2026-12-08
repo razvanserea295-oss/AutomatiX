@@ -82,8 +82,7 @@ function compareCreated(a: SalesLead, b: SalesLead): number {
   return (a.created_at || '').localeCompare(b.created_at || '') || a.id - b.id;
 }
 
-export default function SalesHubPage({ user }: { user: User | null }) {
-  const isManagerOrAdmin = ['admin', 'manager'].includes((user?.role_name || '').toLowerCase());
+export default function SalesHubPage({ user: _user }: { user: User | null }) {
   const isViewer = useViewerMode('sales-hub');
   const money = useMoney();
   const [, setLocation] = useLocation();
@@ -131,22 +130,21 @@ export default function SalesHubPage({ user }: { user: User | null }) {
     [leads],
   );
 
-  // Sorting is a pure view preference, so every role that can open the hub gets
-  // it (sales users included). Only the per-user filter/sort stays manager-only:
-  // non-managers only ever see their own leads, so it would be a no-op for them.
-  const effectiveSort: SortKey = sortBy === 'user' && !isManagerOrAdmin ? '' : sortBy;
+  // Filtering and sorting are pure view preferences over the leads the server
+  // already returned for this user, so every role that can open the hub gets
+  // them. Which leads a user may see is decided server-side, not here.
   const displayedLeads = useMemo(() => {
     let list = leads;
-    if (isManagerOrAdmin && creatorFilter) list = list.filter(l => (l.created_by_name || '') === creatorFilter);
-    if (effectiveSort) {
+    if (creatorFilter) list = list.filter(l => (l.created_by_name || '') === creatorFilter);
+    if (sortBy) {
       const copy = [...list];
-      if (effectiveSort === 'user') copy.sort((a, b) => (a.created_by_name || '').localeCompare(b.created_by_name || '', 'ro') || compareCreated(b, a));
-      else if (effectiveSort === 'newest') copy.sort((a, b) => compareCreated(b, a));
-      else if (effectiveSort === 'oldest') copy.sort(compareCreated);
+      if (sortBy === 'user') copy.sort((a, b) => (a.created_by_name || '').localeCompare(b.created_by_name || '', 'ro') || compareCreated(b, a));
+      else if (sortBy === 'newest') copy.sort((a, b) => compareCreated(b, a));
+      else if (sortBy === 'oldest') copy.sort(compareCreated);
       list = copy;
     }
     return list;
-  }, [leads, isManagerOrAdmin, creatorFilter, effectiveSort]);
+  }, [leads, creatorFilter, sortBy]);
 
   // Bucket leads by status for the board.
   const byStatus = useMemo(() => {
@@ -259,17 +257,15 @@ export default function SalesHubPage({ user }: { user: User | null }) {
 
       {tab === 'pipeline' && leads.length > 0 && (
         <>
-          {isManagerOrAdmin && (
-            <select value={creatorFilter} onChange={e => setCreatorFilter(e.target.value)} className={filterSelectCls(creatorFilter !== '')} aria-label="Filtru utilizator">
-              <option value="">Toți utilizatorii</option>
-              {creators.map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
-          )}
-          <select value={effectiveSort} onChange={e => setSortBy(e.target.value as SortKey)} className={filterSelectCls(effectiveSort !== '')} aria-label="Sortare lead-uri">
+          <select value={creatorFilter} onChange={e => setCreatorFilter(e.target.value)} className={filterSelectCls(creatorFilter !== '')} aria-label="Filtru utilizator">
+            <option value="">Toți utilizatorii</option>
+            {creators.map(c => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <select value={sortBy} onChange={e => setSortBy(e.target.value as SortKey)} className={filterSelectCls(sortBy !== '')} aria-label="Sortare lead-uri">
             <option value="">Sortare: ultima actualizare</option>
             <option value="newest">Data adăugării — cele mai noi</option>
             <option value="oldest">Data adăugării — cele mai vechi</option>
-            {isManagerOrAdmin && <option value="user">După utilizator</option>}
+            <option value="user">După utilizator</option>
           </select>
         </>
       )}
