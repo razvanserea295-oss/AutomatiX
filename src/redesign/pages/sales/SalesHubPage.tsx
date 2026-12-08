@@ -65,6 +65,23 @@ function staleInfo(lead: SalesLead): { stale: boolean; days: number | null } {
 
 type Tab = 'pipeline' | 'executie';
 
+type SortKey = '' | 'newest' | 'oldest' | 'user';
+const SORT_KEYS: readonly SortKey[] = ['', 'newest', 'oldest', 'user'];
+const SORT_STORAGE_KEY = 'promix:sales-hub:sort';
+
+function readStoredSort(): SortKey {
+  try {
+    const v = localStorage.getItem(SORT_STORAGE_KEY) as SortKey | null;
+    return v && SORT_KEYS.includes(v) ? v : '';
+  } catch { return ''; }
+}
+
+// Oldest first. created_at is a SQLite "YYYY-MM-DD HH:MM:SS" string, so a plain
+// string compare is chronological; the id breaks ties within the same second.
+function compareCreated(a: SalesLead, b: SalesLead): number {
+  return (a.created_at || '').localeCompare(b.created_at || '') || a.id - b.id;
+}
+
 export default function SalesHubPage({ user }: { user: User | null }) {
   const isManagerOrAdmin = ['admin', 'manager'].includes((user?.role_name || '').toLowerCase());
   const isViewer = useViewerMode('sales-hub');
@@ -85,7 +102,10 @@ export default function SalesHubPage({ user }: { user: User | null }) {
 
   const [tab, setTab] = useState<Tab>('pipeline');
   const [creatorFilter, setCreatorFilter] = useState('');
-  const [sortBy, setSortBy] = useState('');
+  const [sortBy, setSortBy] = useState<SortKey>(readStoredSort);
+  useEffect(() => {
+    try { localStorage.setItem(SORT_STORAGE_KEY, sortBy); } catch { /* ignore */ }
+  }, [sortBy]);
 
   const { isOpen, openModal, closeModal } = useFormModal();
 
@@ -111,18 +131,22 @@ export default function SalesHubPage({ user }: { user: User | null }) {
     [leads],
   );
 
+  // Sorting is a pure view preference, so every role that can open the hub gets
+  // it (sales users included). Only the per-user filter/sort stays manager-only:
+  // non-managers only ever see their own leads, so it would be a no-op for them.
+  const effectiveSort: SortKey = sortBy === 'user' && !isManagerOrAdmin ? '' : sortBy;
   const displayedLeads = useMemo(() => {
     let list = leads;
     if (isManagerOrAdmin && creatorFilter) list = list.filter(l => (l.created_by_name || '') === creatorFilter);
-    if (isManagerOrAdmin && sortBy) {
+    if (effectiveSort) {
       const copy = [...list];
-      if (sortBy === 'user') copy.sort((a, b) => (a.created_by_name || '').localeCompare(b.created_by_name || '', 'ro') || b.created_at.localeCompare(a.created_at));
-      else if (sortBy === 'newest') copy.sort((a, b) => b.created_at.localeCompare(a.created_at));
-      else if (sortBy === 'oldest') copy.sort((a, b) => a.created_at.localeCompare(b.created_at));
+      if (effectiveSort === 'user') copy.sort((a, b) => (a.created_by_name || '').localeCompare(b.created_by_name || '', 'ro') || compareCreated(b, a));
+      else if (effectiveSort === 'newest') copy.sort((a, b) => compareCreated(b, a));
+      else if (effectiveSort === 'oldest') copy.sort(compareCreated);
       list = copy;
     }
     return list;
-  }, [leads, isManagerOrAdmin, creatorFilter, sortBy]);
+  }, [leads, isManagerOrAdmin, creatorFilter, effectiveSort]);
 
   // Bucket leads by status for the board.
   const byStatus = useMemo(() => {
@@ -233,17 +257,19 @@ export default function SalesHubPage({ user }: { user: User | null }) {
         </button>
       </div>
 
-      {tab === 'pipeline' && isManagerOrAdmin && leads.length > 0 && (
+      {tab === 'pipeline' && leads.length > 0 && (
         <>
-          <select value={creatorFilter} onChange={e => setCreatorFilter(e.target.value)} className={filterSelectCls(creatorFilter !== '')}>
-            <option value="">Toți utilizatorii</option>
-            {creators.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-          <select value={sortBy} onChange={e => setSortBy(e.target.value)} className={filterSelectCls(sortBy !== '')}>
-            <option value="">Sortare: implicită</option>
-            <option value="user">După utilizator</option>
-            <option value="newest">Cele mai noi</option>
-            <option value="oldest">Cele mai vechi</option>
+          {isManagerOrAdmin && (
+            <select value={creatorFilter} onChange={e => setCreatorFilter(e.target.value)} className={filterSelectCls(creatorFilter !== '')} aria-label="Filtru utilizator">
+              <option value="">Toți utilizatorii</option>
+              {creators.map(c => <option key={c} value={c}>{c}</option>)}
+            </select>
+          )}
+          <select value={effectiveSort} onChange={e => setSortBy(e.target.value as SortKey)} className={filterSelectCls(effectiveSort !== '')} aria-label="Sortare lead-uri">
+            <option value="">Sortare: ultima actualizare</option>
+            <option value="newest">Data adăugării — cele mai noi</option>
+            <option value="oldest">Data adăugării — cele mai vechi</option>
+            {isManagerOrAdmin && <option value="user">După utilizator</option>}
           </select>
         </>
       )}
@@ -522,6 +548,11 @@ function LeadCard({
         {lead.location && <span className="inline-flex min-w-0 max-w-full items-center gap-1"><MapPin className="h-3 w-3 shrink-0" /><span className="truncate">{lead.location}</span></span>}
         {lead.contact_phone && <span className="inline-flex min-w-0 max-w-full items-center gap-1"><Phone className="h-3 w-3 shrink-0" /><span className="truncate">{lead.contact_phone}</span></span>}
         {lead.recent_notes.length > 0 && <span className="inline-flex items-center gap-1"><MessageSquare className="h-3 w-3 shrink-0" />{lead.recent_notes.length}</span>}
+        {lead.created_at && (
+          <span className="inline-flex items-center gap-1 tabular-nums" title="Data adăugării">
+            <CalendarClock className="h-3 w-3 shrink-0" />{formatDateRo(lead.created_at)}
+          </span>
+        )}
         {stale && (
           <span className="ml-auto inline-flex shrink-0 items-center gap-1 font-medium text-status-red" title={`Fără update de ${days} zile`}>
             <Clock className="h-3 w-3 shrink-0" />{days}z
