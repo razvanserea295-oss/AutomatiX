@@ -32,7 +32,10 @@ function renderSpecs() {
     const dd = document.createElement('dd');
     dd.append(val(spec.value));
     if (!spec.verified) { dd.append(tbcTag()); if (spec.note) dd.title = spec.note; }
-    dl.append(dt, dd);
+    const row = document.createElement('div');
+    row.className = 'spec';
+    row.append(dt, dd);
+    dl.append(row);
   }
   // hero stat tiles tied to a spec
   $$('[data-spec-stat]').forEach(li => {
@@ -100,7 +103,7 @@ function renderMaterials() {
       if (i === 1) td.className = 'thk-list';
       if (i === 4) { const s = document.createElement('span'); s.className = chart ? 'q-ok' : 'q-req'; s.textContent = c; td.append(s); }
       else td.textContent = c;
-      if (i === 0) { const sm = document.createElement('div'); sm.className = 'muted'; sm.style.fontWeight = '400'; sm.style.fontSize = '13px'; sm.textContent = t(`mat.${key}.sub`); td.append(sm); }
+      if (i === 0) { const sm = document.createElement('div'); sm.className = 'mat-sub'; sm.textContent = t(`mat.${key}.sub`); td.append(sm); }
       tr.append(td);
     });
     tbody.append(tr);
@@ -139,6 +142,7 @@ function renderContact() {
     li.innerHTML = `<svg class="ic"><use href="#i-${ic}"/></svg>`;
     const box = document.createElement('div');
     const sm = document.createElement('small');
+    sm.className = 'visually-hidden';
     sm.textContent = t(label);
     box.append(sm);
     if (missing) { const s = document.createElement('span'); s.className = 'placeholder'; s.textContent = t('contact.todo'); box.append(s); }
@@ -157,7 +161,7 @@ function renderContact() {
     [c.address, c.city, c.country].filter(Boolean).join(', '),
   ].filter(Boolean);
   for (const l of lines) { const d = document.createElement('div'); d.textContent = l; f.append(d); }
-  if (!c.legalName && draft) { const d = document.createElement('div'); d.className = 'placeholder'; d.style.color = 'var(--amber)'; d.textContent = `${t('legal.cui')} / ${t('legal.reg')} — ${t('contact.todo')}`; f.prepend(d); }
+  if (!c.legalName && draft) { const d = document.createElement('div'); d.className = 'placeholder'; d.textContent = `${t('legal.cui')} / ${t('legal.reg')} — ${t('contact.todo')}`; f.prepend(d); }
 }
 
 /* ---------------- decorative part drawings ---------------- */

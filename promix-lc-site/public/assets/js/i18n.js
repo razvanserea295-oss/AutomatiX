@@ -5,7 +5,7 @@
  */
 export const EN = {
   'a11y.skip': 'Skip to content',
-  'nav.machine': 'Machine', 'nav.services': 'Services', 'nav.materials': 'Materials', 'nav.process': 'Process', 'nav.contact': 'Contact', 'nav.cta': 'Get a price',
+  'nav.home': 'Home', 'nav.machine': 'Machine', 'nav.services': 'Services', 'nav.materials': 'Materials', 'nav.process': 'Process', 'nav.contact': 'Contact', 'nav.cta': 'Get a price',
 
   'hero.eyebrow': 'Fiber laser',
   'hero.t1': 'Precision laser cutting.',
@@ -20,6 +20,7 @@ export const EN = {
   'hero.visual_caption': 'Illustration: real cutting order — inner contours first, outer contour last.',
   'hud.program': 'PROGRAM', 'hud.contour': 'CONTOUR', 'hud.cut': 'CUT',
 
+  'stats.label': 'Capabilities',
   'stats.carbon': 'carbon steel, maximum thickness*',
   'stats.stainless': 'stainless steel, maximum thickness*',
   'stats.gas': 'dedicated assist gas for each material',
@@ -36,7 +37,7 @@ export const EN = {
   'machine.specs': 'Specifications',
   'machine.specs_note': 'We only publish specifications verified on the machine nameplate and in the technical documentation.',
 
-  'services.kicker': 'Services',
+  'services.kicker': 'Our services',
   'services.title': 'From a single part to series production.',
   'services.lead': 'We work with our own material or with material you supply — exactly to your technical drawing.',
   'services.carbon_t': 'Carbon steel laser cutting',
@@ -122,6 +123,7 @@ export const EN = {
   'contact.cta': 'Request a quote',
 
   'footer.tag': 'Industrial laser cutting · carbon steel · stainless steel · custom components',
+  'footer.nav': 'Navigation', 'footer.services': 'Services', 'footer.contact': 'Contact', 'footer.rights': 'All rights reserved.',
   'footer.ref': 'Reference technical data: HSG process charts, v25.03 V2.0.',
   'draft.pill': 'Preview — items marked “to confirm” are hidden when published.',
 };

@@ -3,7 +3,11 @@
 Public website for **Promix LC** (laser cutting): company and machine presentation, services and materials, plus an online order flow. The customer uploads CAD files, builds a BOM, sees an instant estimated price and sends the order.
 
 - Romanian first, English toggle (RO/EN)
-- Dark-green industrial design; the logo is derived from the Promix gear mark in `src/assets/images/promix-logo.png`
+- Layout follows the Promix Precast site (cofraje-prefabricate-beton.ro): white header with a diagonal brand
+  panel, dark hero, brand-colour stats and CTA bands, light sections, anthracite four-column footer.
+  Brand colour is deep green (`--brand*` variables at the top of `assets/css/site.css`; change them to
+  re-colour the whole site). The logo is the Promix gear split by a laser cut, drawn in the Precast style.
+  No Precast photos or texts are used.
 - Plain HTML/CSS/JS with no build step; zero-framework Node server
 - Separate from the AutomatiX desktop app: nothing outside this folder is used or changed
 
@@ -176,8 +180,9 @@ public/assets/js/
   dxf.js, geometry.js      DXF parser + contour analysis (shared browser/server)
   configurator.js          upload / BOM / estimate / order UI
   app.js, hero.js, i18n.js page rendering, hero animation, RO/EN
-public/assets/img/         logo (dark + light), mark, favicon (text converted to outlines)
-public/assets/fonts/       Barlow, Barlow Condensed, JetBrains Mono (SIL OFL, licences included)
+public/assets/img/         logo for the green header panel, the dark footer and white pages; mark; favicon
+                           (text converted to outlines, so no font is needed to render them)
+public/assets/fonts/       Montserrat (headings) and Inter (text), self-hosted (SIL OFL, licences included)
 public/samples/            two example DXF parts for the "try a sample" button
 test/                      node:test suites + DXF fixtures
 ```
