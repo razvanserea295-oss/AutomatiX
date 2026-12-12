@@ -1,11 +1,11 @@
 /**
  * Page bootstrap: language, config-driven sections (specs, materials, contact),
- * navigation, scroll reveals, hero animation and the configurator.
+ * navigation, scroll reveals, workshop video/photos and the configurator.
  */
 import { SITE } from './site-config.js';
 import { CUT_PARAMS, thicknessesFor } from './cut-params.js';
 import { applyLang, initialLang, t, getLang, onLangChange } from './i18n.js';
-import { startHero } from './hero.js';
+import { initMedia } from './media.js';
 import { initConfigurator } from './configurator.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -238,4 +238,4 @@ initConfigurator();
 applyLang(initialLang());
 renderAll();
 initReveal();
-startHero();
+initMedia();

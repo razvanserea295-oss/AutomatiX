@@ -8,6 +8,9 @@ Public website for **Promix LC** (laser cutting): company and machine presentati
   Brand colour is deep green (`--brand*` variables at the top of `assets/css/site.css`; change them to
   re-colour the whole site). The logo is the Promix gear split by a laser cut, drawn in the Precast style.
   No Precast photos or texts are used.
+- Real footage of the HSG G6025X PRO: a muted background loop in the hero (pause button; not loaded for
+  visitors who ask for reduced motion or data saving), a 40-second showreel and a photo gallery with a
+  lightbox in the *Din atelier* section, and a real photo of the machine in *Mașina*. See *Photos and video*.
 - Plain HTML/CSS/JS with no build step; zero-framework Node server
 - Separate from the AutomatiX desktop app: nothing outside this folder is used or changed
 
@@ -150,6 +153,22 @@ Edit these files only. No code changes are needed.
 
 The site shows **selling prices only**. It contains no production costs, supplier prices, margins, salaries or internal dashboards, and none should be added. Internal ERP features such as quotation approval, production planning and costing are out of scope for this site.
 
+## Photos and video
+
+Everything in `public/assets/media/` is built from the original phone photos and clips, which are **not** in
+the repo (they are large and carry the phone's GPS location). Audio is dropped and all camera metadata is
+stripped; `test/page.test.mjs` fails if any published file still carries it.
+
+```bash
+# originals in one folder, found by the number in their name (IMG_23501.mp4, 23508.jpg, ...)
+tools/make-media.sh  /path/to/originals /tmp/media-work tools/media/endcard.jpg   # hero-loop.mp4, showreel.mp4
+python3 tools/make-photos.py /path/to/originals /tmp/media-work                   # WebP photos, posters, og image
+```
+
+The shots, cuts and crops are listed at the top of both scripts; change them there and re-run.
+`tools/media/endcard.jpg` is the showreel's last frame (logo + address).
+To add more photos, put them in `public/assets/media/` and copy one of the `.shot` links in `#workshop`.
+
 ## DXF analysis — limits
 
 The DXF parser (`public/assets/js/dxf.js`, `geometry.js`) is pure JS. The browser and the server run the same code.
@@ -179,10 +198,12 @@ public/assets/js/
   pricing.js               pricing engine (shared browser/server)
   dxf.js, geometry.js      DXF parser + contour analysis (shared browser/server)
   configurator.js          upload / BOM / estimate / order UI
-  app.js, hero.js, i18n.js page rendering, hero animation, RO/EN
+  app.js, media.js, i18n.js page rendering, hero video / showreel / gallery lightbox, RO/EN
+public/assets/media/       edited photos (WebP), hero loop + showreel (MP4, muted), posters, og image
 public/assets/img/         logo for the green header panel, the dark footer and white pages; mark; favicon
                            (text converted to outlines, so no font is needed to render them)
 public/assets/fonts/       Montserrat (headings) and Inter (text), self-hosted (SIL OFL, licences included)
 public/samples/            two example DXF parts for the "try a sample" button
 test/                      node:test suites + DXF fixtures
+tools/                     logo generator, photo/video build scripts (make-photos.py, make-media.sh)
 ```

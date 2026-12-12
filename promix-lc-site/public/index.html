@@ -9,6 +9,12 @@
   <meta property="og:title" content="Promix LC — Tăiere laser de precizie. Performanță industrială.">
   <meta property="og:description" content="Debitare laser fiber industrială pentru oțel carbon, oțel inoxidabil și componente metalice la comandă.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://laser.automatix.online/">
+  <meta property="og:image" content="https://laser.automatix.online/assets/media/og-promix-lc.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capul laser HSG al mașinii Promix LC în timpul tăierii">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,6 +55,11 @@
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
   <symbol id="i-gas" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="15" rx="3"/><path d="M10 6V3h4v3M10 11h4"/></symbol>
 </svg>
 
@@ -80,7 +91,11 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="/assets/media/hero-poster.webp" tabindex="-1">
+      <source src="/assets/media/hero-loop.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker kicker-light">HSG G6025X PRO · <span data-i18n="hero.eyebrow">Laser fiber</span></p>
@@ -91,7 +106,7 @@
       <p class="lead" data-i18n="hero.sub">Debitare laser fiber industrială pentru oțel carbon, oțel inoxidabil și componente metalice la comandă.</p>
       <div class="cta-row">
         <a href="#configurator" class="btn btn-primary btn-lg"><span data-i18n="hero.cta1">Încarcă DXF și vezi prețul</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a href="#machine" class="btn btn-outline-light btn-lg"><span data-i18n="hero.cta2">Capabilitățile noastre</span></a>
+        <a href="#workshop" class="btn btn-outline-light btn-lg"><svg class="ic ic-lead"><use href="#i-play"/></svg><span data-i18n="hero.cta2">Vezi mașina în lucru</span></a>
       </div>
       <ul class="trust">
         <li><svg class="ic"><use href="#i-bolt"/></svg><span data-i18n="hero.trust1">Preț estimativ instant din DXF</span></li>
@@ -99,40 +114,12 @@
         <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="hero.trust3">Ofertă confirmată de un specialist</span></li>
       </ul>
     </div>
-
-    <figure class="hero-visual" aria-label="Animație: capul laser decupează o piesă dintr-o tablă" data-i18n-attr="aria-label:hero.visual_label">
-      <div class="hud hud-top">
-        <span><b data-i18n="hud.program">PROGRAM</b> <em id="hudPart">FLANȘĂ</em></span>
-        <span><b>MAT</b> <em id="hudMat">S235 · 10 mm</em></span>
-        <span><b>GAS</b> <em id="hudGas">O₂</em></span>
-      </div>
-      <div class="plate">
-        <svg id="heroSvg" viewBox="0 0 480 340" role="presentation">
-          <defs>
-            <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#5D6762"/><stop offset=".45" stop-color="#47504B"/><stop offset="1" stop-color="#565F5A"/>
-            </linearGradient>
-            <pattern id="brushed" width="6" height="340" patternUnits="userSpaceOnUse">
-              <rect width="6" height="340" fill="transparent"/><path d="M0 0v340" stroke="#ffffff" stroke-opacity=".05"/><path d="M3 0v340" stroke="#000000" stroke-opacity=".05"/>
-            </pattern>
-            <radialGradient id="headGlow"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#C9FFE0"/><stop offset=".6" stop-color="#2DB872" stop-opacity=".55"/><stop offset="1" stop-color="#2DB872" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect x="10" y="10" width="460" height="320" rx="3" fill="url(#plateGrad)"/>
-          <rect x="10" y="10" width="460" height="320" rx="3" fill="url(#brushed)"/>
-          <g id="heroCuts"></g>
-          <path id="heroRapid" d="" fill="none" stroke="#5ED898" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 5"/>
-          <circle id="heroHead" r="14" fill="url(#headGlow)" cx="-50" cy="-50"/>
-        </svg>
-        <canvas id="sparks" aria-hidden="true"></canvas>
-        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      </div>
-      <div class="hud hud-bottom">
-        <span><b>V</b> <em id="hudSpeed">2.0 m/min</em></span>
-        <span><b data-i18n="hud.contour">CONTUR</b> <em id="hudContour">1/9</em></span>
-        <span><b data-i18n="hud.cut">TĂIAT</b> <em id="hudLen">0 mm</em></span>
-      </div>
-      <figcaption class="visually-hidden" data-i18n="hero.visual_caption">Ilustrație: ordinea reală de tăiere — întâi conturele interioare, apoi conturul exterior.</figcaption>
-    </figure>
+  </div>
+  <div class="wrap hero-foot">
+    <p class="hero-tag"><span class="rec" aria-hidden="true"></span><span data-i18n="hero.tag">Imagini reale din atelierul Promix LC</span></p>
+    <button class="hero-pause" id="heroPause" type="button" hidden aria-pressed="false" aria-label="Oprește clipul de fundal" data-i18n-attr="aria-label:hero.pause">
+      <svg class="ic ic-pause"><use href="#i-pause"/></svg><svg class="ic ic-play"><use href="#i-play"/></svg>
+    </button>
   </div>
 </section>
 
@@ -161,37 +148,61 @@
         <p class="about-note" data-i18n="machine.specs_note">Publicăm doar specificații verificate pe plăcuța mașinii și în documentația tehnică.</p>
         <a href="#configurator" class="btn btn-primary btn-lg"><span data-i18n="nav.cta">Calculează prețul</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
-      <figure class="machine-art reveal" aria-hidden="true">
-        <svg viewBox="0 0 560 360" class="schematic">
-          <g fill="none" stroke="#3B4C43" stroke-width="1.2">
-            <rect x="20" y="40" width="330" height="250" rx="6"/>
-            <rect x="34" y="56" width="302" height="218" rx="3" stroke="#2DB872" stroke-opacity=".6"/>
-            <rect x="350" y="70" width="190" height="96" rx="3"/>
-            <rect x="350" y="174" width="190" height="96" rx="3"/>
-            <path d="M34 120h302M34 200h302" stroke-dasharray="2 6"/>
-            <rect x="140" y="56" width="26" height="218" fill="#121915" stroke="#5E6B65"/>
-            <rect x="143" y="150" width="20" height="26" rx="3" fill="#1B8A58" stroke="#5ED898"/>
-            <path d="M366 86h158M366 190h158" stroke-dasharray="4 4"/>
-            <path d="M20 310h330M20 306v8M350 306v8M560 70" />
-          </g>
-          <g class="pulse"><circle cx="153" cy="163" r="5" fill="#C9FFE0"/></g>
-          <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#8E9B95" letter-spacing="1.5">
-            <text x="34" y="30" data-i18n="machine.svg_cabin">ZONĂ DE TĂIERE ÎNCHISĂ</text>
-            <text x="366" y="120" data-i18n="machine.svg_a">MASA A · ÎNCĂRCARE</text>
-            <text x="366" y="224" data-i18n="machine.svg_b">MASA B · ÎN LUCRU</text>
-            <text x="174" y="167" data-i18n="machine.svg_gantry">PORTAL + CAP LASER</text>
-            <text x="185" y="330" text-anchor="middle" data-i18n="machine.svg_scheme">SCHEMĂ ILUSTRATIVĂ — NU LA SCARĂ</text>
-          </g>
-        </svg>
-        <div class="photo-slot" data-draft-only>
-          <svg class="ic"><use href="#i-alert"/></svg>
-          <span data-i18n="machine.photo_slot">Loc pentru fotografii reale ale mașinii și ale halei de producție (de adăugat în /assets/img/).</span>
-        </div>
+      <figure class="machine-photo reveal">
+        <img src="/assets/media/machine-front-720.webp" srcset="/assets/media/machine-front-720.webp 720w, /assets/media/machine-front-1440.webp 1440w" sizes="(max-width: 960px) calc(100vw - 36px), 640px" width="720" height="540" loading="lazy" decoding="async"
+             alt="Mașina HSG G6025X PRO: cabina de tăiere închisă și postul de comandă cu ecrane" data-i18n-attr="alt:machine.photo_alt">
+        <figcaption><span class="cap-dot" aria-hidden="true"></span><span data-i18n="machine.photo_cap">HSG G6025X PRO în atelierul Promix LC — cabină închisă, post de comandă cu monitorizare video.</span></figcaption>
       </figure>
     </div>
     <div class="spec-card reveal">
       <h3 data-i18n="machine.specs">Specificații</h3>
       <dl class="specs" id="specList"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKSHOP (video + photos) ============ -->
+<section class="section section-dark" id="workshop">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker kicker-light" data-i18n="workshop.kicker">Din atelier</p>
+      <h2 data-i18n="workshop.title">Mașina noastră, în lucru.</h2>
+      <p class="section-lead" data-i18n="workshop.lead">Imagini filmate la Promix LC: cabina de tăiere, masa de schimb și capul laser HSG în timpul tăierii.</p>
+    </header>
+    <figure class="reel reveal">
+      <div class="reel-frame">
+        <video id="showreel" controls playsinline preload="none" poster="/assets/media/showreel-poster.webp" width="1280" height="720" aria-label="Film de prezentare: mașina HSG G6025X PRO în lucru" data-i18n-attr="aria-label:workshop.video_label">
+          <source src="/assets/media/showreel.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption data-i18n="workshop.video_cap">Montaj de 40 de secunde din atelier · fără sonor</figcaption>
+    </figure>
+    <div class="gallery" id="gallery">
+      <a class="shot shot-tall" href="/assets/media/gallery-control-1100.webp" data-lightbox>
+        <img src="/assets/media/gallery-control-560.webp" srcset="/assets/media/gallery-control-560.webp 560w, /assets/media/gallery-control-1100.webp 1100w" sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 960px) 50vw, 420px" width="560" height="767" loading="lazy" decoding="async" alt="Postul de comandă: CNC HSG și monitorizare video a zonei de lucru" data-i18n-attr="alt:gallery.control">
+        <span class="shot-cap" aria-hidden="true" data-i18n="gallery.control">Postul de comandă: CNC HSG și monitorizare video a zonei de lucru</span>
+        <span class="shot-zoom" aria-hidden="true"><svg class="ic"><use href="#i-expand"/></svg></span>
+      </a>
+      <a class="shot" href="/assets/media/gallery-cutting-1600.webp" data-lightbox>
+        <img src="/assets/media/gallery-cutting-800.webp" srcset="/assets/media/gallery-cutting-800.webp 800w, /assets/media/gallery-cutting-1600.webp 1600w" sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 960px) 50vw, 420px" width="800" height="533" loading="lazy" decoding="async" alt="Capul laser HSG în timpul tăierii" data-i18n-attr="alt:gallery.cutting">
+        <span class="shot-cap" aria-hidden="true" data-i18n="gallery.cutting">Capul laser HSG în timpul tăierii</span>
+        <span class="shot-zoom" aria-hidden="true"><svg class="ic"><use href="#i-expand"/></svg></span>
+      </a>
+      <a class="shot" href="/assets/media/gallery-cabin-1600.webp" data-lightbox>
+        <img src="/assets/media/gallery-cabin-800.webp" srcset="/assets/media/gallery-cabin-800.webp 800w, /assets/media/gallery-cabin-1600.webp 1600w" sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 960px) 50vw, 420px" width="800" height="533" loading="lazy" decoding="async" alt="Zona de tăiere închisă, cu portalul deasupra mesei" data-i18n-attr="alt:gallery.cabin">
+        <span class="shot-cap" aria-hidden="true" data-i18n="gallery.cabin">Zona de tăiere închisă, cu portalul deasupra mesei</span>
+        <span class="shot-zoom" aria-hidden="true"><svg class="ic"><use href="#i-expand"/></svg></span>
+      </a>
+      <a class="shot" href="/assets/media/gallery-sparks-1600.webp" data-lightbox>
+        <img src="/assets/media/gallery-sparks-800.webp" srcset="/assets/media/gallery-sparks-800.webp 800w, /assets/media/gallery-sparks-1600.webp 1600w" sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 960px) 50vw, 420px" width="800" height="533" loading="lazy" decoding="async" alt="Tăiere în tablă, pe masa cu lamele" data-i18n-attr="alt:gallery.sparks">
+        <span class="shot-cap" aria-hidden="true" data-i18n="gallery.sparks">Tăiere în tablă, pe masa cu lamele</span>
+        <span class="shot-zoom" aria-hidden="true"><svg class="ic"><use href="#i-expand"/></svg></span>
+      </a>
+      <a class="shot" href="/assets/media/gallery-exchange-1600.webp" data-lightbox>
+        <img src="/assets/media/gallery-exchange-800.webp" srcset="/assets/media/gallery-exchange-800.webp 800w, /assets/media/gallery-exchange-1600.webp 1600w" sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 960px) 50vw, 420px" width="800" height="533" loading="lazy" decoding="async" alt="Masa de schimb și unitatea de filtrare a fumului" data-i18n-attr="alt:gallery.exchange">
+        <span class="shot-cap" aria-hidden="true" data-i18n="gallery.exchange">Masa de schimb și unitatea de filtrare a fumului</span>
+        <span class="shot-zoom" aria-hidden="true"><svg class="ic"><use href="#i-expand"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -489,6 +500,7 @@
       <h3 data-i18n="footer.nav">Navigare</h3>
       <a href="#top" data-i18n="nav.home">Acasă</a>
       <a href="#machine" data-i18n="nav.machine">Mașina</a>
+      <a href="#workshop" data-i18n="workshop.kicker">Din atelier</a>
       <a href="#materials" data-i18n="nav.materials">Materiale</a>
       <a href="#configurator" data-i18n="nav.cta">Calculează prețul</a>
       <a href="#process" data-i18n="nav.process">Proces</a>
@@ -512,6 +524,16 @@
     <span data-i18n="footer.ref">Date tehnice de referință: tabele de proces HSG, v25.03 V2.0.</span>
   </div>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Fotografie mărită" data-i18n-attr="aria-label:gallery.dialog">
+  <figure>
+    <img id="lightboxImg" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" id="lightboxClose" aria-label="Închide" data-i18n-attr="aria-label:gallery.close"><svg class="ic"><use href="#i-x"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" id="lightboxPrev" aria-label="Fotografia anterioară" data-i18n-attr="aria-label:gallery.prev"><svg class="ic"><use href="#i-chev-l"/></svg></button>
+  <button type="button" class="lb-btn lb-next" id="lightboxNext" aria-label="Fotografia următoare" data-i18n-attr="aria-label:gallery.next"><svg class="ic"><use href="#i-chev-r"/></svg></button>
+</dialog>
 
 <div class="draft-pill" id="draftPill" hidden>
   <svg class="ic"><use href="#i-alert"/></svg>

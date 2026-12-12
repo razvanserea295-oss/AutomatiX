@@ -10,7 +10,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createSiteServer } from '../server.mjs';
+import { createSiteServer, parseRange } from '../server.mjs';
 import { SITE } from '../public/assets/js/site-config.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -83,6 +83,45 @@ test('blocks path traversal and never serves server files or data', async () => 
 
 test('unknown extensions are not served', async () => {
   assert.equal((await fetch(`${base}/assets/js/pricing.js.bak`)).status, 404);
+});
+
+test('videos are served as video/mp4 with byte ranges (needed by Safari/iOS)', async () => {
+  const url = `${base}/assets/media/hero-loop.mp4`;
+  const full = await fetch(url);
+  assert.equal(full.status, 200);
+  assert.equal(full.headers.get('content-type'), 'video/mp4');
+  assert.equal(full.headers.get('accept-ranges'), 'bytes');
+  const size = Number(full.headers.get('content-length'));
+  const whole = Buffer.from(await full.arrayBuffer());
+  assert.equal(whole.length, size);
+
+  const part = await fetch(url, { headers: { Range: 'bytes=0-1' } });
+  assert.equal(part.status, 206);
+  assert.equal(part.headers.get('content-range'), `bytes 0-1/${size}`);
+  assert.deepEqual(Buffer.from(await part.arrayBuffer()), whole.subarray(0, 2));
+
+  const tail = await fetch(url, { headers: { Range: 'bytes=-10' } });
+  assert.equal(tail.status, 206);
+  assert.deepEqual(Buffer.from(await tail.arrayBuffer()), whole.subarray(size - 10));
+
+  const bad = await fetch(url, { headers: { Range: `bytes=${size}-` } });
+  assert.equal(bad.status, 416);
+  assert.equal(bad.headers.get('content-range'), `bytes */${size}`);
+  await bad.arrayBuffer();
+});
+
+test('parseRange', () => {
+  assert.equal(parseRange(undefined, 100), null);
+  assert.deepEqual(parseRange('bytes=10-19', 100), [10, 19]);
+  assert.deepEqual(parseRange('bytes=90-', 100), [90, 99]);
+  assert.deepEqual(parseRange('bytes=90-500', 100), [90, 99]);
+  assert.deepEqual(parseRange('bytes=-5', 100), [95, 99]);
+  assert.deepEqual(parseRange('bytes=-500', 100), [0, 99]);
+  assert.equal(parseRange('bytes=0-1,5-6', 100), null); // multi-range: whole file
+  assert.equal(parseRange('items=0-1', 100), null);
+  assert.equal(parseRange('bytes=100-', 100), 'invalid');
+  assert.equal(parseRange('bytes=20-10', 100), 'invalid');
+  assert.equal(parseRange('bytes=-0', 100), 'invalid');
 });
 
 test('GET /api/order is 405, non-multipart POST is 415', async () => {

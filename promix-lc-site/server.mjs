@@ -30,11 +30,11 @@ const MIME = {
   '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
   '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
-  '.webmanifest': 'application/manifest+json', '.dxf': 'application/dxf',
+  '.webmanifest': 'application/manifest+json', '.dxf': 'application/dxf', '.mp4': 'video/mp4', '.webm': 'video/webm',
 };
 
 const SECURITY_HEADERS = {
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
@@ -44,6 +44,27 @@ const SECURITY_HEADERS = {
 
 // While the site is a preview (demo tariffs, specs "to confirm"), keep it out of search engines.
 const ROBOTS_HEADERS = SITE.draftMode ? { 'X-Robots-Tag': 'noindex, nofollow' } : {};
+
+/**
+ * One `bytes=` range → [start, end] (inclusive), null when absent or not a single
+ * byte range (then the whole file is sent), 'invalid' when it can't be satisfied.
+ */
+export function parseRange(header, size) {
+  if (!header) return null;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(header).trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null;
+  let start; let end;
+  if (m[1] === '') { // suffix: the last N bytes
+    const n = Number(m[2]);
+    if (n === 0) return 'invalid';
+    start = Math.max(0, size - n); end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) return 'invalid';
+  return [start, end];
+}
 
 export function createSiteServer(opts = {}) {
   const env = { ...process.env, ...(opts.env || {}) };
@@ -106,16 +127,33 @@ export function createSiteServer(opts = {}) {
     const type = MIME[ext];
     if (!type) return notFound(res);
     const isHtml = ext === '.html';
+    const isMedia = rel.startsWith('/assets/media/');
     const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
     const headers = {
       ...SECURITY_HEADERS,
       ...ROBOTS_HEADERS,
       'Content-Type': type,
       'Content-Length': st.size,
-      'Cache-Control': isHtml ? 'no-cache' : ext === '.woff2' ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': isHtml ? 'no-cache'
+        : ext === '.woff2' ? 'public, max-age=31536000, immutable'
+        : isMedia ? 'public, max-age=86400' : 'public, max-age=3600',
       ETag: etag,
     };
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
+
+    // Byte ranges: Safari/iOS only plays <video> from servers that answer them.
+    const range = parseRange(req.headers.range, st.size);
+    if (range === 'invalid') {
+      res.writeHead(416, { ...SECURITY_HEADERS, 'Content-Range': `bytes */${st.size}` });
+      return res.end();
+    }
+    if (range) {
+      const [start, end] = range;
+      res.writeHead(206, { ...headers, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${st.size}` });
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(abs, { start, end }).pipe(res);
+    }
     res.writeHead(200, headers);
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(abs).pipe(res);
