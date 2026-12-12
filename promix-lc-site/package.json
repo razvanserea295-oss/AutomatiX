@@ -1,0 +1,16 @@
+{
+  "name": "promix-lc-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Promix LC — public website: presentation, CAD (DXF) upload, BOM, instant estimated pricing and order requests.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --watch --env-file-if-exists=.env server.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "optionalDependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

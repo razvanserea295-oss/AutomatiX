@@ -1,0 +1,196 @@
+/**
+ * HTTP-level tests for server.mjs: static serving + security headers,
+ * path traversal, and POST /api/order (validation, file signatures,
+ * honeypot, server-side re-pricing, storage permissions, rate limit).
+ */
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createSiteServer } from '../server.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const FLANGE = await fs.readFile(path.join(HERE, '..', 'public', 'samples', 'flansa-DN100_10mm.dxf'));
+
+let dataDir, server, base;
+const mails = [];
+
+async function start(env = {}) {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'plc-test-'));
+  const srv = createSiteServer({ dataDir: dir, env, sendMail: (record, files) => { mails.push({ record, files }); } });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  return { dir, srv, base: `http://127.0.0.1:${srv.address().port}` };
+}
+
+before(async () => ({ dir: dataDir, srv: server, base } = await start({ RATE_LIMIT_ORDERS: '100' })));
+after(async () => {
+  await new Promise(r => server.close(r));
+  await fs.rm(dataDir, { recursive: true, force: true });
+});
+
+function validForm({ file = FLANGE, fileName = 'flansa-DN100_10mm.dxf', extra = {} } = {}) {
+  const fd = new FormData();
+  const fields = {
+    company: 'Test SRL', contact: 'Ion Test', email: 'ion@example.com', phone: '+40 700 000 000',
+    country: 'România', consent: '1', supply: 'client', lang: 'ro', ...extra,
+  };
+  for (const [k, v] of Object.entries(fields)) fd.set(k, v);
+  fd.append('files', new Blob([file]), fileName);
+  fd.set('bom', JSON.stringify([{ id: 'L1', name: 'Flanșă', file: fileName, material: 'carbon_steel', thickness: 10, qty: 4 }]));
+  return fd;
+}
+
+const post = (fd, headers = {}) => fetch(`${base}/api/order`, { method: 'POST', body: fd, headers: { Accept: 'application/json', ...headers } });
+
+/** Raw request so the path reaches the server without client-side URL normalisation. */
+function rawGet(p) {
+  const { port } = server.address();
+  return new Promise((resolve, reject) => {
+    http.get({ host: '127.0.0.1', port, path: p }, res => { res.resume(); resolve(res.statusCode); }).on('error', reject);
+  });
+}
+
+async function listOrders(dir = dataDir) {
+  try { return await fs.readdir(path.join(dir, 'orders')); } catch { return []; }
+}
+
+test('serves the home page with security headers', async () => {
+  const r = await fetch(`${base}/`);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /text\/html/);
+  assert.match(r.headers.get('content-security-policy'), /script-src 'self'/);
+  assert.equal(r.headers.get('x-frame-options'), 'DENY');
+  assert.match(await r.text(), /Promix LC/);
+});
+
+test('health endpoint', async () => {
+  const r = await fetch(`${base}/api/health`);
+  assert.deepEqual(await r.json(), { ok: true });
+});
+
+test('blocks path traversal and never serves server files or data', async () => {
+  for (const p of ['/..%2fserver.mjs', '/%2e%2e/server.mjs', '/..%2f..%2fetc%2fpasswd', '/assets/..%2f..%2fpackage.json']) {
+    const status = await rawGet(p);
+    assert.ok(status === 403 || status === 404, `${p} → ${status}`);
+  }
+  assert.equal((await fetch(`${base}/data/`)).status, 404);
+  assert.equal((await fetch(`${base}/server.mjs`)).status, 404);
+});
+
+test('unknown extensions are not served', async () => {
+  assert.equal((await fetch(`${base}/assets/js/pricing.js.bak`)).status, 404);
+});
+
+test('GET /api/order is 405, non-multipart POST is 415', async () => {
+  assert.equal((await fetch(`${base}/api/order`)).status, 405);
+  const r = await fetch(`${base}/api/order`, { method: 'POST', body: '{}', headers: { 'content-type': 'application/json', Accept: 'application/json' } });
+  assert.equal(r.status, 415);
+});
+
+test('valid order is stored, re-priced on the server and mailed', async () => {
+  const before = (await listOrders()).length;
+  mails.length = 0;
+  const fd = validForm();
+  fd.set('client_estimate', JSON.stringify({ net: 1 })); // a tampered client total must not matter
+  const r = await post(fd);
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.equal(body.ok, true);
+  assert.match(body.requestNumber, /^PLC-\d{6}-[A-HJ-NP-Z2-9]{5}$/);
+  assert.equal(body.estimate.status, 'complete');
+  assert.ok(body.estimate.totals.net > 1);
+  assert.equal(body.estimate.demoTariffs, true);
+
+  const orders = await listOrders();
+  assert.equal(orders.length, before + 1);
+  const dir = path.join(dataDir, 'orders', body.requestNumber);
+  const record = JSON.parse(await fs.readFile(path.join(dir, 'order.json'), 'utf8'));
+  assert.equal(record.customer.company, 'Test SRL');
+  assert.equal(record.clientEstimateNet, 1);
+  assert.equal(record.estimate.totals.net, body.estimate.totals.net);
+  assert.equal(record.analyses.L1.pierces, 10);
+  assert.ok(Math.abs(record.analyses.L1.cutLengthMm - 1457.7) < 0.5);
+
+  if (process.platform !== 'win32') {
+    assert.equal((await fs.stat(dir)).mode & 0o777, 0o700);
+    assert.equal((await fs.stat(path.join(dir, 'order.json'))).mode & 0o777, 0o600);
+  }
+  await new Promise(r => setImmediate(r));
+  assert.equal(mails.length, 1);
+  assert.equal(mails[0].record.number, body.requestNumber);
+});
+
+test('missing required fields → 400 with field errors, nothing stored', async () => {
+  const before = (await listOrders()).length;
+  const fd = validForm({ extra: { company: '', email: 'not-an-email', consent: '0' } });
+  const r = await post(fd);
+  assert.equal(r.status, 400);
+  const body = await r.json();
+  assert.equal(body.error, 'validation');
+  assert.equal(body.fields.company, 'required');
+  assert.equal(body.fields.email, 'invalid');
+  assert.equal(body.fields.consent, 'required');
+  assert.equal((await listOrders()).length, before);
+});
+
+test('renamed executable and wrong extension are rejected', async () => {
+  const exe = Buffer.concat([Buffer.from('MZ'), Buffer.alloc(200, 0)]);
+  let r = await post(validForm({ file: exe, fileName: 'piesa.dxf' }));
+  assert.equal(r.status, 400);
+  let body = await r.json();
+  assert.deepEqual(body.files, [{ name: 'piesa.dxf', code: 'executable' }]);
+
+  r = await post(validForm({ file: Buffer.from('#!/bin/sh\necho hi\n'), fileName: 'desen.pdf' }));
+  body = await r.json();
+  assert.equal(body.files[0].code, 'executable');
+
+  r = await post(validForm({ file: Buffer.from('hello'), fileName: 'run.exe' }));
+  body = await r.json();
+  assert.equal(body.files[0].code, 'extension');
+
+  r = await post(validForm({ file: Buffer.from('not a pdf'), fileName: 'desen.pdf' }));
+  body = await r.json();
+  assert.equal(body.files[0].code, 'signature');
+});
+
+test('BOM line pointing at a file that was not uploaded is rejected', async () => {
+  const fd = validForm();
+  fd.set('bom', JSON.stringify([{ id: 'L1', file: 'altceva.dxf', material: 'carbon_steel', thickness: 10, qty: 1 }]));
+  const r = await post(fd);
+  assert.equal(r.status, 400);
+  assert.deepEqual((await r.json()).bom, ['line_0_file']);
+});
+
+test('honeypot submissions get a fake receipt and are not stored', async () => {
+  const before = (await listOrders()).length;
+  const r = await post(validForm({ extra: { website: 'http://spam.example' } }));
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).requestNumber, 'PLC-000000-RCVD');
+  assert.equal((await listOrders()).length, before);
+});
+
+test('non-JSON clients get an HTML confirmation page', async () => {
+  const r = await fetch(`${base}/api/order`, { method: 'POST', body: validForm(), headers: { Accept: 'text/html' } });
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /text\/html/);
+  assert.match(await r.text(), /PLC-\d{6}-/);
+});
+
+test('rate limit per IP', async () => {
+  const s = await start({ RATE_LIMIT_ORDERS: '2' });
+  try {
+    const statuses = [];
+    for (let i = 0; i < 3; i++) {
+      const r = await fetch(`${s.base}/api/order`, { method: 'POST', body: validForm({ extra: { website: 'x' } }), headers: { Accept: 'application/json' } });
+      statuses.push(r.status);
+      await r.arrayBuffer();
+    }
+    assert.deepEqual(statuses, [200, 200, 429]);
+  } finally {
+    await new Promise(r => s.srv.close(r));
+    await fs.rm(s.dir, { recursive: true, force: true });
+  }
+});
