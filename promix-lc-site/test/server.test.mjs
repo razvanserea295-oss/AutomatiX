@@ -11,6 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSiteServer } from '../server.mjs';
+import { SITE } from '../public/assets/js/site-config.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FLANGE = await fs.readFile(path.join(HERE, '..', 'public', 'samples', 'flansa-DN100_10mm.dxf'));
@@ -189,6 +190,34 @@ test('rate limit per IP', async () => {
       await r.arrayBuffer();
     }
     assert.deepEqual(statuses, [200, 200, 429]);
+  } finally {
+    await new Promise(r => s.srv.close(r));
+    await fs.rm(s.dir, { recursive: true, force: true });
+  }
+});
+
+test('draft mode keeps the site out of search engines', async () => {
+  const r = await fetch(`${base}/`);
+  if (SITE.draftMode) assert.equal(r.headers.get('x-robots-tag'), 'noindex, nofollow');
+  else assert.equal(r.headers.get('x-robots-tag'), null);
+});
+
+test('behind a proxy the rate limit keys on the real client IP, not a forged X-Forwarded-For', async () => {
+  const s = await start({ RATE_LIMIT_ORDERS: '2', TRUST_PROXY: '1' });
+  const send = (headers) => fetch(`${s.base}/api/order`, {
+    method: 'POST', body: validForm({ extra: { website: 'x' } }), headers: { Accept: 'application/json', ...headers },
+  }).then(async r => { await r.arrayBuffer(); return r.status; });
+  try {
+    // Cloudflare: same CF-Connecting-IP, client rotates a forged XFF → still limited.
+    const cf = [];
+    for (let i = 0; i < 3; i++) cf.push(await send({ 'cf-connecting-ip': '203.0.113.7', 'x-forwarded-for': `10.0.0.${i}, 203.0.113.7` }));
+    assert.deepEqual(cf, [200, 200, 429]);
+    // Generic proxy: the rightmost XFF entry (appended by our proxy) is the key.
+    const xf = [];
+    for (let i = 0; i < 3; i++) xf.push(await send({ 'x-forwarded-for': `198.51.100.${i}, 192.0.2.44` }));
+    assert.deepEqual(xf, [200, 200, 429]);
+    // A different real client is not affected.
+    assert.equal(await send({ 'cf-connecting-ip': '203.0.113.99' }), 200);
   } finally {
     await new Promise(r => s.srv.close(r));
     await fs.rm(s.dir, { recursive: true, force: true });

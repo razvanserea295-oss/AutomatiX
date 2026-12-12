@@ -29,8 +29,30 @@ Configuration lives in `.env`; copy `.env.example`. Variables:
 | `DATA_DIR` | `./data` | Where orders and uploaded files are stored. Never served over HTTP. Dirs are 0700, files 0600. |
 | `MAX_FILE_MB` / `MAX_FILES` | `25` / `20` | Upload limits. Keep them equal to `upload` in `site-config.js`. |
 | `RATE_LIMIT_ORDERS` / `RATE_LIMIT_WINDOW_MIN` | `6` / `10` | Order submissions allowed per IP per window |
-| `TRUST_PROXY` | `0` | Set to `1` behind nginx/Caddy/Cloudflare so the rate limit uses `X-Forwarded-For` |
+| `TRUST_PROXY` | `0` | Set to `1` behind a proxy. The rate limit then uses `CF-Connecting-IP`, or else the last `X-Forwarded-For` entry. |
 | `SMTP_*`, `MAIL_FROM`, `NOTIFY_TO`, `ATTACH_MAX_MB` | — | Optional e-mail: staff notification plus customer acknowledgement |
+
+## Publish on laser.automatix.online
+
+The site runs on the same Windows server as automatix.online and goes out through the same Cloudflare tunnel (tunnel `eb0fd8b3-…`, config in `C:\cloudflared\config.yml`). It listens only on `127.0.0.1:3900`, so it is reachable only through the tunnel.
+
+**One-time setup, on the server:**
+
+1. Update the app folder (`C:\APLICATIE AUTOMATIX\Automatix-NEW`) so it contains `promix-lc-site\`, `Instaleaza-Site-Laser.cmd` and the updated `scripts\automatix-launcher.ps1`.
+2. Double-click **`Instaleaza-Site-Laser.cmd`**. It does the following, and is safe to re-run:
+   - checks node and cloudflared, and runs the site's tests
+   - adds the `laser.automatix.online → http://localhost:3900` rule to `C:\cloudflared\config.yml`. It backs up the file first, validates it with `cloudflared ingress validate`, and restores the backup if validation fails.
+   - creates the DNS record with `cloudflared tunnel route dns <tunnel> laser.automatix.online`. This needs `cert.pem` in `%USERPROFILE%\.cloudflared`. Without it, add the record by hand in Cloudflare → DNS: `CNAME laser → <tunnel-id>.cfargotunnel.com` (Proxied).
+   - starts the site and restarts **only** cloudflared. The ERP keeps running; the public URLs blink for a few seconds.
+   - checks `https://laser.automatix.online/api/health`
+3. Optional: e-mail. Put the `SMTP_*`, `MAIL_FROM` and `NOTIFY_TO` values in `promix-lc-site\.env` (see `.env.example`), then run `npm install` in `promix-lc-site\` for nodemailer. Without SMTP, orders are saved only in `promix-lc-site\data\orders\`.
+
+**After that:**
+- **Start-Automatix.cmd** also starts the site. It uses `promix-lc-site\deploy\start-site.ps1` and logs to `logs\laser-site.log`.
+- **Stop-Automatix.cmd** also stops it.
+- To restart only the site after an update, run: `powershell -ExecutionPolicy Bypass -File promix-lc-site\deploy\start-site.ps1`
+
+Port, host and data folder are set by `start-site.ps1`, and those settings win over `.env`; use `.env` only for e-mail. While `draftMode` is on, every response carries `X-Robots-Tag: noindex`, so the preview with demo prices stays out of search engines.
 
 ## What the site does
 
@@ -116,7 +138,7 @@ Edit these files only. No code changes are needed.
 - [ ] Configure SMTP (`.env`) and send a test order.
 
 **Server**
-- [ ] Put it behind HTTPS (nginx or Caddy) with `TRUST_PROXY=1`.
+- [x] HTTPS comes from the Cloudflare tunnel (see *Publish on laser.automatix.online*). `start-site.ps1` sets `TRUST_PROXY=1`.
 - [ ] Back up `DATA_DIR`. It holds customer files.
 - [ ] Decide how long to keep orders and files, and delete them after that.
 

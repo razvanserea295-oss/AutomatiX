@@ -20,6 +20,7 @@ import { saveOrder } from './lib/store.mjs';
 import { sendOrderEmails } from './lib/mailer.mjs';
 import { priceOrder } from './public/assets/js/pricing.js';
 import { analyzeDxf } from './public/assets/js/geometry.js';
+import { SITE } from './public/assets/js/site-config.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -41,6 +42,9 @@ const SECURITY_HEADERS = {
   'X-Frame-Options': 'DENY',
 };
 
+// While the site is a preview (demo tariffs, specs "to confirm"), keep it out of search engines.
+const ROBOTS_HEADERS = SITE.draftMode ? { 'X-Robots-Tag': 'noindex, nofollow' } : {};
+
 export function createSiteServer(opts = {}) {
   const env = { ...process.env, ...(opts.env || {}) };
   const dataDir = path.resolve(opts.dataDir || env.DATA_DIR || path.join(ROOT, 'data'));
@@ -53,10 +57,15 @@ export function createSiteServer(opts = {}) {
   const sendMail = opts.sendMail || ((record, files) => sendOrderEmails(env, record, files));
   const hits = new Map();
 
+  // Behind Cloudflare (tunnel) the real client is CF-Connecting-IP. Otherwise use the
+  // RIGHTMOST X-Forwarded-For entry: the one our own proxy appended. The leftmost
+  // entries are whatever the client chose to send and can't be trusted.
   function clientIp(req) {
     if (trustProxy) {
-      const xf = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-      if (xf) return xf;
+      const cf = String(req.headers['cf-connecting-ip'] || '').trim();
+      if (cf) return cf;
+      const xf = String(req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (xf.length) return xf[xf.length - 1];
     }
     return req.socket.remoteAddress || 'unknown';
   }
@@ -75,6 +84,7 @@ export function createSiteServer(opts = {}) {
     const payload = isJson ? JSON.stringify(body) : body;
     res.writeHead(status, {
       ...SECURITY_HEADERS,
+      ...ROBOTS_HEADERS,
       'Content-Type': isJson ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
       ...headers,
@@ -99,6 +109,7 @@ export function createSiteServer(opts = {}) {
     const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
     const headers = {
       ...SECURITY_HEADERS,
+      ...ROBOTS_HEADERS,
       'Content-Type': type,
       'Content-Length': st.size,
       'Cache-Control': isHtml ? 'no-cache' : ext === '.woff2' ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
