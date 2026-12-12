@@ -31,7 +31,6 @@ const STRUCTURAL = new Set(['SEQEND', 'VERTEX', 'BLOCK', 'ENDBLK']);
 
 // ---------------------------------------------------------------------------
 // Affine 2D transforms: x' = a x + c y + e ; y' = b x + d y + f
-const IDENTITY = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
 const MIRROR_X = { a: -1, b: 0, c: 0, d: 1, e: 0, f: 0 }; // OCS with extrusion (0,0,-1)
 
 function mul(m, n) { // m · n (n applied first)

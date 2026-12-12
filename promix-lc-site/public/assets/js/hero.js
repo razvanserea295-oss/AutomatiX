@@ -63,7 +63,7 @@ export function startHero() {
   let group = null;
   let paths = [];
   let cutSoFar = 0;
-  let running = true;
+  const running = true; // loop runs for the page's lifetime; it idles while off-screen
   let visible = true;
   const particles = [];
 
@@ -169,7 +169,7 @@ export function startHero() {
     rapid.setAttribute('d', '');
   }
 
-  async function cutContour(p, ci) {
+  async function cutContour(p) {
     const start = p.kerf.getPointAtLength(0);
     placeHead(start.x, start.y, 16, 1);
     const tp = performance.now();
@@ -211,7 +211,7 @@ export function startHero() {
         const start = paths[ci].kerf.getPointAtLength(0);
         await moveRapid(pos, start);
         setHud(partIndex, ci, paths.length);
-        pos = await cutContour(paths[ci], ci);
+        pos = await cutContour(paths[ci]);
       }
       group.classList.add('done');
       placeHead(pos.x, pos.y, 6, 0.4);
