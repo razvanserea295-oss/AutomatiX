@@ -131,6 +131,9 @@ foreach (array_slice($list, 0, 300) as $n) {
         . '</td><td>' . $e($c['contact']) . '<br><small>' . $e($c['email']) . ' · ' . $e($c['phone']) . '</small></td><td>' . count($r['bom']) . ' / ' . count($r['files'])
         . '</td><td>' . $money($r['clientEstimate']['net'] ?? null) . '</td></tr>';
 }
-page('Comenzi', '<h1>Cereri de comandă</h1>' . ($rows
+$missing = plc_setup_problems();
+$warn = $missing ? '<p class="err">Lipsesc de pe server: <strong>' . $e(implode(', ', $missing)) . '</strong>. '
+    . 'Încărcați-le din arhivă în același loc' . (in_array('.htaccess', $missing, true) ? ' — fără .htaccess din htdocs comenzile nu pot fi trimise' : '') . '.</p>' : '';
+page('Comenzi', '<h1>Cereri de comandă</h1>' . $warn . ($rows
     ? '<table><thead><tr><th>Număr</th><th>Primită</th><th>Firmă</th><th>Contact</th><th>Repere / fișiere</th><th>Estimare (browser)</th></tr></thead><tbody>' . $rows . '</tbody></table>'
     : '<p>Nicio cerere încă.</p>'));

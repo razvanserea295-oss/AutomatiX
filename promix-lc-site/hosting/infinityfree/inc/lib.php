@@ -21,7 +21,35 @@ function plc_config(): array
 
 function plc_data_dir(): string
 {
-    return dirname(__DIR__) . '/data';
+    $dir = dirname(__DIR__) . '/data';
+    plc_protect_dir($dir, 'Orders and customer files: never served directly (only through /admin/ after login).');
+    return $dir;
+}
+
+/**
+ * Re-creates a folder's "deny all" .htaccess if it did not survive the upload
+ * (some upload tools skip files whose names start with a dot).
+ */
+function plc_protect_dir(string $dir, string $why): void
+{
+    if (is_file("$dir/.htaccess")) return;
+    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    @file_put_contents("$dir/.htaccess", "# $why\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n"
+        . "<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n");
+    if (!is_file("$dir/index.html")) @file_put_contents("$dir/index.html", '');
+}
+
+/** Upload problems the admin page warns about: .htaccess files that are missing on the server. */
+function plc_setup_problems(): array
+{
+    $root = dirname(__DIR__);
+    plc_protect_dir(__DIR__, 'Settings and code: never served directly.');
+    plc_data_dir();
+    $missing = [];
+    foreach (['.htaccess', 'inc/.htaccess', 'data/.htaccess'] as $f) {
+        if (!is_file("$root/$f")) $missing[] = $f;
+    }
+    return $missing;
 }
 
 /** Trim, drop control characters (keep newlines/tabs in long texts), cut to $max characters. */

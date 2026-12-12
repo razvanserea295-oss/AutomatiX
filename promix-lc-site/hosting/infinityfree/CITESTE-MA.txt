@@ -20,25 +20,27 @@ Ce funcționează pe InfinityFree:
   - Așteaptă până contul apare "Active" (de obicei câteva minute).
 
 
-2. ÎNCĂRCAREA FIȘIERELOR
-------------------------
-  InfinityFree NU dezarhivează arhive pe server, așa că se încarcă fișierele din htdocs.
+2. ÎNCĂRCAREA FIȘIERELOR (drag & drop în File Manager)
+------------------------------------------------------
+  InfinityFree NU dezarhivează arhive pe server, deci se încarcă fișierele, nu arhiva.
 
-  Varianta recomandată — FileZilla (gratuit, filezilla-project.org):
-    a) În panoul InfinityFree, la contul de hosting: "FTP Details"
-       (FTP hostname, FTP username — începe cu if0_ —, FTP password).
-    b) FileZilla: File > Site Manager > New site, protocol FTP,
-       pui hostname / username / parola, Connect.
-    c) Meniul Server > "Force showing hidden files" (ca să se vadă .htaccess).
-    d) Pe dreapta (serverul) intri în folderul  htdocs  și ștergi fișierele puse
-       acolo implicit de InfinityFree (pagina lor de bun venit).
-    e) Pe stânga deschizi folderul  htdocs  din arhiva dezarhivată, selectezi TOT
-       ce e înăuntru (inclusiv .htaccess) și tragi pe dreapta, în htdocs.
-    f) Verifică la final că pe server există:  htdocs/.htaccess, htdocs/index.html,
+    a) Pe calculator: click dreapta pe arhivă > "Extract All" / "Extrage tot".
+    b) În panoul InfinityFree, la contul de hosting: "File Manager".
+       Intră în folderul  htdocs  și șterge ce a pus InfinityFree acolo
+       (pagina lor de bun venit, de ex. index2.html).
+    c) Pe calculator deschide folderul  htdocs  din arhiva dezarhivată,
+       selectează TOT (Ctrl+A) — foldere și fișiere, inclusiv .htaccess —
+       și trage-le cu mouse-ul în fereastra File Manager, cât timp ești în htdocs.
+       Folderele (admin, api, assets, data, inc, samples) se încarcă cu tot conținutul.
+    d) Așteaptă să se termine toate încărcările (filmul are 5,5 MB).
+    e) Verifică în File Manager că există:  htdocs/.htaccess, htdocs/index.html,
        htdocs/api/order.php, htdocs/admin/, htdocs/inc/, htdocs/data/, htdocs/assets/
+       Dacă lipsește  .htaccess  din htdocs, trage-l separat (fără el comenzile nu pleacă).
+       După pasul 3, pagina /admin/ îți arată cu roșu dacă mai lipsește vreun .htaccess.
 
-  Varianta 2 — File Manager-ul online din panou: merge, dar încarci folder cu folder,
-  păstrând exact aceeași structură. Durează mai mult.
+  Dacă drag & drop nu merge în browserul tău: FileZilla (filezilla-project.org),
+  cu datele din panou > "FTP Details"; în FileZilla, meniul Server > "Force showing
+  hidden files", apoi tragi conținutul folderului htdocs în htdocs de pe server.
 
 
 3. PAROLA PENTRU /admin/  (obligatoriu)
