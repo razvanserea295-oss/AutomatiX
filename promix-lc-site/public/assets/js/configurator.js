@@ -37,6 +37,7 @@ const icon = (id) => {
 const CHART_MATERIALS = ['carbon_steel', 'stainless_steel'];
 const ACCEPT = SITE.upload.accept;
 const MAX_BYTES = SITE.upload.maxFileMb * 1024 * 1024;
+const MAX_TOTAL = SITE.upload.maxTotalMb ? SITE.upload.maxTotalMb * 1024 * 1024 : 0;
 
 const state = {
   lines: [],
@@ -98,6 +99,7 @@ async function addFiles(fileList) {
     if (!ACCEPT.includes(ext)) { errs.push(`${f.name}: ${t('err.extension')}`); continue; }
     if (f.size > MAX_BYTES) { errs.push(`${f.name}: ${t('err.too_large')} (> ${SITE.upload.maxFileMb} MB)`); continue; }
     if (state.lines.length >= SITE.upload.maxFiles) { errs.push(`${f.name}: ${t('err.too_many')} (max ${SITE.upload.maxFiles})`); continue; }
+    if (MAX_TOTAL && state.lines.reduce((a, l) => a + (l.file?.size || 0), f.size) > MAX_TOTAL) { errs.push(`${f.name}: ${t('err.total')} (max ${SITE.upload.maxTotalMb} MB)`); continue; }
     if (state.lines.some(l => l.fileName === f.name && l.file?.size === f.size)) { errs.push(`${f.name}: ${t('err.dup')}`); continue; }
     const g = guessFromName(f.name);
     const material = g.material && materialOptions().includes(g.material) ? g.material : state.defMaterial;
@@ -442,7 +444,7 @@ function submitOrder(e) {
   fd.set('deburring', state.deburring ? '1' : '0');
   fd.set('urgent', state.urgent ? '1' : '0');
   fd.set('lang', getLang());
-  for (const l of state.lines) fd.append('files', l.file, l.fileName);
+  for (const l of state.lines) fd.append('files[]', l.file, l.fileName); // [] so PHP hosting gets every file too
   fd.set('bom', JSON.stringify(state.lines.map(l => ({
     id: l.id, name: l.name, file: l.fileName, material: l.material, grade: l.grade, thickness: l.thickness, qty: l.qty, units: l.units || null,
   }))));
@@ -509,7 +511,7 @@ export function initConfigurator() {
   const dz = $('#dropzone');
   const input = $('#fileInput');
   input.setAttribute('accept', ACCEPT.join(','));
-  $('#dzLimits').textContent = `max ${SITE.upload.maxFiles} × ${SITE.upload.maxFileMb} MB`;
+  $('#dzLimits').textContent = `max ${SITE.upload.maxFiles} × ${SITE.upload.maxFileMb} MB${MAX_TOTAL ? ` · ${t('dz.total')} ${SITE.upload.maxTotalMb} MB` : ''}`;
 
   fillDefaults();
   fillCountries();

@@ -206,7 +206,8 @@ export function createSiteServer(opts = {}) {
     if (String(fd.get('website') || '').trim()) return reply(200, { ok: true, requestNumber: 'PLC-000000-RCVD' });
 
     const { data: customer, errors } = validateFields(fd);
-    const { files, errors: fileErrors } = await validateFiles(fd.getAll('files'), { maxFiles, maxFileBytes });
+    const uploads = [...fd.getAll('files'), ...fd.getAll('files[]')];
+    const { files, errors: fileErrors } = await validateFiles(uploads, { maxFiles, maxFileBytes });
     const { lines: bom, errors: bomErrors } = validateBom(fd.get('bom'), files.map(f => f.original));
     if (files.length === 0 && bom.length === 0 && !customer.project) errors.files = 'required';
     if (Object.keys(errors).length || fileErrors.length || bomErrors.length) {

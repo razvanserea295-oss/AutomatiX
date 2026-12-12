@@ -79,7 +79,7 @@ for ((i=1; i<n; i++)); do
   acc=$(echo "$acc + $di - $XR" | bc)
 done
 filt+="[$prev]fade=t=in:st=0:d=0.5,scale=1280:720:flags=lanczos[out]"
-ffmpeg -v error -y "${inputs[@]}" -filter_complex "$filt" -map "[out]" "${ENC[@]}" -crf 25 -g 60 "$OUT/showreel.mp4"
+ffmpeg -v error -y "${inputs[@]}" -filter_complex "$filt" -map "[out]" "${ENC[@]}" -crf 28 -g 60 "$OUT/showreel.mp4"
 ffmpeg -v error -y -ss 9.2 -i "$OUT/showreel.mp4" -frames:v 1 -q:v 2 "$WORK/showreel-poster.jpg"
 
 ls -la "$OUT"

@@ -1,0 +1,104 @@
+PROMIX LC — SITE PE INFINITYFREE (preview online pentru client)
+=================================================================
+
+Arhiva conține:
+  htdocs/          tot site-ul; conținutul lui merge în folderul htdocs de pe InfinityFree
+  CITESTE-MA.txt   acest fișier
+
+Ce funcționează pe InfinityFree:
+  - prezentarea, pozele și filmările mașinii
+  - încărcarea fișierelor CAD (DXF/DWG/STEP/PDF...), BOM-ul și calculul de preț (se face în browser)
+  - trimiterea comenzii: comanda și fișierele se salvează pe server și le vezi în /admin/
+  - opțional: e-mail la fiecare comandă nouă (prin Gmail, vezi pasul 4)
+
+
+1. CONTUL
+---------
+  - Pe infinityfree.com faci cont, apoi "Create Account" (contul de hosting).
+  - Alegi un subdomeniu gratuit, de exemplu  promixlc.infinityfreeapp.com
+    (orice nume liber; aceasta va fi adresa pe care o trimiți clientului).
+  - Așteaptă până contul apare "Active" (de obicei câteva minute).
+
+
+2. ÎNCĂRCAREA FIȘIERELOR
+------------------------
+  InfinityFree NU dezarhivează arhive pe server, așa că se încarcă fișierele din htdocs.
+
+  Varianta recomandată — FileZilla (gratuit, filezilla-project.org):
+    a) În panoul InfinityFree, la contul de hosting: "FTP Details"
+       (FTP hostname, FTP username — începe cu if0_ —, FTP password).
+    b) FileZilla: File > Site Manager > New site, protocol FTP,
+       pui hostname / username / parola, Connect.
+    c) Meniul Server > "Force showing hidden files" (ca să se vadă .htaccess).
+    d) Pe dreapta (serverul) intri în folderul  htdocs  și ștergi fișierele puse
+       acolo implicit de InfinityFree (pagina lor de bun venit).
+    e) Pe stânga deschizi folderul  htdocs  din arhiva dezarhivată, selectezi TOT
+       ce e înăuntru (inclusiv .htaccess) și tragi pe dreapta, în htdocs.
+    f) Verifică la final că pe server există:  htdocs/.htaccess, htdocs/index.html,
+       htdocs/api/order.php, htdocs/admin/, htdocs/inc/, htdocs/data/, htdocs/assets/
+
+  Varianta 2 — File Manager-ul online din panou: merge, dar încarci folder cu folder,
+  păstrând exact aceeași structură. Durează mai mult.
+
+
+3. PAROLA PENTRU /admin/  (obligatoriu)
+---------------------------------------
+  Pe server deschide  htdocs/inc/config.php  (File Manager > Edit, sau FileZilla > View/Edit)
+  și schimbă:
+      'admin_password' => 'SCHIMBA-MA',
+  cu o parolă a ta de minimum 8 caractere, de ex.:
+      'admin_password' => 'O-Parola-Lunga-2026',
+  Salvează. Cât timp parola e SCHIMBA-MA, pagina /admin/ rămâne blocată.
+  Comenzile le vezi apoi la:  https://ADRESA-TA/admin/
+
+
+4. E-MAIL LA FIECARE COMANDĂ  (opțional)
+----------------------------------------
+  InfinityFree nu are funcția de mail din PHP, deci se trimite printr-un cont Gmail:
+    a) Contul Google trebuie să aibă verificarea în doi pași activă.
+    b) Google > Securitate > "Parole pentru aplicații" > creezi una (16 litere).
+    c) În htdocs/inc/config.php completezi:
+         'notify_email' => adresa unde vrei să primești comenzile,
+         'smtp' => [ 'host' => 'smtp.gmail.com', 'port' => 465, 'secure' => 'ssl',
+                     'user' => adresa Gmail, 'password' => parola pentru aplicații, ... ]
+  Fără asta site-ul merge la fel; comenzile se văd doar în /admin/.
+  Dacă un e-mail nu pleacă, motivul apare în  htdocs/data/mail-errors.log.
+
+
+5. TEST
+-------
+  - Deschide adresa ta. Prima deschidere poate afișa câteva secunde o verificare
+    InfinityFree ("Checking your browser") — e normal, apoi apare site-ul.
+  - Dacă https:// nu merge încă: panou InfinityFree > "Free SSL Certificates" > cere un
+    certificat pentru subdomeniu. Până atunci folosește http://.
+  - Fă o comandă de test cu un fișier exemplu din htdocs/samples, apoi verific-o în /admin/.
+
+
+6. LINKUL PENTRU CLIENT
+-----------------------
+  Trimite clientului adresa, de exemplu:
+      https://promixlc.infinityfreeapp.com
+  Pe WhatsApp / e-mail, de exemplu:
+      "Bună ziua, vă trimit varianta de previzualizare a site-ului Promix LC:
+       https://promixlc.infinityfreeapp.com — puteți încărca un desen DXF ca să vedeți
+       estimarea de preț. Tarifele afișate sunt orientative, oferta finală o confirmăm noi."
+
+  Site-ul e în modul PREVIEW:
+    - tarifele sunt marcate „demonstrativ”, iar specificațiile neconfirmate „de confirmat”
+      (12 kW, 6000 × 2500) — se schimbă din assets/js/site-config.js și pricing-config.js;
+    - nu apare în Google (antet noindex în .htaccess — scoate linia X-Robots-Tag
+      doar când site-ul e final).
+
+
+7. LIMITE ȘI SECURITATE
+-----------------------
+  - Fișiere la o comandă: maxim 8 MB fiecare, 10 fișiere, 18 MB în total
+    (limitele InfinityFree). Pentru fișiere mai mari clientul vă contactează direct.
+  - Prețul e calculat în browserul clientului și NU e re-verificat de server aici
+    (serverul Node de pe laser.automatix.online îl re-verifică). Orice ofertă se
+    confirmă oricum manual de voi înainte de producție.
+  - Comenzile și fișierele clienților stau în htdocs/data/ — folderul e blocat pentru
+    vizitatori. Descarcă-le și șterge-le periodic pe cele vechi (date personale, GDPR).
+  - Parolele stau doar în inc/config.php (blocat pentru vizitatori). Nu le pune în alt fișier.
+  - InfinityFree e gratuit, cu limită zilnică de trafic: e bun pentru preview,
+    nu pentru site-ul final. Varianta finală rămâne laser.automatix.online.

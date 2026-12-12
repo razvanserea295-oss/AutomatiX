@@ -54,9 +54,11 @@ export const SITE = {
   },
 
   // Upload limits (must match the server's .env MAX_FILE_MB / MAX_FILES).
+  // maxTotalMb = all files of one order together; null = no extra limit (PHP hosting sets one).
   upload: {
     maxFileMb: 25,
     maxFiles: 20,
+    maxTotalMb: null,
     accept: ['.dxf', '.dwg', '.step', '.stp', '.pdf', '.ai', '.svg', '.zip'],
   },
 };

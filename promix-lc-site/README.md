@@ -153,6 +153,20 @@ Edit these files only. No code changes are needed.
 
 The site shows **selling prices only**. It contains no production costs, supplier prices, margins, salaries or internal dashboards, and none should be added. Internal ERP features such as quotation approval, production planning and costing are out of scope for this site.
 
+## Preview on free PHP hosting (InfinityFree)
+
+For a quick online preview to send to clients, without the Node server:
+
+```bash
+tools/build-infinityfree.sh            # → dist/promix-lc-infinityfree.zip (htdocs/ + CITESTE-MA.txt)
+```
+
+- `hosting/infinityfree/` holds the PHP side: root `.htaccess` (same security headers as `server.mjs`, `noindex`), `api/order.php` (same request/reply format as `POST /api/order`, same field, file and BOM checks), `admin/` (password-protected list of orders and file downloads), `inc/config.php` (admin password, optional SMTP), `data/` (orders, blocked to visitors).
+- InfinityFree has no PHP `mail()`, so e-mails go through an SMTP account (e.g. Gmail with an App password); without one, orders are only visible in `/admin/`.
+- The build lowers the upload limits to what the host accepts (8 MB per file, 10 files, 18 MB per order) and fails if a file is over InfinityFree's size limits.
+- **The PHP side does not re-price orders**: it stores the browser's estimate marked as `source: browser`. Every quotation is confirmed by a person anyway; the Node server remains the production setup.
+- Step-by-step upload instructions (Romanian): `hosting/infinityfree/CITESTE-MA.txt`.
+
 ## Photos and video
 
 Everything in `public/assets/media/` is built from the original phone photos and clips, which are **not** in
@@ -205,5 +219,7 @@ public/assets/img/         logo for the green header panel, the dark footer and 
 public/assets/fonts/       Montserrat (headings) and Inter (text), self-hosted (SIL OFL, licences included)
 public/samples/            two example DXF parts for the "try a sample" button
 test/                      node:test suites + DXF fixtures
-tools/                     logo generator, photo/video build scripts (make-photos.py, make-media.sh)
+hosting/infinityfree/      PHP version of the order endpoint + admin, for free PHP hosting previews
+tools/                     logo generator, photo/video build scripts (make-photos.py, make-media.sh),
+                           build-infinityfree.sh (zip for PHP hosting)
 ```
