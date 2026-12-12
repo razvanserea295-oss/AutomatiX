@@ -65,6 +65,14 @@ ingress:
       tlsTimeout: 10s
       keepAliveTimeout: 90s
       httpHostHeader: www.automatix.online
+  # Promix LC laser-cutting website (promix-lc-site, node 127.0.0.1:3900).
+  # DNS: cloudflared tunnel route dns promix laser.automatix.online
+  # On the Windows server this is all done by Instaleaza-Site-Laser.cmd.
+  - hostname: laser.automatix.online
+    service: http://localhost:3900
+    originRequest:
+      connectTimeout: 30s
+      httpHostHeader: laser.automatix.online
   # RustDesk — TCP for QuickSupport clients (expose hbbs/hbbr through the tunnel).
   - hostname: id.automatix.online
     service: tcp://localhost:21116

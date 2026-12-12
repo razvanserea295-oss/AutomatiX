@@ -1,0 +1,225 @@
+# Promix LC — website
+
+Public website for **Promix LC** (laser cutting): company and machine presentation, services and materials, plus an online order flow. The customer uploads CAD files, builds a BOM, sees an instant estimated price and sends the order.
+
+- Romanian first, English toggle (RO/EN)
+- Layout follows the Promix Precast site (cofraje-prefabricate-beton.ro): white header with a diagonal brand
+  panel, dark hero, brand-colour stats and CTA bands, light sections, anthracite four-column footer.
+  Brand colour is deep green (`--brand*` variables at the top of `assets/css/site.css`; change them to
+  re-colour the whole site). The logo is the Promix gear split by a laser cut, drawn in the Precast style.
+  No Precast photos or texts are used.
+- Real footage of the HSG G6025X PRO: a muted background loop in the hero (pause button; not loaded for
+  visitors who ask for reduced motion or data saving), a 40-second showreel and a photo gallery with a
+  lightbox in the *Din atelier* section, and a real photo of the machine in *Mașina*. See *Photos and video*.
+- Plain HTML/CSS/JS with no build step; zero-framework Node server
+- Separate from the AutomatiX desktop app: nothing outside this folder is used or changed
+
+## Run
+
+```bash
+cd promix-lc-site
+npm start          # http://localhost:8080
+npm run dev        # same, restarts on file changes
+npm test           # pricing, DXF, geometry and server tests (node:test)
+```
+
+Requirements:
+
+- Node.js **20 or newer**.
+- `npm install` is only needed for e-mail (it installs `nodemailer`, an optional dependency). The site works without it.
+
+Configuration lives in `.env`; copy `.env.example`. Variables:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` / `HOST` | `8080` / `0.0.0.0` | Listen address |
+| `DATA_DIR` | `./data` | Where orders and uploaded files are stored. Never served over HTTP. Dirs are 0700, files 0600. |
+| `MAX_FILE_MB` / `MAX_FILES` | `25` / `20` | Upload limits. Keep them equal to `upload` in `site-config.js`. |
+| `RATE_LIMIT_ORDERS` / `RATE_LIMIT_WINDOW_MIN` | `6` / `10` | Order submissions allowed per IP per window |
+| `TRUST_PROXY` | `0` | Set to `1` behind a proxy. The rate limit then uses `CF-Connecting-IP`, or else the last `X-Forwarded-For` entry. |
+| `SMTP_*`, `MAIL_FROM`, `NOTIFY_TO`, `ATTACH_MAX_MB` | — | Optional e-mail: staff notification plus customer acknowledgement |
+
+## Publish on laser.automatix.online
+
+The site runs on the same Windows server as automatix.online and goes out through the same Cloudflare tunnel (tunnel `eb0fd8b3-…`, config in `C:\cloudflared\config.yml`). It listens only on `127.0.0.1:3900`, so it is reachable only through the tunnel.
+
+**One-time setup, on the server:**
+
+1. Update the app folder (`C:\APLICATIE AUTOMATIX\Automatix-NEW`) so it contains `promix-lc-site\`, `Instaleaza-Site-Laser.cmd` and the updated `scripts\automatix-launcher.ps1`.
+2. Double-click **`Instaleaza-Site-Laser.cmd`**. It does the following, and is safe to re-run:
+   - checks node and cloudflared, and runs the site's tests
+   - adds the `laser.automatix.online → http://localhost:3900` rule to `C:\cloudflared\config.yml`. It backs up the file first, validates it with `cloudflared ingress validate`, and restores the backup if validation fails.
+   - creates the DNS record with `cloudflared tunnel route dns <tunnel> laser.automatix.online`. This needs `cert.pem` in `%USERPROFILE%\.cloudflared`. Without it, add the record by hand in Cloudflare → DNS: `CNAME laser → <tunnel-id>.cfargotunnel.com` (Proxied).
+   - starts the site and restarts **only** cloudflared. The ERP keeps running; the public URLs blink for a few seconds.
+   - checks `https://laser.automatix.online/api/health`
+3. Optional: e-mail. Put the `SMTP_*`, `MAIL_FROM` and `NOTIFY_TO` values in `promix-lc-site\.env` (see `.env.example`), then run `npm install` in `promix-lc-site\` for nodemailer. Without SMTP, orders are saved only in `promix-lc-site\data\orders\`.
+
+**After that:**
+- **Start-Automatix.cmd** also starts the site. It uses `promix-lc-site\deploy\start-site.ps1` and logs to `logs\laser-site.log`.
+- **Stop-Automatix.cmd** also stops it.
+- To restart only the site after an update, run: `powershell -ExecutionPolicy Bypass -File promix-lc-site\deploy\start-site.ps1`
+
+Port, host and data folder are set by `start-site.ps1`, and those settings win over `.env`; use `.env` only for e-mail. While `draftMode` is on, every response carries `X-Robots-Tag: noindex`, so the preview with demo prices stays out of search engines.
+
+## What the site does
+
+| Section | Content |
+|---|---|
+| Hero | Animated laser-cutting simulation using the real chart speeds; links to the configurator |
+| Machine | HSG G6025X PRO: schematic and spec sheet. Unverified specs are flagged; see draft mode below. |
+| Services, Materials | Services offered. Thickness range per material, taken from the HSG 12 kW process charts (`cut-params.js`, chart v25.03 V2.0). |
+| **Order online** | Upload, BOM, instant estimate, contact details, send |
+| Process, Parts, Contact | How an order runs (A: customer material, B: Promix supplies), examples, contact |
+
+### Order flow
+
+1. **Upload.** Accepted formats: DXF, DWG, STEP/STP, PDF, AI, SVG, ZIP (default max 20 files × 25 MB).
+   - **DXF** files are analysed in the browser: cut length, pierces (contours), bounding box, holes and net area. Each one is priced instantly.
+   - **Other formats** are accepted as *manual review* lines. They are shown in the BOM but not priced.
+2. **BOM.** Each line has:
+   - material, thickness and grade (material and thickness are pre-filled from the file name, e.g. `flansa_10mm.dxf`)
+   - quantity
+   - options: material supplied by the customer or by Promix, deburring, urgent
+   - The BOM exports to CSV (Excel-friendly).
+3. **Estimate.** The price is broken down into:
+   - cutting
+   - CAM programming
+   - machine setup (one per material and thickness)
+   - customer-material handling
+   - urgency
+   - minimum order
+   - VAT
+   It can be shown in RON or EUR, and every price is marked *estimate*.
+4. **Send.** The customer enters company, contact, e-mail, phone, country, optional VAT ID, project notes and delivery date, and ticks the consent box. The request then gets a number such as `PLC-261212-W5YPG`.
+5. **Server.**
+   - Validates every field. Each file is checked by **extension and content signature**: renamed executables and scripts are rejected.
+   - **Re-analyses and re-prices** each DXF itself; the browser's number is only kept for comparison.
+   - Stores `order.json` and the files under `DATA_DIR/orders/<number>/`.
+   - E-mails staff, and sends the customer an acknowledgement with no binding price.
+
+**Every price is an estimate. A person reviews the drawings and sends the confirmed quotation.**
+
+### How the price is computed (`public/assets/js/pricing.js`)
+
+Per line, from the DXF geometry and the process chart for that material and thickness:
+
+- **Beam time** = cut length ÷ cutting speed. The speed is the chart value (minimum of the range by default, `speedBasis`).
+- **Pierce time** = contours × pierce seconds for that thickness.
+- **Motion time** = beam time × allowance + rapid moves per contour.
+- **Gas** = (beam + pierce time) × chart consumption (Nm³/h) × gas price. O₂ and N₂ are priced separately.
+- **Sheet handling** is shared between the parts of each material and thickness group.
+- **Material** (only when Promix supplies it) = bounding-box area × (1 + scrap) × thickness × density × price/kg.
+- **Deburring** (optional) = cut length × deburring rate.
+
+Pricing rules:
+
+- Cutting is never priced per metre: it comes from machine time and gas.
+- No extrapolation: a thickness that is not in the chart goes to manual review.
+- Parts bigger than the working area go to manual review.
+- Aluminium and other non-validated materials go to manual review.
+
+## Before launch — checklist
+
+Edit these files only. No code changes are needed.
+
+**`public/assets/js/site-config.js`**
+- [ ] Fill in `company`: legal name, CUI, Reg. Com., address, phone, e-mail, hours. Empty fields are hidden, and nothing is invented.
+- [ ] Check every `machine` spec against the nameplate, invoice and documentation, and set `verified: true`. **12 kW** and **6000 × 2500 mm** are still `verified: false`.
+- [ ] Set `draftMode: false`. Unverified items then disappear instead of showing the amber *de confirmat / to confirm* tag.
+- [ ] Aluminium: keep `validated: false` (manual review) until its process parameters exist.
+
+**`public/assets/js/pricing-config.js`** — every value there is a **DEMO** placeholder.
+- [ ] Enter the real values:
+  - machine hourly rate
+  - gas prices
+  - material prices per kg
+  - fees (programming, setup, customer material, deburring, urgent surcharge, minimum order)
+  - EUR rate
+  - VAT rate
+- [ ] Then set `configured: true`. Until then every estimate carries a "demo tariffs" warning.
+- [ ] Confirm the **pressure unit** in the charts (`PRESSURE_UNIT_CONFIRMED` in `cut-params.js`). It isn't shown publicly, but it is used internally.
+
+**Content and legal**
+- [ ] Add a privacy notice (GDPR) page and link it from the consent checkbox and the footer.
+- [ ] Replace the drawn part illustrations with real photos of your parts, if you want.
+- [ ] Configure SMTP (`.env`) and send a test order.
+
+**Server**
+- [x] HTTPS comes from the Cloudflare tunnel (see *Publish on laser.automatix.online*). `start-site.ps1` sets `TRUST_PROXY=1`.
+- [ ] Back up `DATA_DIR`. It holds customer files.
+- [ ] Decide how long to keep orders and files, and delete them after that.
+
+### What is *not* public, by design
+
+The site shows **selling prices only**. It contains no production costs, supplier prices, margins, salaries or internal dashboards, and none should be added. Internal ERP features such as quotation approval, production planning and costing are out of scope for this site.
+
+## Preview on free PHP hosting (InfinityFree)
+
+For a quick online preview to send to clients, without the Node server:
+
+```bash
+tools/build-infinityfree.sh            # → dist/promix-lc-infinityfree.zip (htdocs/ + CITESTE-MA.txt)
+```
+
+- `hosting/infinityfree/` holds the PHP side: root `.htaccess` (same security headers as `server.mjs`, `noindex`), `api/order.php` (same request/reply format as `POST /api/order`, same field, file and BOM checks), `admin/` (password-protected list of orders and file downloads), `inc/config.php` (admin password, optional SMTP), `data/` (orders, blocked to visitors).
+- InfinityFree has no PHP `mail()`, so e-mails go through an SMTP account (e.g. Gmail with an App password); without one, orders are only visible in `/admin/`.
+- The build lowers the upload limits to what the host accepts (8 MB per file, 10 files, 18 MB per order) and fails if a file is over InfinityFree's size limits.
+- **The PHP side does not re-price orders**: it stores the browser's estimate marked as `source: browser`. Every quotation is confirmed by a person anyway; the Node server remains the production setup.
+- Step-by-step upload instructions (Romanian): `hosting/infinityfree/CITESTE-MA.txt`.
+
+## Photos and video
+
+Everything in `public/assets/media/` is built from the original phone photos and clips, which are **not** in
+the repo (they are large and carry the phone's GPS location). Audio is dropped and all camera metadata is
+stripped; `test/page.test.mjs` fails if any published file still carries it.
+
+```bash
+# originals in one folder, found by the number in their name (IMG_23501.mp4, 23508.jpg, ...)
+tools/make-media.sh  /path/to/originals /tmp/media-work tools/media/endcard.jpg   # hero-loop.mp4, showreel.mp4
+python3 tools/make-photos.py /path/to/originals /tmp/media-work                   # WebP photos, posters, og image
+```
+
+The shots, cuts and crops are listed at the top of both scripts; change them there and re-run.
+`tools/media/endcard.jpg` is the showreel's last frame (logo + address).
+To add more photos, put them in `public/assets/media/` and copy one of the `.shot` links in `#workshop`.
+
+## DXF analysis — limits
+
+The DXF parser (`public/assets/js/dxf.js`, `geometry.js`) is pure JS. The browser and the server run the same code.
+
+- **Supported:** ASCII DXF, 2D only.
+- **Entities:** LINE, ARC, CIRCLE, LWPOLYLINE and POLYLINE with bulges, SPLINE, ELLIPSE, and INSERT blocks nested up to 8 levels.
+- **Units:** `$INSUNITS` is read; unitless files are assumed to be mm.
+- **Ignored:** text, hatches and dimensions.
+- **Not supported:** binary DXF and 3D polylines. These lines go to manual review with a warning.
+- **Pierces** = number of contours. Lead-ins, common-line cutting and micro-joints are not modelled.
+- **Open contours:** gaps over 0.05 mm leave a contour open and the customer sees a warning. Only exact duplicate segments are removed.
+- **Splines** defined only by fit points come out slightly short.
+- **Size cap:** 200 000 primitives or 2 M points, to keep the browser responsive.
+
+## Files
+
+```
+server.mjs                 HTTP server: static files + POST /api/order + /api/health
+lib/validate.mjs           field, file-signature and BOM validation
+lib/store.mjs              order numbers + storage (0700/0600)
+lib/mailer.mjs             optional e-mails (nodemailer)
+public/index.html          the site (RO source text; EN in i18n.js)
+public/assets/js/
+  site-config.js           company, machine specs, materials, upload limits  ← edit
+  pricing-config.js        tariffs (DEMO until configured)                    ← edit
+  cut-params.js            HSG 12 kW process charts, carbon (O₂) + stainless (N₂)
+  pricing.js               pricing engine (shared browser/server)
+  dxf.js, geometry.js      DXF parser + contour analysis (shared browser/server)
+  configurator.js          upload / BOM / estimate / order UI
+  app.js, media.js, i18n.js page rendering, hero video / showreel / gallery lightbox, RO/EN
+public/assets/media/       edited photos (WebP), hero loop + showreel (MP4, muted), posters, og image
+public/assets/img/         logo for the green header panel, the dark footer and white pages; mark; favicon
+                           (text converted to outlines, so no font is needed to render them)
+public/assets/fonts/       Montserrat (headings) and Inter (text), self-hosted (SIL OFL, licences included)
+public/samples/            two example DXF parts for the "try a sample" button
+test/                      node:test suites + DXF fixtures
+hosting/infinityfree/      PHP version of the order endpoint + admin, for free PHP hosting previews
+tools/                     logo generator, photo/video build scripts (make-photos.py, make-media.sh),
+                           build-infinityfree.sh (zip for PHP hosting)
+```

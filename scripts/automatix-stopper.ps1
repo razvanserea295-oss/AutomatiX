@@ -22,7 +22,7 @@ $stopped = @()
 if (Test-Path $PidFile) {
   try {
     $pids = Get-Content $PidFile -Raw | ConvertFrom-Json
-    foreach ($name in 'ai_service', 'node', 'cloudflared') {
+    foreach ($name in 'ai_service', 'node', 'laser', 'cloudflared') {
       $pid_ = $pids.$name
       if ($pid_) {
         try {
@@ -38,7 +38,7 @@ if (Test-Path $PidFile) {
 }
 
 # 2. Sweep by port (catches detached children whose PID was lost).
-foreach ($port in 3500, 8100) {
+foreach ($port in 3500, 3900, 8100) {
   $conns = Get-NetTCPConnection -LocalPort $port | Where-Object { $_.State -eq 'Listen' }
   foreach ($c in $conns) {
     try {
