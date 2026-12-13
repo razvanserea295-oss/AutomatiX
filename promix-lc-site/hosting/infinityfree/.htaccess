@@ -5,9 +5,20 @@ Options -Indexes
 DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
 
-# The order form posts to /api/order (same URL as the Node server).
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Send every visitor to https://debitare-laser-neamt.ro (free subdomain, www and http).
+  # OFF until the domain has a working SSL certificate, or the site would stop opening.
+  # To turn it on, remove "#R " from the 5 lines below, or build with:
+  #   tools/build-infinityfree.sh --redirect
+#R RewriteCond %{HTTP_HOST} !^debitare-laser-neamt\.ro$ [NC]
+#R RewriteRule ^ https://debitare-laser-neamt.ro%{REQUEST_URI} [L,R=301]
+#R RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#R RewriteCond %{HTTPS} off
+#R RewriteRule ^ https://debitare-laser-neamt.ro%{REQUEST_URI} [L,R=301]
+
+  # The order form posts to /api/order (same URL as the Node server).
   RewriteRule ^api/order/?$ api/order.php [L]
 </IfModule>
 

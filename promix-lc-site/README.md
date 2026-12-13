@@ -43,6 +43,15 @@ Configuration lives in `.env`; copy `.env.example`. Variables:
 
 The site's address is **debitare-laser-neamt.ro** (registered at RoTLD). The link-preview tags in `index.html` and the showreel's end card (`tools/media/endcard.html`, rendered with `node tools/media/render-endcard.cjs`) use it. It can point either to the PHP hosting package (see *Preview on free PHP hosting*) or, through Cloudflare, to the Node server below.
 
+Connecting it to InfinityFree (full steps in Romanian in `CITESTE-MA.txt`, section 8). The order matters: InfinityFree's *Add Domain* checks live DNS and refuses a domain that does not already use its nameservers. This domain has no DNS host yet, so there is nowhere for InfinityFree's CNAME verification to go.
+
+1. RoTLD domadmin: start the holder data validation (*Validați acum*). Set the nameservers to `ns1.infinityfree.com` and `ns2.infinityfree.com` (the ones for `if0_` accounts), leave DS empty (InfinityFree has no DNSSEC), and confirm the change from RoTLD's e-mail.
+2. Once the delegation is live, open InfinityFree's hosting account and go to *Domains → Add Domain → Custom Domain*, with *Make Alias Of* set to `laser.infinityfreeapp.com`. The domain then serves the same `htdocs`, so orders and `inc/config.php` stay in one place.
+3. *Free SSL Certificates*: request a Let's Encrypt certificate for the base domain, which covers `www`. Let the tool create its CNAME records, then install the certificate. Custom-domain certificates are not renewed automatically, so request a new one about every 60–90 days.
+4. When `https://debitare-laser-neamt.ro` works, rebuild with `--redirect`.
+
+If RoTLD rejects InfinityFree's nameservers, the fallback is Cloudflare DNS: InfinityFree's verification CNAME, then an A record to the account's website IP and a `www` CNAME.
+
 ## Publish on laser.automatix.online
 
 The site runs on the same Windows server as automatix.online and goes out through the same Cloudflare tunnel (tunnel `eb0fd8b3-…`, config in `C:\cloudflared\config.yml`). It listens only on `127.0.0.1:3900`, so it is reachable only through the tunnel.
@@ -164,13 +173,17 @@ The site shows **selling prices only**. It contains no production costs, supplie
 For a quick online preview to send to clients, without the Node server:
 
 ```bash
-tools/build-infinityfree.sh            # → dist/promix-lc-infinityfree.zip (htdocs/ + CITESTE-MA.txt)
+tools/build-infinityfree.sh             # → dist/promix-lc-infinityfree.zip (first install: htdocs/ + CITESTE-MA.txt)
+                                        #   dist/promix-lc-infinityfree-actualizare.zip (update: same, without inc/config.php)
+tools/build-infinityfree.sh --redirect  # same, with .htaccess sending every visitor to https://debitare-laser-neamt.ro
 ```
 
 - `hosting/infinityfree/` holds the PHP side: root `.htaccess` (same security headers as `server.mjs`, `noindex`), `api/order.php` (same request/reply format as `POST /api/order`, same field, file and BOM checks), `admin/` (password-protected list of orders and file downloads), `inc/config.php` (admin password, optional SMTP), `data/` (orders, blocked to visitors).
 - InfinityFree has no PHP `mail()`, so e-mails go through an SMTP account (e.g. Gmail with an App password); without one, orders are only visible in `/admin/`.
 - The build lowers the upload limits to what the host accepts (8 MB per file, 10 files, 18 MB per order) and fails if a file is over InfinityFree's size limits.
 - **The PHP side does not re-price orders**: it stores the browser's estimate marked as `source: browser`. Every quotation is confirmed by a person anyway; the Node server remains the production setup.
+- The update zip leaves out `inc/config.php`, so uploading a new version over a live site never resets the admin password or the SMTP settings.
+- `--redirect` turns on the `.htaccess` rules marked `#R`: the free subdomain, `www` and plain `http` all redirect (301) to `https://debitare-laser-neamt.ro`. Build it only once that address has a working certificate.
 - Step-by-step upload instructions (Romanian): `hosting/infinityfree/CITESTE-MA.txt`.
 
 ## Photos and video

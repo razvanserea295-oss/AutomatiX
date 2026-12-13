@@ -1,7 +1,12 @@
 PROMIX LC — SITE PE INFINITYFREE (preview online pentru client)
 =================================================================
 
-Arhiva conține:
+Sunt două arhive, cu același site:
+  promix-lc-infinityfree.zip              prima instalare (pașii 1–3)
+  promix-lc-infinityfree-actualizare.zip  pentru site-ul deja urcat (pasul 9): nu conține
+                                          inc/config.php, deci nu îți înlocuiește parola
+                                          de admin și setările de e-mail
+Fiecare conține:
   htdocs/          tot site-ul; conținutul lui merge în folderul htdocs de pe InfinityFree
   CITESTE-MA.txt   acest fișier
 
@@ -15,8 +20,8 @@ Ce funcționează pe InfinityFree:
 1. CONTUL
 ---------
   - Pe infinityfree.com faci cont, apoi "Create Account" (contul de hosting).
-  - Alegi un subdomeniu gratuit, de exemplu  promixlc.infinityfreeapp.com
-    (orice nume liber; aceasta va fi adresa pe care o trimiți clientului).
+  - Alegi un subdomeniu gratuit, de exemplu  laser.infinityfreeapp.com
+    (orice nume liber; e adresa site-ului până legi domeniul, pasul 8).
   - Așteaptă până contul apare "Active" (de obicei câteva minute).
 
 
@@ -71,18 +76,17 @@ Ce funcționează pe InfinityFree:
 -------
   - Deschide adresa ta. Prima deschidere poate afișa câteva secunde o verificare
     InfinityFree ("Checking your browser") — e normal, apoi apare site-ul.
-  - Dacă https:// nu merge încă: panou InfinityFree > "Free SSL Certificates" > cere un
-    certificat pentru subdomeniu. Până atunci folosește http://.
+  - Subdomeniile gratuite (…infinityfreeapp.com) au https:// automat.
+    Pentru domeniul propriu, certificatul se cere separat (pasul 8 g).
   - Fă o comandă de test cu un fișier exemplu din htdocs/samples, apoi verific-o în /admin/.
 
 
 6. LINKUL PENTRU CLIENT
 -----------------------
-  Trimite clientului adresa, de exemplu:
-      https://promixlc.infinityfreeapp.com
-  Pe WhatsApp / e-mail, de exemplu:
+  Trimite clientului adresa: https://debitare-laser-neamt.ro după ce merge cu lacăt
+  (pasul 8), până atunci https://laser.infinityfreeapp.com. Pe WhatsApp / e-mail, de exemplu:
       "Bună ziua, vă trimit varianta de previzualizare a site-ului Promix LC:
-       https://promixlc.infinityfreeapp.com — puteți încărca un desen DXF ca să vedeți
+       https://debitare-laser-neamt.ro — puteți încărca un desen DXF ca să vedeți
        estimarea de preț. Tarifele afișate sunt orientative, oferta finală o confirmăm noi."
 
   Site-ul e în modul PREVIEW:
@@ -108,19 +112,67 @@ Ce funcționează pe InfinityFree:
 
 8. DOMENIUL debitare-laser-neamt.ro
 -----------------------------------
-  Domeniul e cumpărat la RoTLD; trebuie doar legat de contul InfinityFree.
-    a) Panou InfinityFree > contul de hosting > "Addon Domains" (sau "Domains") >
-       adaugă  debitare-laser-neamt.ro . Panoul îți arată cele 2 servere de nume
-       (nameservers) de folosit — pentru conturile if0_ de obicei
-       ns1.infinityfree.com și ns2.infinityfree.com. Copiază-le exact de acolo.
-    b) rotld.ro/domadmin > "Servere de nume" > pune cele 2 servere > salvează.
-       Dacă InfinityFree a cerut serverele înainte să accepte domeniul, revino la
-       pasul a) după ce le-ai salvat. Propagarea durează de la câteva minute la 48 de ore.
-    c) InfinityFree face un folder separat pentru domeniu (în File Manager, de ex.
-       debitare-laser-neamt.ro/htdocs). Urcă site-ul acolo, la fel ca la pasul 2,
-       și pune parola din pasul 3 în inc/config.php din folderul nou.
-    d) HTTPS: panou > "Free SSL Certificates" > cere certificat pentru
-       debitare-laser-neamt.ro și www.debitare-laser-neamt.ro.
-    e) La RoTLD, "Validare date" apare "Neverificate": apasă "Validați acum" și urmează
-       pașii de acolo (datele deținătorului domeniului trebuie validate).
+  ORDINEA CONTEAZĂ: întâi serverele de nume la RoTLD, abia apoi domeniul în InfinityFree.
+  InfinityFree refuză domeniul până nu vede că folosește serverele lui.
 
+  La RoTLD (pagina domeniului din domadmin):
+    a) Validarea datelor: la "Validare date: Neverificate" apasă "Validați acum" și
+       trimite ce ți se cere (pentru o firmă, de obicei certificatul de înregistrare de la
+       Registrul Comerțului). Trimite-l doar prin pagina RoTLD, nu pe e-mail. E gratuit.
+       Nu aștepta răspunsul, treci la b). Dacă RoTLD îți scrie ulterior un termen,
+       respectă-l: fără validare, domeniul poate fi suspendat.
+       Atenție la e-mailuri false care cer bani pentru "validare": nu plăti nimic.
+    b) Serverele de nume: la "Nameservere" pune exact aceste două:
+           ns1.infinityfree.com
+           ns2.infinityfree.com
+       Fără adrese IP și fără alte servere. "Înregistrări DS" rămâne nesetat
+       (Record not Set). Salvează.
+    c) Confirmarea: RoTLD trimite imediat un e-mail la adresa domeniului (verifică și
+       Spam), cu un link sau o cheie de confirmare. Fără confirmare nu se schimbă nimic.
+       Apoi, în domadmin, la "Nameservere" trebuie să apară cele două servere.
+       Dacă RoTLD refuză serverele cu o eroare, notează mesajul exact: varianta de
+       rezervă e cu Cloudflare (gratuit), pe care o pregătim separat.
+    d) Așteaptă să intre în vigoare: de obicei câteva ore, uneori 1–2 zile. Până atunci
+       browserul spune că site-ul nu există; e normal. Verifici în panoul InfinityFree,
+       cu "Domain Checker".
+
+  La InfinityFree (dash.infinityfree.com):
+    e) Contul de hosting (cel cu laser.infinityfreeapp.com) > "Domains" > "Add Domain" >
+       tip "Custom Domain" > scrie  debitare-laser-neamt.ro  (fără www, fără https).
+       La "Make Alias Of" alege  laser.infinityfreeapp.com : domeniul arată ACELAȘI site,
+       din același htdocs. Nu mai urci nimic; parola, e-mailul și comenzile rămân aceleași.
+       Dacă apare "Your domain is not yet pointing to our nameservers": serverele de la b)
+       nu sunt încă active. Mai încearcă peste câteva ore.
+       Doar dacă nu poți alege alias: lasă "None, create as new website". Atunci
+       InfinityFree face folderul separat  debitare-laser-neamt.ro/htdocs : urci acolo
+       arhiva completă (ca la pasul 2) și copiezi din vechiul htdocs/inc/config.php toate
+       setările (parola, e-mailul). Comenzile vechi rămân în /admin/ de pe subdomeniu.
+    f) Așteaptă până se deschide  http://debitare-laser-neamt.ro  (de obicei în 24 de ore,
+       cel mult 72). Încearcă și  http://www.debitare-laser-neamt.ro .
+       O pagină "suspended domain" sau pagina InfinityFree înseamnă că domeniul încă
+       nu e activ: mai așteaptă.
+    g) HTTPS (lacătul): "Free SSL Certificates" > "New SSL Certificate" > scrie doar
+       debitare-laser-neamt.ro  (www e inclus) > furnizor Let's Encrypt. Apasă butonul care
+       creează singur înregistrările CNAME, apoi "Request Certificate". Când apare
+       "Issued", apasă butonul de instalare. Înregistrările CNAME rămân cum sunt.
+       Certificatul gratuit ține 90 de zile și NU se reînnoiește singur: pune-ți un
+       memento la 60 de zile și cere-l din nou, la fel.
+    h) După ce  https://debitare-laser-neamt.ro  se deschide cu lacăt: se poate porni
+       redirecționarea, adică laser.infinityfreeapp.com, www și http duc toate la
+       https://debitare-laser-neamt.ro. Cere arhiva "cu redirecționare", sau în
+       htdocs/.htaccess șterge "#R " din fața celor 5 linii marcate. NU o porni înainte
+       de lacăt, altfel site-ul nu se mai deschide.
+       Nu șterge niciodată laser.infinityfreeapp.com din cont: domeniul e alias pe el.
+
+
+9. ACTUALIZARE (când primești o versiune nouă a site-ului)
+----------------------------------------------------------
+  Folosește  promix-lc-infinityfree-actualizare.zip : nu conține inc/config.php, deci nu
+  îți înlocuiește parola de admin și setările de e-mail.
+    a) Dezarhivezi, intri în File Manager în htdocs și tragi acolo tot conținutul folderului
+       htdocs din arhivă (ca la pasul 2).
+    b) Dacă te întreabă dacă înlocuiești fișierele existente: da, pentru toate.
+       Nu șterge nimic de pe server (în data/ sunt comenzile).
+    c) Deschide site-ul și apasă Ctrl+F5 ca să vezi versiunea nouă.
+  Dacă ai pornit redirecționarea din pasul 8 h) de mână, o actualizare îți înlocuiește
+  .htaccess: refă pasul 8 h), sau cere arhiva cu redirecționarea deja pornită.
