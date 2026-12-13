@@ -145,8 +145,14 @@ export function validateBom(raw, fileNames) {
     if (!Number.isInteger(qty) || qty < 1 || qty > 100000) errors.push(`line_${i}_qty`);
     if (file && !names.has(file)) errors.push(`line_${i}_file`);
     const bending = l?.bending === true;
-    const bends = bending && l?.bends !== null && l?.bends !== undefined && l?.bends !== '' ? Number(l.bends) : null;
-    if (bends !== null && !(Number.isInteger(bends) && bends >= 1 && bends <= 50)) errors.push(`line_${i}_bends`);
+    // bends: a JSON whole number or a digits-only string, 1–50 (same rule as plc_validate_bom in PHP).
+    const rawBends = bending ? l?.bends : null;
+    let bends = null;
+    if (rawBends !== null && rawBends !== undefined && rawBends !== '') {
+      const v = typeof rawBends === 'number' ? rawBends : (typeof rawBends === 'string' && /^\d+$/.test(rawBends) ? Number(rawBends) : NaN);
+      if (Number.isInteger(v) && v >= 1 && v <= 50) bends = v;
+      else errors.push(`line_${i}_bends`);
+    }
     lines.push({
       id: String(l?.id ?? i).slice(0, 40),
       name: clean(str(l?.name), false).slice(0, 120) || file || `Poz. ${i + 1}`,

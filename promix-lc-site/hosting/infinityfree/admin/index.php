@@ -106,7 +106,7 @@ if (isset($_GET['o'])) {
     foreach ($r['bom'] as $i => $l) {
         $bom .= '<tr><td>' . ($i + 1) . '</td><td>' . $e($l['name']) . '</td><td>' . $e(plc_material_name($l['material'], 'ro')) . ($l['grade'] ? ' ' . $e($l['grade']) : '')
             . '</td><td>' . $e($l['thickness'] ?? '—') . '</td><td>' . (int) $l['qty']
-            . '</td><td>' . (!empty($l['bending']) ? 'da' . (!empty($l['bends']) ? ' (' . (int) $l['bends'] . ' îndoiri/buc)' : '') : '—')
+            . '</td><td>' . (!empty($l['bending']) ? 'da' . (!empty($l['bends']) ? ' (' . $e(plc_bends_text((int) $l['bends'], 'ro')) . ')' : '') : '—')
             . '</td><td>' . $e($l['file'] ?? '—') . '</td></tr>';
     }
     $files = '';

@@ -11,6 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSiteServer, parseRange } from '../server.mjs';
+import { bendsText } from '../lib/mailer.mjs';
 import { SITE } from '../public/assets/js/site-config.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -211,7 +212,7 @@ test('press brake bending is stored on the BOM line and does not change the auto
 });
 
 test('invalid number of bends is rejected; bends without bending are ignored', async () => {
-  for (const bends of [0, 51, 2.5, 'x']) {
+  for (const bends of [0, 51, 2.5, 'x', true, [3], '0x10', ' 3', '3.0']) {
     const fd = validForm();
     fd.set('bom', JSON.stringify([{ id: 'L1', file: 'flansa-DN100_10mm.dxf', material: 'carbon_steel', thickness: 10, qty: 1, bending: true, bends }]));
     const r = await post(fd);
@@ -225,6 +226,14 @@ test('invalid number of bends is rejected; bends without bending are ignored', a
   const record = JSON.parse(await fs.readFile(path.join(dataDir, 'orders', (await r.json()).requestNumber, 'order.json'), 'utf8'));
   assert.equal(record.bom[0].bending, false);
   assert.equal(record.bom[0].bends, null);
+});
+
+test('bends text: singular, plural and the Romanian "de" from 20', () => {
+  assert.equal(bendsText(1, 'ro'), '1 îndoire/buc');
+  assert.equal(bendsText(3, 'ro'), '3 îndoiri/buc');
+  assert.equal(bendsText(20, 'ro'), '20 de îndoiri/buc');
+  assert.equal(bendsText(1, 'en'), '1 bend/pc');
+  assert.equal(bendsText(4, 'en'), '4 bends/pc');
 });
 
 test('files sent as files[] (the name PHP hosting needs) are accepted', async () => {

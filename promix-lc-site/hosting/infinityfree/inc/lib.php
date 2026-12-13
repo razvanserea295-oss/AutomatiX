@@ -221,8 +221,12 @@ function plc_validate_bom($raw, array $fileNames): array
         $b = $l['bends'] ?? null;
         $bends = null;
         if ($bending && $b !== null && $b !== '') {
-            // Same rule as lib/validate.mjs: a whole number from 1 to 50 (number or numeric text).
-            if (is_numeric($b) && (float) $b == (int) $b && (int) $b >= 1 && (int) $b <= 50) $bends = (int) $b;
+            // Same rule as lib/validate.mjs: a JSON whole number or a digits-only string, 1–50.
+            $v = null;
+            if (is_int($b)) $v = $b;
+            elseif (is_float($b) && floor($b) == $b && $b >= 1 && $b <= 50) $v = (int) $b; // range first: big floats don't cast cleanly
+            elseif (is_string($b) && ctype_digit($b)) $v = (int) $b;                      // saturates at PHP_INT_MAX, then fails the range
+            if ($v !== null && $v >= 1 && $v <= 50) $bends = $v;
             else $errors[] = "line_{$i}_bends";
         }
         $lines[] = [
@@ -324,6 +328,13 @@ function plc_material_name(?string $m, string $lang): string
     return $names[$lang][$m] ?? (string) $m;
 }
 
+/** "1 îndoire/buc", "3 îndoiri/buc", "20 de îndoiri/buc"; EN "1 bend/pc", "3 bends/pc" (same as lib/mailer.mjs). */
+function plc_bends_text(int $n, string $lang): string
+{
+    if ($lang === 'en') return $n . ' ' . ($n === 1 ? 'bend' : 'bends') . '/pc';
+    return $n . ' ' . ($n === 1 ? 'îndoire' : ($n >= 20 ? 'de ' : '') . 'îndoiri') . '/buc';
+}
+
 function plc_bom_text(array $r, string $lang): string
 {
     $out = [];
@@ -331,8 +342,8 @@ function plc_bom_text(array $r, string $lang): string
         $out[] = ($i + 1) . '. ' . $l['name'] . ' — ' . plc_material_name($l['material'], $lang) . ($l['grade'] ? ' ' . $l['grade'] : '')
             . ', ' . ($l['thickness'] ?? '?') . ' mm × ' . $l['qty']
             . (!empty($l['bending']) ? ($lang === 'en'
-                ? ' + press brake bending' . (!empty($l['bends']) ? ' (' . $l['bends'] . ' bends/pc)' : '') . ', quoted separately'
-                : ' + îndoire pe abkant' . (!empty($l['bends']) ? ' (' . $l['bends'] . ' îndoiri/buc)' : '') . ', ofertată separat') : '');
+                ? ' + press brake bending' . (!empty($l['bends']) ? ' (' . plc_bends_text((int) $l['bends'], 'en') . ')' : '') . ', quoted separately'
+                : ' + îndoire pe abkant' . (!empty($l['bends']) ? ' (' . plc_bends_text((int) $l['bends'], 'ro') . ')' : '') . ', ofertată separat') : '');
     }
     return implode("\n", $out);
 }

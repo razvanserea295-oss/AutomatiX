@@ -28,13 +28,19 @@ async function transport(env) {
 
 const money = (n) => `${Number(n || 0).toFixed(2)} RON`;
 
+/** "1 îndoire/buc", "3 îndoiri/buc", "20 de îndoiri/buc"; EN "1 bend/pc", "3 bends/pc". */
+export function bendsText(n, lang) {
+  if (lang === 'en') return `${n} ${n === 1 ? 'bend' : 'bends'}/pc`;
+  return `${n} ${n === 1 ? 'îndoire' : `${n >= 20 ? 'de ' : ''}îndoiri`}/buc`;
+}
+
 function bomText(record, lang) {
   return record.bom.map((l, i) => {
     const est = record.estimate.lines.find(e => e.id === l.id);
     const price = est?.status === 'priced' ? `${money(est.unitPrice)}/buc · ${money(est.lineTotal)}` : (lang === 'en' ? 'manual review' : 'analiză manuală');
     const bend = l.bending ? (lang === 'en'
-      ? ` + press brake bending${l.bends ? ` (${l.bends} bends/pc)` : ''}, quoted separately`
-      : ` + îndoire pe abkant${l.bends ? ` (${l.bends} îndoiri/buc)` : ''}, ofertată separat`) : '';
+      ? ` + press brake bending${l.bends ? ` (${bendsText(l.bends, 'en')})` : ''}, quoted separately`
+      : ` + îndoire pe abkant${l.bends ? ` (${bendsText(l.bends, 'ro')})` : ''}, ofertată separat`) : '';
     return `${i + 1}. ${l.name} — ${MAT[lang][l.material] || l.material}${l.grade ? ' ' + l.grade : ''}, ${l.thickness ?? '?'} mm × ${l.qty} — ${price}${bend}`;
   }).join('\n');
 }

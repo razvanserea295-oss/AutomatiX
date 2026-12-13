@@ -12,6 +12,9 @@ import { priceOrder } from './pricing.js';
 import { analyzeDxf, contoursToSvgPath } from './geometry.js';
 import { t, getLang, onLangChange } from './i18n.js';
 
+/** Number before a plural noun: Romanian adds "de" from 20 on ("20 de poziții"). */
+const nr = (n) => (getLang() === 'ro' && (n % 100 >= 20 || (n > 0 && n % 100 === 0)) ? `${n} de` : String(n));
+
 const $ = (sel, root = document) => root.querySelector(sel);
 const el = (tag, attrs = {}, ...kids) => {
   const n = document.createElement(tag);
@@ -257,7 +260,6 @@ function bendControl(line) {
     line.bending = chk.checked;
     if (!line.bending) { line.bends = null; count.value = ''; }
     qtyBox.hidden = !line.bending;
-    if (line.bending) count.focus();
     update();
   });
   const setCount = () => {
@@ -333,7 +335,7 @@ function update() {
   const has = state.lines.length > 0;
   $('#bom').hidden = !has;
   $('#dropzone').classList.toggle('compact', has);
-  $('#bomCount').textContent = has ? (state.lines.length === 1 ? t('bom.line1') : `${state.lines.length} ${t('bom.lines')}`) : '';
+  $('#bomCount').textContent = has ? (state.lines.length === 1 ? t('bom.line1') : `${nr(state.lines.length)} ${t('bom.lines')}`) : '';
   $('#toStep2').disabled = !has || state.lines.some(l => l.status === 'analyzing');
 }
 
@@ -379,7 +381,7 @@ function renderSummary() {
   let partial = $('#summary .sum-partial');
   if (r.manualCount) {
     if (!partial) { partial = el('p', { class: 'sum-partial' }); m.after(partial); }
-    partial.textContent = r.manualCount === 1 ? t('sum.partial1') : `${r.manualCount} ${t('sum.partial')}`;
+    partial.textContent = r.manualCount === 1 ? t('sum.partial1') : `${nr(r.manualCount)} ${t('sum.partial')}`;
   } else partial?.remove();
 }
 
@@ -389,7 +391,7 @@ function renderBendNote() {
   let note = $('#summary .sum-bend');
   if (!n) { note?.remove(); return; }
   if (!note) { note = el('p', { class: 'sum-bend' }); $('#sumNote').before(note); }
-  note.textContent = `${n === 1 ? t('sum.bend1') : `${n} ${t('sum.bend')}`} ${t('sum.bend_hint')}`;
+  note.textContent = `${n === 1 ? t('sum.bend1') : `${nr(n)} ${t('sum.bend')}`} ${t('sum.bend_hint')}`;
 }
 
 /* ---------------- CSV export ---------------- */
