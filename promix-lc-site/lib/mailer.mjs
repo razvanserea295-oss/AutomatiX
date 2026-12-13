@@ -32,7 +32,10 @@ function bomText(record, lang) {
   return record.bom.map((l, i) => {
     const est = record.estimate.lines.find(e => e.id === l.id);
     const price = est?.status === 'priced' ? `${money(est.unitPrice)}/buc · ${money(est.lineTotal)}` : (lang === 'en' ? 'manual review' : 'analiză manuală');
-    return `${i + 1}. ${l.name} — ${MAT[lang][l.material] || l.material}${l.grade ? ' ' + l.grade : ''}, ${l.thickness ?? '?'} mm × ${l.qty} — ${price}`;
+    const bend = l.bending ? (lang === 'en'
+      ? ` + press brake bending${l.bends ? ` (${l.bends} bends/pc)` : ''}, quoted separately`
+      : ` + îndoire pe abkant${l.bends ? ` (${l.bends} îndoiri/buc)` : ''}, ofertată separat`) : '';
+    return `${i + 1}. ${l.name} — ${MAT[lang][l.material] || l.material}${l.grade ? ' ' + l.grade : ''}, ${l.thickness ?? '?'} mm × ${l.qty} — ${price}${bend}`;
   }).join('\n');
 }
 

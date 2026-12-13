@@ -121,6 +121,8 @@ async function addFiles(fileList) {
       grade: '',
       qty: 1,
       units: null,
+      bending: false,  // press brake bending after cutting (quoted manually)
+      bends: null,     // bends per piece, optional
     };
     state.lines.push(line);
     renderRow(line);
@@ -222,6 +224,7 @@ function renderRow(line) {
     u.addEventListener('change', () => { line.units = u.value; line.status = 'analyzing'; renderRow(line); analyzeLine(line); });
     matCell.append(u);
   }
+  matCell.append(bendControl(line));
 
   // qty
   const qtyIn = el('input', { type: 'number', min: '1', max: String(PRICING.quantity.max), step: '1', inputmode: 'numeric', value: line.qty, 'aria-label': t('csv.qty') });
@@ -240,6 +243,30 @@ function renderRow(line) {
   rowRefs.set(line.id, { li, geo, price });
   if (old) old.replaceWith(li); else list.append(li);
   updateRow(line);
+}
+
+/** "Press brake bending" switch + optional bends per piece. Bending is never priced automatically. */
+function bendControl(line) {
+  const chk = el('input', { type: 'checkbox', checked: line.bending });
+  const count = el('input', {
+    type: 'number', class: 'bend-count', min: '1', max: '50', step: '1', inputmode: 'numeric',
+    placeholder: t('bend.optional'), 'aria-label': t('bend.count'), value: line.bends ?? undefined,
+  });
+  const qtyBox = el('span', { class: 'bend-qty', hidden: !line.bending }, count, el('span', { text: t('bend.count_ph') }));
+  chk.addEventListener('change', () => {
+    line.bending = chk.checked;
+    if (!line.bending) { line.bends = null; count.value = ''; }
+    qtyBox.hidden = !line.bending;
+    if (line.bending) count.focus();
+    update();
+  });
+  const setCount = () => {
+    const v = Number(count.value);
+    line.bends = count.value !== '' && Number.isInteger(v) && v >= 1 && v <= 50 ? v : null;
+  };
+  count.addEventListener('input', setCount);
+  count.addEventListener('change', () => { setCount(); count.value = line.bends ?? ''; });
+  return el('div', { class: 'bend' }, el('label', { class: 'bend-toggle' }, chk, el('span', { text: t('bend.toggle') })), qtyBox);
 }
 
 function removeLine(id) {
@@ -280,6 +307,7 @@ function updateRow(line) {
   if (line.status === 'analyzing') price.append(el('span', { class: 'spinner' }));
   else if (r?.status === 'priced') price.append(el('div', { class: 'total', text: money(r.lineTotal) }), el('div', { class: 'unit', text: `${money(r.unitPrice)}${t('st.piece')}` }));
   else price.append(el('div', { class: 'manual', text: t('st.manual') }), r?.reason ? el('span', { class: 'why', text: t(`reason.${r.reason}`) }) : null);
+  if (line.bending && line.status !== 'analyzing') price.append(el('span', { class: 'why bend-extra', text: t('bend.extra') }));
 }
 
 /* ---------------- pricing + summary ---------------- */
@@ -301,6 +329,7 @@ function update() {
   state.result = priceOrder({ lines: toPricingLines(), supply: state.supply, deburring: state.deburring, urgent: state.urgent });
   for (const l of state.lines) updateRow(l);
   renderSummary();
+  renderBendNote();
   const has = state.lines.length > 0;
   $('#bom').hidden = !has;
   $('#dropzone').classList.toggle('compact', has);
@@ -354,17 +383,27 @@ function renderSummary() {
   } else partial?.remove();
 }
 
+/** Summary note for lines with press brake bending (not part of the automatic estimate). */
+function renderBendNote() {
+  const n = state.lines.filter(l => l.bending).length;
+  let note = $('#summary .sum-bend');
+  if (!n) { note?.remove(); return; }
+  if (!note) { note = el('p', { class: 'sum-bend' }); $('#sumNote').before(note); }
+  note.textContent = `${n === 1 ? t('sum.bend1') : `${n} ${t('sum.bend')}`} ${t('sum.bend_hint')}`;
+}
+
 /* ---------------- CSV export ---------------- */
 function exportCsv() {
   const ro = getLang() === 'ro';
   const sep = ro ? ';' : ',';
   const n = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v) ? '' : (ro ? Number(v).toFixed(d).replace('.', ',') : Number(v).toFixed(d)));
   const q = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
-  const head = ['csv.part', 'csv.file', 'csv.material', 'csv.grade', 'csv.thickness', 'csv.qty', 'csv.w', 'csv.h', 'csv.cut', 'csv.pierces', 'csv.weight', 'csv.unit', 'csv.total', 'csv.status'].map(k => q(t(k)));
+  const head = ['csv.part', 'csv.file', 'csv.material', 'csv.grade', 'csv.thickness', 'csv.qty', 'csv.bend', 'csv.w', 'csv.h', 'csv.cut', 'csv.pierces', 'csv.weight', 'csv.unit', 'csv.total', 'csv.status'].map(k => q(t(k)));
   const rows = state.lines.map(l => {
     const r = state.result?.lines.find(x => x.id === l.id);
     const a = l.analysis && l.analysis.cutLengthMm > 0 ? l.analysis : null;
     return [q(l.name), q(l.fileName), q(t(`mat.${l.material}`)), q(l.grade), n(l.thickness, 1), l.qty,
+      l.bending ? q(`${t('csv.yes')}${l.bends ? ` (${l.bends})` : ''}`) : '',
       a ? n(a.bbox.width, 1) : '', a ? n(a.bbox.height, 1) : '', a ? n(a.cutLengthMm / 1000, 3) : '', a ? a.pierces : '',
       r?.status === 'priced' ? n(r.partWeightKg, 3) : '', r?.status === 'priced' ? n(r.unitPrice) : '', r?.status === 'priced' ? n(r.lineTotal) : '',
       q(r?.status === 'priced' ? 'OK' : `${t('st.manual')}${r?.reason ? ' — ' + t(`reason.${r.reason}`) : ''}`)].join(sep);
@@ -447,6 +486,7 @@ function submitOrder(e) {
   for (const l of state.lines) fd.append('files[]', l.file, l.fileName); // [] so PHP hosting gets every file too
   fd.set('bom', JSON.stringify(state.lines.map(l => ({
     id: l.id, name: l.name, file: l.fileName, material: l.material, grade: l.grade, thickness: l.thickness, qty: l.qty, units: l.units || null,
+    bending: l.bending, bends: l.bending ? l.bends : null,
   }))));
   if (state.result) fd.set('client_estimate', JSON.stringify({ net: state.result.totals.net, status: state.result.status }));
 

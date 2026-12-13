@@ -144,6 +144,9 @@ export function validateBom(raw, fileNames) {
     if (thickness !== null && !(thickness > 0 && thickness <= 100)) errors.push(`line_${i}_thickness`);
     if (!Number.isInteger(qty) || qty < 1 || qty > 100000) errors.push(`line_${i}_qty`);
     if (file && !names.has(file)) errors.push(`line_${i}_file`);
+    const bending = l?.bending === true;
+    const bends = bending && l?.bends !== null && l?.bends !== undefined && l?.bends !== '' ? Number(l.bends) : null;
+    if (bends !== null && !(Number.isInteger(bends) && bends >= 1 && bends <= 50)) errors.push(`line_${i}_bends`);
     lines.push({
       id: String(l?.id ?? i).slice(0, 40),
       name: clean(str(l?.name), false).slice(0, 120) || file || `Poz. ${i + 1}`,
@@ -153,6 +156,8 @@ export function validateBom(raw, fileNames) {
       thickness,
       qty,
       units: UNITS.includes(l?.units) ? l.units : null,
+      bending,          // press brake bending requested (quoted manually, never priced automatically)
+      bends,            // bends per piece, if the customer gave it
     });
   });
   return { lines, errors };

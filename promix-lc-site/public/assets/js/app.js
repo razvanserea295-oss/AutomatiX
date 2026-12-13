@@ -1,6 +1,6 @@
 /**
  * Page bootstrap: language, config-driven sections (specs, materials, contact),
- * navigation, scroll reveals, workshop video/photos and the configurator.
+ * navigation, scroll reveals, factory video/photos and the configurator.
  */
 import { SITE } from './site-config.js';
 import { CUT_PARAMS, thicknessesFor } from './cut-params.js';
@@ -132,7 +132,7 @@ function renderContact() {
   ul.replaceChildren();
   const items = [
     ['pin', 'contact.address', [c.address, c.city, c.country].filter(Boolean).join(', '), c.mapsUrl || null, !c.address],
-    ['phone', 'contact.phone', c.phone, c.phone ? `tel:${c.phone.replace(/[^+0-9]/g, '')}` : null, !c.phone],
+    ['phone', 'contact.phone', c.phone && c.phoneName ? `${c.phone} · ${c.phoneName}` : c.phone, c.phone ? `tel:${c.phone.replace(/[^+0-9]/g, '')}` : null, !c.phone],
     ['mail', 'contact.email', c.email, c.email ? `mailto:${c.email}` : null, !c.email],
     ['clock', 'contact.hours', c.hours, null, !c.hours],
   ];
@@ -150,6 +150,14 @@ function renderContact() {
     else { const s = document.createElement('span'); s.textContent = value; box.append(s); }
     li.append(box);
     ul.append(li);
+  }
+
+  // Call button next to "Cere o ofertă" once a phone number is configured.
+  const call = $('#ctaPhone');
+  call.hidden = !c.phone;
+  if (c.phone) {
+    call.href = `tel:${c.phone.replace(/[^+0-9]/g, '')}`;
+    $('#ctaPhoneText').textContent = `${t('contact.call')}: ${c.phone}${c.phoneName ? ` (${c.phoneName})` : ''}`;
   }
 
   const f = $('#footerLegal');

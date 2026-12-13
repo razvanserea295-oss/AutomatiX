@@ -10,7 +10,7 @@ Public website for **Promix LC** (laser cutting): company and machine presentati
   No Precast photos or texts are used.
 - Real footage of the HSG G6025X PRO: a muted background loop in the hero (pause button; not loaded for
   visitors who ask for reduced motion or data saving), a 40-second showreel and a photo gallery with a
-  lightbox in the *Din atelier* section, and a real photo of the machine in *Mașina*. See *Photos and video*.
+  lightbox in the *Din fabrică* section, and a real photo of the machine in *Mașina*. See *Photos and video*.
 - Plain HTML/CSS/JS with no build step; zero-framework Node server
 - Separate from the AutomatiX desktop app: nothing outside this folder is used or changed
 
@@ -65,9 +65,10 @@ Port, host and data folder are set by `start-site.ps1`, and those settings win o
 
 | Section | Content |
 |---|---|
-| Hero | Animated laser-cutting simulation using the real chart speeds; links to the configurator |
-| Machine | HSG G6025X PRO: schematic and spec sheet. Unverified specs are flagged; see draft mode below. |
-| Services, Materials | Services offered. Thickness range per material, taken from the HSG 12 kW process charts (`cut-params.js`, chart v25.03 V2.0). |
+| Hero | Real footage of the machine (muted video loop); links to the configurator and to the factory video |
+| Machine | HSG G6025X PRO: photo and spec sheet. Unverified specs are flagged; see draft mode below. |
+| Din fabrică | Showreel and photo gallery from the factory |
+| Services, Materials | Services offered, including press brake bending (no press brake specs are published until they are given). Thickness range per material, taken from the HSG 12 kW process charts (`cut-params.js`, chart v25.03 V2.0). |
 | **Order online** | Upload, BOM, instant estimate, contact details, send |
 | Process, Parts, Contact | How an order runs (A: customer material, B: Promix supplies), examples, contact |
 
@@ -79,6 +80,7 @@ Port, host and data folder are set by `start-site.ps1`, and those settings win o
 2. **BOM.** Each line has:
    - material, thickness and grade (material and thickness are pre-filled from the file name, e.g. `flansa_10mm.dxf`)
    - quantity
+   - optional **press brake bending** (*Îndoire pe abkant*) with bends per piece. Bending is never priced automatically: the line and the summary say it is quoted after the drawing is reviewed, and the customer is asked for the flat pattern as DXF.
    - options: material supplied by the customer or by Promix, deburring, urgent
    - The BOM exports to CSV (Excel-friendly).
 3. **Estimate.** The price is broken down into:
@@ -181,7 +183,7 @@ python3 tools/make-photos.py /path/to/originals /tmp/media-work                 
 
 The shots, cuts and crops are listed at the top of both scripts; change them there and re-run.
 `tools/media/endcard.jpg` is the showreel's last frame (logo + address).
-To add more photos, put them in `public/assets/media/` and copy one of the `.shot` links in `#workshop`.
+To add more photos, put them in `public/assets/media/` and copy one of the `.shot` links in `#fabrica`.
 
 ## DXF analysis — limits
 

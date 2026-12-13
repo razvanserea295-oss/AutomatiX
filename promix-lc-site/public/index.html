@@ -44,6 +44,7 @@
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/></symbol>
   <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
   <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-bend" viewBox="0 0 24 24"><path d="M3 5h10a6 6 0 0 1 6 6v9h-4v-8a3 3 0 0 0-3-3H3z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
   <symbol id="i-tractor" viewBox="0 0 24 24"><circle cx="7" cy="16" r="4"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M4 12V6h6l2 6h6l2 3M12 12v0M14 6v6"/></symbol>
@@ -106,7 +107,7 @@
       <p class="lead" data-i18n="hero.sub">Debitare laser fiber industrială pentru oțel carbon, oțel inoxidabil și componente metalice la comandă.</p>
       <div class="cta-row">
         <a href="#configurator" class="btn btn-primary btn-lg"><span data-i18n="hero.cta1">Încarcă DXF și vezi prețul</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a href="#workshop" class="btn btn-outline-light btn-lg"><svg class="ic ic-lead"><use href="#i-play"/></svg><span data-i18n="hero.cta2">Vezi mașina în lucru</span></a>
+        <a href="#fabrica" class="btn btn-outline-light btn-lg"><svg class="ic ic-lead"><use href="#i-play"/></svg><span data-i18n="hero.cta2">Vezi mașina în lucru</span></a>
       </div>
       <ul class="trust">
         <li><svg class="ic"><use href="#i-bolt"/></svg><span data-i18n="hero.trust1">Preț estimativ instant din DXF</span></li>
@@ -116,7 +117,7 @@
     </div>
   </div>
   <div class="wrap hero-foot">
-    <p class="hero-tag"><span class="rec" aria-hidden="true"></span><span data-i18n="hero.tag">Imagini reale din atelierul Promix LC</span></p>
+    <p class="hero-tag"><span class="rec" aria-hidden="true"></span><span data-i18n="hero.tag">Imagini reale din fabrica Promix LC</span></p>
     <button class="hero-pause" id="heroPause" type="button" hidden aria-pressed="false" aria-label="Oprește clipul de fundal" data-i18n-attr="aria-label:hero.pause">
       <svg class="ic ic-pause"><use href="#i-pause"/></svg><svg class="ic ic-play"><use href="#i-play"/></svg>
     </button>
@@ -151,7 +152,7 @@
       <figure class="machine-photo reveal">
         <img src="/assets/media/machine-front-720.webp" srcset="/assets/media/machine-front-720.webp 720w, /assets/media/machine-front-1440.webp 1440w" sizes="(max-width: 960px) calc(100vw - 36px), 640px" width="720" height="540" loading="lazy" decoding="async"
              alt="Mașina HSG G6025X PRO: cabina de tăiere închisă și postul de comandă cu ecrane" data-i18n-attr="alt:machine.photo_alt">
-        <figcaption><span class="cap-dot" aria-hidden="true"></span><span data-i18n="machine.photo_cap">HSG G6025X PRO în atelierul Promix LC — cabină închisă, post de comandă cu monitorizare video.</span></figcaption>
+        <figcaption><span class="cap-dot" aria-hidden="true"></span><span data-i18n="machine.photo_cap">HSG G6025X PRO în secția de tăiere laser Promix LC — cabină închisă, post de comandă cu monitorizare video.</span></figcaption>
       </figure>
     </div>
     <div class="spec-card reveal">
@@ -161,21 +162,21 @@
   </div>
 </section>
 
-<!-- ============ WORKSHOP (video + photos) ============ -->
-<section class="section section-dark" id="workshop">
+<!-- ============ FACTORY (video + photos) ============ -->
+<section class="section section-dark" id="fabrica">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker kicker-light" data-i18n="workshop.kicker">Din atelier</p>
-      <h2 data-i18n="workshop.title">Mașina noastră, în lucru.</h2>
-      <p class="section-lead" data-i18n="workshop.lead">Imagini filmate la Promix LC: cabina de tăiere, masa de schimb și capul laser HSG în timpul tăierii.</p>
+      <p class="kicker kicker-light" data-i18n="factory.kicker">Din fabrică</p>
+      <h2 data-i18n="factory.title">Mașina noastră, în lucru.</h2>
+      <p class="section-lead" data-i18n="factory.lead">Imagini filmate la Promix LC: cabina de tăiere, masa de schimb și capul laser HSG în timpul tăierii.</p>
     </header>
     <figure class="reel reveal">
       <div class="reel-frame">
-        <video id="showreel" controls playsinline preload="none" poster="/assets/media/showreel-poster.webp" width="1280" height="720" aria-label="Film de prezentare: mașina HSG G6025X PRO în lucru" data-i18n-attr="aria-label:workshop.video_label">
+        <video id="showreel" controls playsinline preload="none" poster="/assets/media/showreel-poster.webp" width="1280" height="720" aria-label="Film de prezentare: mașina HSG G6025X PRO în lucru" data-i18n-attr="aria-label:factory.video_label">
           <source src="/assets/media/showreel.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption data-i18n="workshop.video_cap">Montaj de 40 de secunde din atelier · fără sonor</figcaption>
+      <figcaption data-i18n="factory.video_cap">Montaj de 40 de secunde din fabrică · fără sonor</figcaption>
     </figure>
     <div class="gallery" id="gallery">
       <a class="shot shot-tall" href="/assets/media/gallery-control-1100.webp" data-lightbox>
@@ -233,6 +234,12 @@
         <h3 data-i18n="services.al_t">Tăiere laser aluminiu</h3>
         <p data-i18n="services.al_p">La cerere. Parametrii de proces pentru aluminiu sunt în curs de validare pe mașina noastră.</p>
         <span class="tag tag-amber" data-i18n="services.on_request">La cerere</span>
+      </article>
+      <article class="card reveal">
+        <span class="card-ic"><svg class="ic"><use href="#i-bend"/></svg></span>
+        <h3 data-i18n="services.bend_t">Îndoire pe abkant</h3>
+        <p data-i18n="services.bend_p">Piese tăiate laser și apoi îndoite pe abkant, în aceeași comandă: console, suporți, carcase, profile din tablă.</p>
+        <span class="tag" data-i18n="services.bend_tag">Tăiere + îndoire</span>
       </article>
       <article class="card reveal">
         <span class="card-ic"><svg class="ic"><use href="#i-target"/></svg></span>
@@ -432,7 +439,7 @@
       <li class="reveal"><span class="n">02</span><h3 data-i18n="process.s2t">Analiză tehnică</h3><p data-i18n="process.s2p">Verificăm geometria, toleranțele, materialul și posibilitatea de execuție.</p></li>
       <li class="reveal"><span class="n">03</span><h3 data-i18n="process.s3t">Ofertă confirmată</h3><p data-i18n="process.s3p">Primiți oferta aprobată de un specialist: preț, termen, condiții tehnice.</p></li>
       <li class="reveal"><span class="n">04</span><h3 data-i18n="process.s4t">Producție</h3><p data-i18n="process.s4p">Programare CAM, nesting optimizat, tăiere pe masă dublă, control de calitate.</p></li>
-      <li class="reveal"><span class="n">05</span><h3 data-i18n="process.s5t">Livrare sau ridicare</h3><p data-i18n="process.s5p">Piese etichetate pe reper, gata de sudură, îndoire sau montaj.</p></li>
+      <li class="reveal"><span class="n">05</span><h3 data-i18n="process.s5t">Livrare sau ridicare</h3><p data-i18n="process.s5p">Piese etichetate pe reper, îndoite pe abkant acolo unde ați cerut, gata de sudură sau montaj.</p></li>
     </ol>
     <div class="models reveal">
       <div class="model">
@@ -483,7 +490,10 @@
   <div class="wrap reveal">
     <h2 data-i18n="contact.title">Hai să tăiem următorul proiect.</h2>
     <p data-i18n="contact.lead">Trimiteți desenele prin configuratorul online sau contactați-ne direct pentru proiecte complexe, comenzi recurente și acorduri-cadru.</p>
-    <a href="#configurator" class="btn btn-white btn-lg"><span data-i18n="contact.cta">Cere o ofertă</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <div class="cta-actions">
+      <a href="#configurator" class="btn btn-white btn-lg"><span data-i18n="contact.cta">Cere o ofertă</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="#contact" class="btn btn-outline-light btn-lg" id="ctaPhone" hidden><svg class="ic ic-lead"><use href="#i-phone"/></svg><span id="ctaPhoneText"></span></a>
+    </div>
   </div>
 </section>
 
@@ -500,7 +510,7 @@
       <h3 data-i18n="footer.nav">Navigare</h3>
       <a href="#top" data-i18n="nav.home">Acasă</a>
       <a href="#machine" data-i18n="nav.machine">Mașina</a>
-      <a href="#workshop" data-i18n="workshop.kicker">Din atelier</a>
+      <a href="#fabrica" data-i18n="factory.kicker">Din fabrică</a>
       <a href="#materials" data-i18n="nav.materials">Materiale</a>
       <a href="#configurator" data-i18n="nav.cta">Calculează prețul</a>
       <a href="#process" data-i18n="nav.process">Proces</a>
@@ -510,6 +520,7 @@
       <h3 data-i18n="footer.services">Servicii</h3>
       <a href="#services" data-i18n="services.carbon_t">Tăiere laser oțel carbon</a>
       <a href="#services" data-i18n="services.ss_t">Tăiere laser oțel inoxidabil</a>
+      <a href="#services" data-i18n="services.bend_t">Îndoire pe abkant</a>
       <a href="#services" data-i18n="services.custom_t">Componente metalice la comandă</a>
       <a href="#services" data-i18n="services.proto_t">Prototipuri</a>
       <a href="#services" data-i18n="services.batch_t">Producție de serie și comenzi recurente</a>

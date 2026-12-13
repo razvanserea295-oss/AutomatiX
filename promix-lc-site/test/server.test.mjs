@@ -196,6 +196,48 @@ test('renamed executable and wrong extension are rejected', async () => {
   assert.equal(body.files[0].code, 'signature');
 });
 
+test('press brake bending is stored on the BOM line and does not change the automatic price', async () => {
+  const plain = await (await post(validForm())).json();
+  const fd = validForm();
+  fd.set('bom', JSON.stringify([{ id: 'L1', name: 'Consolă', file: 'flansa-DN100_10mm.dxf', material: 'carbon_steel', thickness: 10, qty: 4, bending: true, bends: 3 }]));
+  const r = await post(fd);
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.equal(body.estimate.totals.net, plain.estimate.totals.net);
+  const record = JSON.parse(await fs.readFile(path.join(dataDir, 'orders', body.requestNumber, 'order.json'), 'utf8'));
+  assert.equal(record.bom[0].bending, true);
+  assert.equal(record.bom[0].bends, 3);
+  assert.equal(JSON.parse(await fs.readFile(path.join(dataDir, 'orders', plain.requestNumber, 'order.json'), 'utf8')).bom[0].bending, false);
+});
+
+test('invalid number of bends is rejected; bends without bending are ignored', async () => {
+  for (const bends of [0, 51, 2.5, 'x']) {
+    const fd = validForm();
+    fd.set('bom', JSON.stringify([{ id: 'L1', file: 'flansa-DN100_10mm.dxf', material: 'carbon_steel', thickness: 10, qty: 1, bending: true, bends }]));
+    const r = await post(fd);
+    assert.equal(r.status, 400, `bends=${bends}`);
+    assert.deepEqual((await r.json()).bom, ['line_0_bends']);
+  }
+  const fd = validForm();
+  fd.set('bom', JSON.stringify([{ id: 'L1', file: 'flansa-DN100_10mm.dxf', material: 'carbon_steel', thickness: 10, qty: 1, bending: 'yes', bends: 99 }]));
+  const r = await post(fd);
+  assert.equal(r.status, 200);
+  const record = JSON.parse(await fs.readFile(path.join(dataDir, 'orders', (await r.json()).requestNumber, 'order.json'), 'utf8'));
+  assert.equal(record.bom[0].bending, false);
+  assert.equal(record.bom[0].bends, null);
+});
+
+test('files sent as files[] (the name PHP hosting needs) are accepted', async () => {
+  const fd = validForm();
+  const blob = fd.get('files');
+  fd.delete('files');
+  fd.append('files[]', blob, 'flansa-DN100_10mm.dxf');
+  const r = await post(fd);
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.equal(body.estimate.status, 'complete');
+});
+
 test('BOM line pointing at a file that was not uploaded is rejected', async () => {
   const fd = validForm();
   fd.set('bom', JSON.stringify([{ id: 'L1', file: 'altceva.dxf', material: 'carbon_steel', thickness: 10, qty: 1 }]));

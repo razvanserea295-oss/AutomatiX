@@ -105,7 +105,9 @@ if (isset($_GET['o'])) {
     $bom = '';
     foreach ($r['bom'] as $i => $l) {
         $bom .= '<tr><td>' . ($i + 1) . '</td><td>' . $e($l['name']) . '</td><td>' . $e(plc_material_name($l['material'], 'ro')) . ($l['grade'] ? ' ' . $e($l['grade']) : '')
-            . '</td><td>' . $e($l['thickness'] ?? '—') . '</td><td>' . (int) $l['qty'] . '</td><td>' . $e($l['file'] ?? '—') . '</td></tr>';
+            . '</td><td>' . $e($l['thickness'] ?? '—') . '</td><td>' . (int) $l['qty']
+            . '</td><td>' . (!empty($l['bending']) ? 'da' . (!empty($l['bends']) ? ' (' . (int) $l['bends'] . ' îndoiri/buc)' : '') : '—')
+            . '</td><td>' . $e($l['file'] ?? '—') . '</td></tr>';
     }
     $files = '';
     foreach ($r['files'] as $i => $f) {
@@ -113,7 +115,7 @@ if (isset($_GET['o'])) {
     }
     page($r['number'], '<p><a href="./">← Toate comenzile</a></p><h1>' . $e($r['number']) . '</h1><p class="muted">Primită ' . $e(date('d.m.Y H:i', strtotime($r['createdAt']))) . ' (ora României)</p>'
         . '<table class="kv">' . $rows . '</table>'
-        . '<h2>Repere (BOM)</h2>' . ($bom ? '<table><thead><tr><th>#</th><th>Reper</th><th>Material</th><th>Grosime (mm)</th><th>Buc.</th><th>Fișier</th></tr></thead><tbody>' . $bom . '</tbody></table>' : '<p>—</p>')
+        . '<h2>Repere (BOM)</h2>' . ($bom ? '<table><thead><tr><th>#</th><th>Reper</th><th>Material</th><th>Grosime (mm)</th><th>Buc.</th><th>Îndoire abkant</th><th>Fișier</th></tr></thead><tbody>' . $bom . '</tbody></table>' : '<p>—</p>')
         . '<h2>Fișiere</h2>' . ($files ? '<ul class="files">' . $files . '</ul>' : '<p>—</p>')
         . '<h2>Estimare</h2><p><strong>' . $money($r['clientEstimate']['net'] ?? null) . '</strong> fără TVA</p>'
         . '<p class="note">Calculată în browserul clientului și neverificată de server. Nu este o ofertă: verificați desenele și trimiteți oferta aprobată.</p>');

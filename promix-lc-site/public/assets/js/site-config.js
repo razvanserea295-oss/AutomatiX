@@ -20,7 +20,8 @@ export const SITE = {
     address: '',            // production hall address
     city: '',
     country: 'România',
-    phone: '',              // '+40 ...'
+    phone: '',              // '+40 ...' — shown in the contact list and as a call button
+    phoneName: 'Matei',     // person who answers that number (shown next to it); '' to hide
     email: '',              // public sales address
     hours: '',              // e.g. 'Luni–Vineri 08:00–16:30'
     mapsUrl: '',            // Google Maps link (optional)

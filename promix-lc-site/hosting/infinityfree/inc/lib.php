@@ -217,6 +217,14 @@ function plc_validate_bom($raw, array $fileNames): array
         if (!is_int($qty) && !(is_string($qty) && ctype_digit($qty))) $errors[] = "line_{$i}_qty";
         elseif ((int) $qty < 1 || (int) $qty > 100000) $errors[] = "line_{$i}_qty";
         if ($file !== null && !isset($names[$file])) $errors[] = "line_{$i}_file";
+        $bending = ($l['bending'] ?? false) === true;
+        $b = $l['bends'] ?? null;
+        $bends = null;
+        if ($bending && $b !== null && $b !== '') {
+            // Same rule as lib/validate.mjs: a whole number from 1 to 50 (number or numeric text).
+            if (is_numeric($b) && (float) $b == (int) $b && (int) $b >= 1 && (int) $b <= 50) $bends = (int) $b;
+            else $errors[] = "line_{$i}_bends";
+        }
         $lines[] = [
             'id' => mb_substr((string) ($l['id'] ?? $i), 0, 40, 'UTF-8'),
             'name' => plc_clean($l['name'] ?? '', 120) ?: ($file ?: 'Poz. ' . ($i + 1)),
@@ -226,6 +234,8 @@ function plc_validate_bom($raw, array $fileNames): array
             'thickness' => is_float($thickness) && is_nan($thickness) ? null : $thickness,
             'qty' => (int) $qty,
             'units' => in_array($l['units'] ?? null, PLC_UNITS, true) ? $l['units'] : null,
+            'bending' => $bending, // press brake bending requested (quoted manually)
+            'bends' => $bends,     // bends per piece, if given
         ];
     }
     return [$lines, $errors];
@@ -319,7 +329,10 @@ function plc_bom_text(array $r, string $lang): string
     $out = [];
     foreach ($r['bom'] as $i => $l) {
         $out[] = ($i + 1) . '. ' . $l['name'] . ' — ' . plc_material_name($l['material'], $lang) . ($l['grade'] ? ' ' . $l['grade'] : '')
-            . ', ' . ($l['thickness'] ?? '?') . ' mm × ' . $l['qty'];
+            . ', ' . ($l['thickness'] ?? '?') . ' mm × ' . $l['qty']
+            . (!empty($l['bending']) ? ($lang === 'en'
+                ? ' + press brake bending' . (!empty($l['bends']) ? ' (' . $l['bends'] . ' bends/pc)' : '') . ', quoted separately'
+                : ' + îndoire pe abkant' . (!empty($l['bends']) ? ' (' . $l['bends'] . ' îndoiri/buc)' : '') . ', ofertată separat') : '');
     }
     return implode("\n", $out);
 }
