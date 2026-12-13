@@ -493,6 +493,10 @@ input[type="date"] { color-scheme: light; }
 .cta-band h2 { max-width: 880px; margin: 0 auto; font-size: clamp(30px, 3.6vw, 48px); }
 .cta-band p { max-width: 660px; margin: 20px auto 0; font-size: 18px; color: rgba(255,255,255,.82); }
 .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+@media (max-width: 560px) {
+  .cta-actions { flex-direction: column; align-items: stretch; max-width: 360px; margin-inline: auto; }
+  .cta-actions .btn { justify-content: center; }
+}
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--anthracite); color: rgba(255,255,255,.62); padding: 72px 0 30px; font-size: 14.5px; }

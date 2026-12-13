@@ -20,7 +20,7 @@ export const SITE = {
     address: '',            // production hall address
     city: '',
     country: 'România',
-    phone: '',              // '+40 ...' — shown in the contact list and as a call button
+    phone: '0729 770 003',  // shown as written in the contact list and on the call button; the link dials +40 729 770 003
     phoneName: 'Matei',     // person who answers that number (shown next to it); '' to hide
     email: '',              // public sales address
     hours: '',              // e.g. 'Luni–Vineri 08:00–16:30'

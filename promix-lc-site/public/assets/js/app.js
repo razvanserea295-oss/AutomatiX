@@ -126,13 +126,22 @@ function renderMaterials() {
 }
 
 /* ---------------- contact + footer ---------------- */
+// tel: link for a configured number. A Romanian national number (0729 770 003)
+// becomes +40729770003, so the button also dials correctly from abroad.
+function telHref(phone) {
+  const n = phone.replace(/[^+0-9]/g, '');
+  if (n.startsWith('00')) return `tel:+${n.slice(2)}`;
+  if (n.startsWith('0')) return `tel:+40${n.slice(1)}`;
+  return `tel:${n}`;
+}
+
 function renderContact() {
   const c = SITE.company;
   const ul = $('#contactList');
   ul.replaceChildren();
   const items = [
     ['pin', 'contact.address', [c.address, c.city, c.country].filter(Boolean).join(', '), c.mapsUrl || null, !c.address],
-    ['phone', 'contact.phone', c.phone && c.phoneName ? `${c.phone} · ${c.phoneName}` : c.phone, c.phone ? `tel:${c.phone.replace(/[^+0-9]/g, '')}` : null, !c.phone],
+    ['phone', 'contact.phone', c.phone && c.phoneName ? `${c.phone} · ${c.phoneName}` : c.phone, c.phone ? telHref(c.phone) : null, !c.phone],
     ['mail', 'contact.email', c.email, c.email ? `mailto:${c.email}` : null, !c.email],
     ['clock', 'contact.hours', c.hours, null, !c.hours],
   ];
@@ -156,7 +165,7 @@ function renderContact() {
   const call = $('#ctaPhone');
   call.hidden = !c.phone;
   if (c.phone) {
-    call.href = `tel:${c.phone.replace(/[^+0-9]/g, '')}`;
+    call.href = telHref(c.phone);
     $('#ctaPhoneText').textContent = `${t('contact.call')}: ${c.phone}${c.phoneName ? ` (${c.phoneName})` : ''}`;
   }
 
