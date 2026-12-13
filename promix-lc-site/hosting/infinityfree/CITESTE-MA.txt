@@ -97,10 +97,30 @@ Ce funcționează pe InfinityFree:
   - Fișiere la o comandă: maxim 8 MB fiecare, 10 fișiere, 18 MB în total
     (limitele InfinityFree). Pentru fișiere mai mari clientul vă contactează direct.
   - Prețul e calculat în browserul clientului și NU e re-verificat de server aici
-    (serverul Node de pe laser.automatix.online îl re-verifică). Orice ofertă se
+    (varianta cu server propriu, Node, îl re-verifică). Orice ofertă se
     confirmă oricum manual de voi înainte de producție.
   - Comenzile și fișierele clienților stau în htdocs/data/ — folderul e blocat pentru
     vizitatori. Descarcă-le și șterge-le periodic pe cele vechi (date personale, GDPR).
   - Parolele stau doar în inc/config.php (blocat pentru vizitatori). Nu le pune în alt fișier.
-  - InfinityFree e gratuit, cu limită zilnică de trafic: e bun pentru preview,
-    nu pentru site-ul final. Varianta finală rămâne laser.automatix.online.
+  - InfinityFree e gratuit, cu limită zilnică de trafic: e bun pentru început.
+    Pentru trafic mare există și varianta pregătită pe server propriu.
+
+
+8. DOMENIUL debitare-laser-neamt.ro
+-----------------------------------
+  Domeniul e cumpărat la RoTLD; trebuie doar legat de contul InfinityFree.
+    a) Panou InfinityFree > contul de hosting > "Addon Domains" (sau "Domains") >
+       adaugă  debitare-laser-neamt.ro . Panoul îți arată cele 2 servere de nume
+       (nameservers) de folosit — pentru conturile if0_ de obicei
+       ns1.infinityfree.com și ns2.infinityfree.com. Copiază-le exact de acolo.
+    b) rotld.ro/domadmin > "Servere de nume" > pune cele 2 servere > salvează.
+       Dacă InfinityFree a cerut serverele înainte să accepte domeniul, revino la
+       pasul a) după ce le-ai salvat. Propagarea durează de la câteva minute la 48 de ore.
+    c) InfinityFree face un folder separat pentru domeniu (în File Manager, de ex.
+       debitare-laser-neamt.ro/htdocs). Urcă site-ul acolo, la fel ca la pasul 2,
+       și pune parola din pasul 3 în inc/config.php din folderul nou.
+    d) HTTPS: panou > "Free SSL Certificates" > cere certificat pentru
+       debitare-laser-neamt.ro și www.debitare-laser-neamt.ro.
+    e) La RoTLD, "Validare date" apare "Neverificate": apasă "Validați acum" și urmează
+       pașii de acolo (datele deținătorului domeniului trebuie validate).
+

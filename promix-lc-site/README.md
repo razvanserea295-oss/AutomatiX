@@ -39,6 +39,10 @@ Configuration lives in `.env`; copy `.env.example`. Variables:
 | `TRUST_PROXY` | `0` | Set to `1` behind a proxy. The rate limit then uses `CF-Connecting-IP`, or else the last `X-Forwarded-For` entry. |
 | `SMTP_*`, `MAIL_FROM`, `NOTIFY_TO`, `ATTACH_MAX_MB` | — | Optional e-mail: staff notification plus customer acknowledgement |
 
+## Domain
+
+The site's address is **debitare-laser-neamt.ro** (registered at RoTLD). The link-preview tags in `index.html` and the showreel's end card (`tools/media/endcard.html`, rendered with `node tools/media/render-endcard.cjs`) use it. It can point either to the PHP hosting package (see *Preview on free PHP hosting*) or, through Cloudflare, to the Node server below.
+
 ## Publish on laser.automatix.online
 
 The site runs on the same Windows server as automatix.online and goes out through the same Cloudflare tunnel (tunnel `eb0fd8b3-…`, config in `C:\cloudflared\config.yml`). It listens only on `127.0.0.1:3900`, so it is reachable only through the tunnel.
@@ -182,7 +186,7 @@ python3 tools/make-photos.py /path/to/originals /tmp/media-work                 
 ```
 
 The shots, cuts and crops are listed at the top of both scripts; change them there and re-run.
-`tools/media/endcard.jpg` is the showreel's last frame (logo + address).
+`tools/media/endcard.jpg` is the showreel's last frame (logo + address): edit `tools/media/endcard.html` and run `node tools/media/render-endcard.cjs`.
 To add more photos, put them in `public/assets/media/` and copy one of the `.shot` links in `#fabrica`.
 
 ## DXF analysis — limits

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Builds the upload package for PHP hosting (InfinityFree or any Apache + PHP host):
 #
-#   tools/build-infinityfree.sh [https://your-address]     → dist/promix-lc-infinityfree.zip
+#   tools/build-infinityfree.sh [https://other-address]     → dist/promix-lc-infinityfree.zip
 #
 # Contents of htdocs/: the static site (public/) + hosting/infinityfree/ (.htaccess, api/order.php,
 # admin/, inc/, data/). Upload limits in site-config.js are lowered to what the PHP side accepts.
-# With an address, the link-preview tags (og:url, og:image) point to it; without one they are
-# left out (they would point to laser.automatix.online).
+# The link-preview tags (og:url, og:image) point to https://debitare-laser-neamt.ro; give another
+# address to point them there instead (e.g. a free InfinityFree subdomain).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 URL="${1:-}"; URL="${URL%/}"
@@ -29,9 +29,7 @@ big=$(find "$OUT/htdocs" -type f \( \( -name '*.html' -o -name '*.php' -o -name 
 [ -z "$big" ] || { echo "files too large for InfinityFree:" >&2; echo "$big" >&2; exit 1; }
 
 if [ -n "$URL" ]; then
-  sed -i "s#https://laser.automatix.online#$URL#g" "$OUT/htdocs/index.html"
-else
-  sed -i '/property="og:url"/d; /property="og:image/d; /name="twitter:card"/d' "$OUT/htdocs/index.html"
+  sed -i "s#https://debitare-laser-neamt.ro#$URL#g" "$OUT/htdocs/index.html"
 fi
 
 (cd "$OUT" && rm -f ../promix-lc-infinityfree.zip && zip -qr -X ../promix-lc-infinityfree.zip htdocs CITESTE-MA.txt)
