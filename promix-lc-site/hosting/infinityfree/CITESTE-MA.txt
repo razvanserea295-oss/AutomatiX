@@ -108,6 +108,11 @@ Ce funcționează pe InfinityFree:
   - Parolele stau doar în inc/config.php (blocat pentru vizitatori). Nu le pune în alt fișier.
   - InfinityFree e gratuit, cu limită zilnică de trafic: e bun pentru început.
     Pentru trafic mare există și varianta pregătită pe server propriu.
+  - Un cont cu foarte puține vizite (sub ~5 în 30 de zile) e dezactivat de InfinityFree
+    și apoi șters, iar site-ul dispare și din Google. Citește e-mailurile de la
+    InfinityFree și reactivează contul din panou dacă primești avertisment.
+  - Certificatul HTTPS al domeniului se reînnoiește de mână la ~90 de zile (pasul 8 g):
+    un certificat expirat blochează vizitatorii și pe Google.
 
 
 8. DOMENIUL debitare-laser-neamt.ro
@@ -180,20 +185,41 @@ Ce funcționează pe InfinityFree:
 
 10. GOOGLE (ca site-ul să apară la căutări)
 -------------------------------------------
-  Site-ul e deja pregătit: titlul „Debitare laser Neamț…”, descriere, robots.txt și
-  sitemap.xml. Google îl găsește și singur, dar mai greu; pașii de mai jos grăbesc.
+  Site-ul e deja pregătit pentru Google: titlul „Debitare laser Neamț…”, descrierea,
+  adresa principală (https://debitare-laser-neamt.ro/), robots.txt, sitemap.xml, numele,
+  logo-ul și telefonul firmei. Google îl poate găsi și singur; pașii de mai jos grăbesc.
   Fă-i DUPĂ ce https://debitare-laser-neamt.ro se deschide cu lacăt (pasul 8 g).
 
-    a) Intră pe  search.google.com/search-console  cu contul Google al firmei.
-       "Adaugă o proprietate" > alege "Prefix URL" (NU "Domeniu") și scrie:
+    a) Profilul de firmă Google (cel de pe Google Maps) — CEL MAI IMPORTANT pentru
+       căutările din zonă („debitare laser Neamț”, „tăiere laser lângă mine”):
+       intri în profil > "Editați profilul" > "Contact" > "Site web" > scrii
            https://debitare-laser-neamt.ro/
-    b) Verificare: alege metoda "Fișier HTML". Descarcă fișierul (google....html),
-       trage-l în File Manager în htdocs (lângă index.html), apoi apasă "Verifică".
-       Nu șterge fișierul după aceea.
-    c) În Search Console, la "Sitemapuri", scrie  sitemap.xml  și trimite.
-    d) Sus, în bara de căutare din Search Console, scrie  https://debitare-laser-neamt.ro/
-       și apasă "Solicită indexarea".
-    e) Profilul de firmă Google (Google Maps, unde apare firma): la "Site web" pune
-       https://debitare-laser-neamt.ro . Asta contează cel mai mult la căutările din zonă.
-    f) Verificare: în Google caută  site:debitare-laser-neamt.ro . Pentru un domeniu nou,
-       apariția durează de obicei de la câteva zile la câteva săptămâni.
+       și salvezi. Tot acolo verifică telefonul (0729 770 003) și categoria firmei.
+    b) Search Console: search.google.com/search-console, cu contul Google al firmei.
+       "Adaugă o proprietate" > alege "Prefix URL" (NU "Domeniu": pe InfinityFree gratuit
+       varianta "Domeniu" nu merge) și scrie exact:
+           https://debitare-laser-neamt.ro/
+    c) Verificare: metoda "Fișier HTML". Descarcă fișierul (google….html), trage-l în
+       File Manager în htdocs (lângă index.html), apoi apasă "Verifică".
+       Nu șterge și nu redenumi fișierul niciodată (altfel se pierde verificarea).
+       Dacă verificarea nu trece: alege metoda "Etichetă HTML" și trimite codul primit
+       celui care îți face site-ul, ca să-l pună în pagină.
+    d) "Sitemapuri" > scrie  sitemap.xml  > Trimite.
+    e) Bara de sus din Search Console: scrie  https://debitare-laser-neamt.ro/  >
+       "Solicită indexarea".
+
+  NORMAL PE INFINITYFREE GRATUIT (nu e o problemă a site-ului):
+    - Sistemul de siguranță InfinityFree („Checking your browser”) îl lasă pe Google să
+      intre, dar blochează uneltele de test din Search Console. Așa că poți vedea
+      „Nu s-a putut prelua” la sitemap, erori 403/5xx la „Testează adresa URL live”,
+      sau „Solicită indexarea” poate să nu meargă. Ignoră-le: Google găsește site-ul
+      oricum (din sitemap și din profilul de firmă), doar mai încet.
+    - Ce contează: în Search Console, „Pagini” (indexare) și Setări > „Statistici
+      privind accesarea cu crawlere” / „robots.txt”. Dacă după 2–3 săptămâni robots.txt
+      apare cu eroare acolo, merită scris la suportul InfinityFree.
+    - Durata: de la câteva zile la câteva săptămâni pentru un domeniu nou. Verifici
+      căutând în Google:  site:debitare-laser-neamt.ro
+    - Linkul trimis pe WhatsApp / Facebook nu arată poza de previzualizare: InfinityFree
+      gratuit blochează roboții acestor aplicații. Linkul merge, doar fără poză.
+    - Opțional: Bing Webmaster Tools (bing.com/webmasters) > Import din Google Search
+      Console — și site-ul apare și în Bing, fără altă verificare.

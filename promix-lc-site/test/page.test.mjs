@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
 import { EN } from '../public/assets/js/i18n.js';
+import { SITE } from '../public/assets/js/site-config.js';
 
 const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../public/assets/css/site.css', import.meta.url), 'utf8');
@@ -20,7 +21,8 @@ test('element ids are unique (the scripts look them up by id)', () => {
 
 test('no inline styles or scripts (the CSP forbids them)', () => {
   assert.doesNotMatch(html, /\sstyle="/);
-  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/);
+  // JSON-LD is data, never executed, so the CSP does not apply to it.
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/);
 });
 
 test('every asset the page and the stylesheet reference exists', async () => {
@@ -62,6 +64,16 @@ test('search engines may index the page, at one canonical address', async () => 
   assert.doesNotMatch(robots, /^Disallow: \/$/m);
   const sitemap = await read('../public/sitemap.xml');
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), [site]);
+
+  // Structured data: valid JSON, the same phone as the contact section, a logo that exists.
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  assert.equal(blocks.length, 1);
+  const org = blocks[0]['@graph'].find(n => n['@type'] === 'Organization');
+  const digits = SITE.company.phone.replace(/[^0-9]/g, '');
+  assert.equal(org.telephone, digits.startsWith('0') ? `+40${digits.slice(1)}` : `+${digits}`);
+  assert.equal(org.url, site);
+  assert.ok(org.logo.startsWith(site));
+  await access(new URL(`../public/${org.logo.slice(site.length)}`, import.meta.url));
 
   // The PHP hosting must not send the old preview "noindex" header (the admin page sets its own).
   assert.doesNotMatch(await read('../hosting/infinityfree/.htaccess'), /^\s*Header[^\n]*X-Robots-Tag/m);

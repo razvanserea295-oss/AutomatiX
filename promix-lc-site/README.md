@@ -53,9 +53,12 @@ Connecting it to InfinityFree (full steps in Romanian in `CITESTE-MA.txt`, secti
 **Search engines.** The page is indexable:
 - no `noindex` header (the `.htaccess` line is gone, and `server.mjs` sends it only while `draftMode` is on)
 - `<link rel="canonical">` to `https://debitare-laser-neamt.ro/`, so the free subdomain and `www` count as the same page
-- `robots.txt` with the sitemap, `sitemap.xml`, and a local title and description ("Debitare laser Neamț")
+- `robots.txt` with the sitemap, `sitemap.xml` (one URL, no `lastmod` to keep stale), and a local title and description ("Debitare laser Neamț")
+- JSON-LD (`Organization` + `WebSite`): name, URL, phone (a test keeps it equal to `site-config.js`) and a 512 px PNG logo (`node tools/media/render-logo-png.cjs`). The CSP does not apply to JSON-LD, which is data, not script. Add `LocalBusiness` once there is a street address, which Google requires for it.
 
 The page opens in Romanian for every new visitor, crawlers included; English comes from the RO/EN switch (remembered) or `/?lang=en`. Search Console and Business Profile steps (Romanian) are in `CITESTE-MA.txt`, section 10.
+
+On InfinityFree's free plan the host's JavaScript check lets Google's crawler through, but not Search Console's test fetchers. Expect false "Couldn't fetch" on the sitemap, 403/5xx in the live URL test, and possibly no "Request indexing". Judge by the Page indexing report, Crawl stats and the robots.txt report instead. A Domain property needs a DNS TXT record, which InfinityFree's free nameservers don't support, so use a URL-prefix property verified with the HTML file. Link previews (WhatsApp, Facebook) are blocked by the same check.
 
 If RoTLD rejects InfinityFree's nameservers, the fallback is Cloudflare DNS: InfinityFree's verification CNAME, then an A record to the account's website IP and a `www` CNAME.
 
