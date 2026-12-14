@@ -80,3 +80,9 @@ test('search engines may index the page, at one canonical address', async () => 
   // Crawlers browse in English: the starting language must not come from the browser.
   assert.doesNotMatch(await read('../public/assets/js/i18n.js'), /navigator\.language/);
 });
+
+test('the Google Search Console verification tag is in the page head, once', () => {
+  const head = html.slice(0, html.indexOf('</head>'));
+  assert.equal([...head.matchAll(/<meta name="google-site-verification" content="[\w-]+">/g)].length, 1);
+  assert.equal([...html.matchAll(/google-site-verification/g)].length, 1);
+});

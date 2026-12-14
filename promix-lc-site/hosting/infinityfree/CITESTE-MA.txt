@@ -196,14 +196,15 @@ Ce funcționează pe InfinityFree:
            https://debitare-laser-neamt.ro/
        și salvezi. Tot acolo verifică telefonul (0729 770 003) și categoria firmei.
     b) Search Console: search.google.com/search-console, cu contul Google al firmei.
-       "Adaugă o proprietate" > alege "Prefix URL" (NU "Domeniu": pe InfinityFree gratuit
-       varianta "Domeniu" nu merge) și scrie exact:
+       "Adaugă o proprietate" > alege "Prefix URL" (NU "Domeniu": varianta "Domeniu" cere
+       o înregistrare DNS TXT, pe care InfinityFree gratuit nu o acceptă) și scrie exact:
            https://debitare-laser-neamt.ro/
-    c) Verificare: metoda "Fișier HTML". Descarcă fișierul (google….html), trage-l în
-       File Manager în htdocs (lângă index.html), apoi apasă "Verifică".
-       Nu șterge și nu redenumi fișierul niciodată (altfel se pierde verificarea).
-       Dacă verificarea nu trece: alege metoda "Etichetă HTML" și trimite codul primit
-       celui care îți face site-ul, ca să-l pună în pagină.
+    c) Verificare: alege "Etichetă HTML". Pagina conține deja eticheta cu codul
+       cELnr32r5JHMp9bsvOE_9g1LJauc-ejlQHrW5aAPlSs : dacă Google îți arată același cod,
+       apasă direct "Verifică".
+       Dacă îți arată alt cod: alege metoda "Fișier HTML", descarcă fișierul (google….html),
+       trage-l în File Manager în htdocs (lângă index.html) și apasă "Verifică".
+       Nu șterge și nu redenumi fișierul după aceea (altfel se pierde verificarea).
     d) "Sitemapuri" > scrie  sitemap.xml  > Trimite.
     e) Bara de sus din Search Console: scrie  https://debitare-laser-neamt.ro/  >
        "Solicită indexarea".
