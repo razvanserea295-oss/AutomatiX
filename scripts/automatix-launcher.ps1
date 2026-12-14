@@ -15,6 +15,10 @@ $ProjectRoot = Split-Path -Parent $PSScriptRoot
 $NodeServerJs = Join-Path $ProjectRoot 'dist-server\server\index.js'
 $CloudflaredExe = 'C:\cloudflared\cloudflared.exe'
 $CloudflaredCfg = 'C:\cloudflared\config.yml'
+# Promix LC laser-cutting website (https://laser.automatix.online). Optional:
+# started only if promix-lc-site\ is present. See promix-lc-site\README.md.
+$LaserStart = Join-Path $ProjectRoot 'promix-lc-site\deploy\start-site.ps1'
+$LaserPort  = 3900
 
 $LogDir = Join-Path $ProjectRoot 'logs'
 New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
@@ -92,6 +96,7 @@ function Stop-IfRunning {
 Write-Host '[1/3] Curat instante anterioare...' -ForegroundColor Yellow
 $killed = $false
 if (Stop-IfRunning -Port 3500)              { Write-Host '       - node :3500 oprit' -ForegroundColor DarkGray; $killed = $true }
+if (Stop-IfRunning -Port $LaserPort)        { Write-Host "       - site laser :$LaserPort oprit" -ForegroundColor DarkGray; $killed = $true }
 if (Stop-IfRunning -Name 'ai-service')      { Write-Host '       - ai-service (vechi) oprit' -ForegroundColor DarkGray; $killed = $true }
 if (Stop-IfRunning -Name 'cloudflared')     { Write-Host '       - cloudflared oprit' -ForegroundColor DarkGray; $killed = $true }
 if ($killed) { Start-Sleep -Seconds 2 }
@@ -149,6 +154,15 @@ elseif ($nodeProc.HasExited) { Write-Host "       [!] Serverul a murit. Vezi $No
 else { Write-Host '       [!] Serverul nu raspunde dupa 30s. Vezi logs/node-server.log' -ForegroundColor Yellow }
 Write-Host ''
 
+# Laser website (independent of the ERP: a failure here never blocks the rest).
+$laserPid = $null
+if (Test-Path $LaserStart) {
+  Write-Host "[+]   Pornesc site-ul laser :$LaserPort..." -ForegroundColor Yellow
+  try { $laserPid = & $LaserStart -Port $LaserPort }
+  catch { Write-Host "       [!] $($_.Exception.Message)" -ForegroundColor Yellow }
+  Write-Host ''
+}
+
 # -------------------------------------------------------------------------
 # Start cloudflared.
 # -------------------------------------------------------------------------
@@ -179,6 +193,7 @@ Write-Host ''
 $pidsObj = [PSCustomObject]@{
   node        = $nodeProc.Id
   cloudflared = $tunProc.Id
+  laser       = $laserPid
   started_at  = (Get-Date -Format 'o')
 }
 $pidsObj | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
@@ -189,6 +204,7 @@ Write-Host '==============================================' -ForegroundColor Cya
 Write-Host ''
 Write-Host '  Local LAN   : ' -NoNewline; Write-Host 'http://localhost:3500'    -ForegroundColor White
 Write-Host '  Public HTTPS: ' -NoNewline; Write-Host 'https://automatix.online' -ForegroundColor White
+if ($laserPid) { Write-Host '  Site laser  : ' -NoNewline; Write-Host 'https://laser.automatix.online' -ForegroundColor White }
 Write-Host ''
 Write-Host '  Logs    : ' -NoNewline; Write-Host $LogDir -ForegroundColor White
 Write-Host '  Stop    : ' -NoNewline; Write-Host 'Stop-Automatix.cmd' -ForegroundColor White

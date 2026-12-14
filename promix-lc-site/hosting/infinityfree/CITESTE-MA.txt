@@ -1,0 +1,268 @@
+PROMIX LC — SITE PE INFINITYFREE (preview online pentru client)
+=================================================================
+
+Sunt două arhive, cu același site:
+  promix-lc-infinityfree.zip              prima instalare (pașii 1–3)
+  promix-lc-infinityfree-actualizare.zip  pentru site-ul deja urcat (pasul 9): nu conține
+                                          inc/config.php, deci nu îți înlocuiește parola
+                                          de admin și setările de e-mail
+Fiecare conține:
+  htdocs/          tot site-ul; conținutul lui merge în folderul htdocs de pe InfinityFree
+  CITESTE-MA.txt   acest fișier
+
+Ce funcționează pe InfinityFree:
+  - prezentarea, pozele și filmările mașinii
+  - încărcarea fișierelor CAD (DXF/DWG/STEP/PDF...), BOM-ul și calculul de preț (se face în browser)
+  - trimiterea comenzii: comanda și fișierele se salvează pe server și le vezi în /admin/
+  - opțional: e-mail la fiecare comandă nouă (prin Gmail, vezi pasul 4)
+
+
+1. CONTUL
+---------
+  - Pe infinityfree.com faci cont, apoi "Create Account" (contul de hosting).
+  - Alegi un subdomeniu gratuit, de exemplu  laser.infinityfreeapp.com
+    (orice nume liber; e adresa site-ului până legi domeniul, pasul 8).
+  - Așteaptă până contul apare "Active" (de obicei câteva minute).
+
+
+2. ÎNCĂRCAREA FIȘIERELOR (drag & drop în File Manager)
+------------------------------------------------------
+  InfinityFree NU dezarhivează arhive pe server, deci se încarcă fișierele, nu arhiva.
+
+    a) Pe calculator: click dreapta pe arhivă > "Extract All" / "Extrage tot".
+    b) În panoul InfinityFree, la contul de hosting: "File Manager".
+       Intră în folderul  htdocs  și șterge ce a pus InfinityFree acolo
+       (pagina lor de bun venit, de ex. index2.html).
+    c) Pe calculator deschide folderul  htdocs  din arhiva dezarhivată,
+       selectează TOT (Ctrl+A) — foldere și fișiere, inclusiv .htaccess —
+       și trage-le cu mouse-ul în fereastra File Manager, cât timp ești în htdocs.
+       Folderele (admin, api, assets, data, inc, samples) se încarcă cu tot conținutul.
+    d) Așteaptă să se termine toate încărcările (filmul are 5,5 MB).
+    e) Verifică în File Manager că există:  htdocs/.htaccess, htdocs/index.html,
+       htdocs/api/order.php, htdocs/admin/, htdocs/inc/, htdocs/data/, htdocs/assets/
+       Dacă lipsește  .htaccess  din htdocs, trage-l separat (fără el comenzile nu pleacă).
+       După pasul 3, pagina /admin/ îți arată cu roșu dacă mai lipsește vreun .htaccess.
+
+  Dacă drag & drop nu merge în browserul tău: FileZilla (filezilla-project.org),
+  cu datele din panou > "FTP Details"; în FileZilla, meniul Server > "Force showing
+  hidden files", apoi tragi conținutul folderului htdocs în htdocs de pe server.
+
+
+3. PAROLA PENTRU /admin/  (obligatoriu)
+---------------------------------------
+  Pe server deschide  htdocs/inc/config.php  (File Manager > Edit, sau FileZilla > View/Edit)
+  și schimbă:
+      'admin_password' => 'SCHIMBA-MA',
+  cu o parolă a ta de minimum 8 caractere, de ex.:
+      'admin_password' => 'O-Parola-Lunga-2026',
+  Salvează. Cât timp parola e SCHIMBA-MA, pagina /admin/ rămâne blocată.
+  Comenzile le vezi apoi la:  https://ADRESA-TA/admin/
+
+
+4. E-MAIL LA FIECARE COMANDĂ  (opțional)
+----------------------------------------
+  InfinityFree nu are funcția de mail din PHP, deci se trimite printr-un cont Gmail:
+    a) Contul Google trebuie să aibă verificarea în doi pași activă.
+    b) Google > Securitate > "Parole pentru aplicații" > creezi una (16 litere).
+    c) În htdocs/inc/config.php completezi:
+         'notify_email' => adresa unde vrei să primești comenzile,
+         'smtp' => [ 'host' => 'smtp.gmail.com', 'port' => 465, 'secure' => 'ssl',
+                     'user' => adresa Gmail, 'password' => parola pentru aplicații, ... ]
+  Fără asta site-ul merge la fel; comenzile se văd doar în /admin/.
+  Dacă un e-mail nu pleacă, motivul apare în  htdocs/data/mail-errors.log.
+
+
+5. TEST
+-------
+  - Deschide adresa ta. Prima deschidere poate afișa câteva secunde o verificare
+    InfinityFree ("Checking your browser") — e normal, apoi apare site-ul.
+  - Subdomeniile gratuite (…infinityfreeapp.com) au https:// automat.
+    Pentru domeniul propriu, certificatul se cere separat (pasul 8 g).
+  - Fă o comandă de test cu un fișier exemplu din htdocs/samples, apoi verific-o în /admin/.
+
+
+6. LINKUL PENTRU CLIENT
+-----------------------
+  Trimite clientului adresa: https://debitare-laser-neamt.ro după ce merge cu lacăt
+  (pasul 8), până atunci https://laser.infinityfreeapp.com. Pe WhatsApp / e-mail, de exemplu:
+      "Bună ziua, vă trimit varianta de previzualizare a site-ului Promix LC:
+       https://debitare-laser-neamt.ro — puteți încărca un desen DXF ca să vedeți
+       estimarea de preț. Tarifele afișate sunt orientative, oferta finală o confirmăm noi."
+
+  Site-ul e PUBLIC și poate apărea în Google (pasul 10):
+    - ce nu e confirmat (12 kW, 6000 × 2500, aluminiul) NU se afișează; după confirmare
+      se pune verified: true în assets/js/site-config.js;
+    - tarifele rămân marcate „demonstrative” până se completează prețurile reale în
+      assets/js/pricing-config.js (configured: true).
+
+
+7. LIMITE ȘI SECURITATE
+-----------------------
+  - Fișiere la o comandă: maxim 8 MB fiecare, 10 fișiere, 18 MB în total
+    (limitele InfinityFree). Pentru fișiere mai mari clientul vă contactează direct.
+  - Prețul e calculat în browserul clientului și NU e re-verificat de server aici
+    (varianta cu server propriu, Node, îl re-verifică). Orice ofertă se
+    confirmă oricum manual de voi înainte de producție.
+  - Comenzile și fișierele clienților stau în htdocs/data/ — folderul e blocat pentru
+    vizitatori. Descarcă-le și șterge-le periodic pe cele vechi (date personale, GDPR).
+  - Parolele stau doar în inc/config.php (blocat pentru vizitatori). Nu le pune în alt fișier.
+  - InfinityFree e gratuit, cu limită zilnică de trafic: e bun pentru început.
+    Pentru trafic mare există și varianta pregătită pe server propriu.
+  - Un cont cu foarte puține vizite (sub ~5 în 30 de zile) e dezactivat de InfinityFree
+    și apoi șters, iar site-ul dispare și din Google. Citește e-mailurile de la
+    InfinityFree și reactivează contul din panou dacă primești avertisment.
+  - Certificatul HTTPS al domeniului se reînnoiește de mână la ~90 de zile (pasul 8 g):
+    un certificat expirat blochează vizitatorii și pe Google.
+
+
+8. DOMENIUL debitare-laser-neamt.ro
+-----------------------------------
+  ORDINEA CONTEAZĂ: întâi serverele de nume la RoTLD, abia apoi domeniul în InfinityFree.
+  InfinityFree refuză domeniul până nu vede că folosește serverele lui.
+
+  La RoTLD (pagina domeniului din domadmin):
+    a) Validarea datelor: la "Validare date: Neverificate" apasă "Validați acum" și
+       trimite ce ți se cere (pentru o firmă, de obicei certificatul de înregistrare de la
+       Registrul Comerțului). Trimite-l doar prin pagina RoTLD, nu pe e-mail. E gratuit.
+       Nu aștepta răspunsul, treci la b). Dacă RoTLD îți scrie ulterior un termen,
+       respectă-l: fără validare, domeniul poate fi suspendat.
+       Atenție la e-mailuri false care cer bani pentru "validare": nu plăti nimic.
+    b) Serverele de nume: la "Nameservere" pune exact aceste două:
+           ns1.infinityfree.com
+           ns2.infinityfree.com
+       Fără adrese IP și fără alte servere. "Înregistrări DS" rămâne nesetat
+       (Record not Set). Salvează.
+    c) Confirmarea: RoTLD trimite imediat un e-mail la adresa domeniului (verifică și
+       Spam), cu un link sau o cheie de confirmare. Fără confirmare nu se schimbă nimic.
+       Apoi, în domadmin, la "Nameservere" trebuie să apară cele două servere.
+       Dacă RoTLD refuză serverele cu o eroare, notează mesajul exact: varianta de
+       rezervă e cu Cloudflare (gratuit), pe care o pregătim separat.
+    d) Așteaptă să intre în vigoare: de obicei câteva ore, uneori 1–2 zile. Până atunci
+       browserul spune că site-ul nu există; e normal. Verifici în panoul InfinityFree,
+       cu "Domain Checker".
+
+  La InfinityFree (dash.infinityfree.com):
+    e) Contul de hosting (cel cu laser.infinityfreeapp.com) > "Domains" > "Add Domain" >
+       tip "Custom Domain" > scrie  debitare-laser-neamt.ro  (fără www, fără https).
+       La "Make Alias Of" alege  laser.infinityfreeapp.com : domeniul arată ACELAȘI site,
+       din același htdocs. Nu mai urci nimic; parola, e-mailul și comenzile rămân aceleași.
+       Dacă apare "Your domain is not yet pointing to our nameservers": serverele de la b)
+       nu sunt încă active. Mai încearcă peste câteva ore.
+       Doar dacă nu poți alege alias: lasă "None, create as new website". Atunci
+       InfinityFree face folderul separat  debitare-laser-neamt.ro/htdocs : urci acolo
+       arhiva completă (ca la pasul 2) și copiezi din vechiul htdocs/inc/config.php toate
+       setările (parola, e-mailul). Comenzile vechi rămân în /admin/ de pe subdomeniu.
+    f) Așteaptă până se deschide  http://debitare-laser-neamt.ro  (de obicei în 24 de ore,
+       cel mult 72). Încearcă și  http://www.debitare-laser-neamt.ro .
+       O pagină "suspended domain" sau pagina InfinityFree înseamnă că domeniul încă
+       nu e activ: mai așteaptă.
+    g) HTTPS (lacătul): "Free SSL Certificates" > "New SSL Certificate" > scrie doar
+       debitare-laser-neamt.ro  (www e inclus) > furnizor Let's Encrypt. Apasă butonul care
+       creează singur înregistrările CNAME, apoi "Request Certificate". Când apare
+       "Issued", apasă butonul de instalare. Înregistrările CNAME rămân cum sunt.
+       Certificatul gratuit ține 90 de zile și NU se reînnoiește singur: pune-ți un
+       memento la 60 de zile și cere-l din nou, la fel.
+    h) După ce  https://debitare-laser-neamt.ro  se deschide cu lacăt: se poate porni
+       redirecționarea, adică laser.infinityfreeapp.com, www și http duc toate la
+       https://debitare-laser-neamt.ro. Urci arhiva  promix-lc-infinityfree-DUPA-LACAT-https.zip
+       la fel ca o actualizare (pasul 9), sau în htdocs/.htaccess ștergi "#R " din fața
+       celor 5 linii marcate. NU o porni înainte de lacăt, altfel site-ul nu se mai deschide.
+       Nu șterge niciodată laser.infinityfreeapp.com din cont: domeniul e alias pe el.
+
+
+9. ACTUALIZARE (când primești o versiune nouă a site-ului)
+----------------------------------------------------------
+  Folosește  promix-lc-infinityfree-actualizare.zip : nu conține inc/config.php, deci nu
+  îți înlocuiește parola de admin și setările de e-mail.
+    a) Dezarhivezi, intri în File Manager în htdocs și tragi acolo tot conținutul folderului
+       htdocs din arhivă (ca la pasul 2).
+    b) Dacă te întreabă dacă înlocuiești fișierele existente: da, pentru toate.
+       Nu șterge nimic de pe server (în data/ sunt comenzile).
+    c) Deschide site-ul și apasă Ctrl+F5 ca să vezi versiunea nouă.
+  Dacă ai pornit redirecționarea din pasul 8 h) de mână, o actualizare îți înlocuiește
+  .htaccess: refă pasul 8 h), sau cere arhiva cu redirecționarea deja pornită.
+
+
+10. GOOGLE (ca site-ul să apară la căutări)
+-------------------------------------------
+  Site-ul e deja pregătit pentru Google: titlul „Debitare laser Neamț…”, descrierea,
+  adresa principală (https://debitare-laser-neamt.ro/), robots.txt, sitemap.xml, numele,
+  logo-ul și telefonul firmei. Pe lângă prima pagină are 21 de pagini separate, fiecare
+  pentru alt tip de căutare:
+    Meniul de sus (Mașina · Servicii · Materiale · Proces · Contact)
+      /masina-debitare-laser/                  mașina HSG G6025X PRO, fotografii și film
+      /servicii-debitare-laser/                toate serviciile și piesele
+      /materiale-grosimi-tabla/                materiale și grosimi de tablă
+      /cum-lucram/                             cei cinci pași, de la desen la piesă
+      /contact/                                telefon și cerere de ofertă
+    Servicii
+      /debitare-laser-otel/                    debitare laser oțel carbon, tablă neagră
+      /debitare-laser-inox/                    debitare laser inox
+      /indoire-tabla-abkant/                   îndoire tablă pe abkant
+      /piese-metalice-la-comanda/              piese metalice la comandă
+      /prototipuri-debitare-laser/             prototipuri, piese unicat
+      /productie-serie-piese-metalice/         producție de serie, comenzi recurente
+      /repere-metalice-utilaje-echipamente/    repere pentru utilaje și echipamente
+    Piese
+      /flanse-taiate-laser/                    flanșe
+      /placi-de-baza-ancoraj/                  plăci de bază, plăci de ancoraj
+      /gusee-rigidizari-metalice/              gusee și rigidizări
+      /suporti-console-metalice/               suporți și console
+      /discuri-roti-capace-metalice/           discuri, roți, capace
+      /tabla-perforata-la-comanda/             tablă perforată, panouri perforate
+    Ghiduri
+      /pret-debitare-laser/                    cum se calculează prețul
+      /fisier-dxf-debitare-laser/              cum se pregătește fișierul DXF
+      /intrebari-frecvente/                    întrebări frecvente
+  Toate sunt în sitemap.xml. Google le poate găsi și singur; pașii de mai jos grăbesc.
+  Fă-i DUPĂ ce https://debitare-laser-neamt.ro se deschide cu lacăt (pasul 8 g).
+
+    a) Profilul de firmă Google (cel de pe Google Maps) — CEL MAI IMPORTANT pentru
+       căutările din zonă („debitare laser Neamț”, „tăiere laser lângă mine”):
+       intri în profil > "Editați profilul" > "Contact" > "Site web" > scrii
+           https://debitare-laser-neamt.ro/
+       și salvezi. Tot acolo verifică telefonul (0729 770 003) și categoria firmei.
+    b) Search Console: search.google.com/search-console, cu contul Google al firmei.
+       "Adaugă o proprietate" > alege "Prefix URL" (NU "Domeniu": varianta "Domeniu" cere
+       o înregistrare DNS TXT, pe care InfinityFree gratuit nu o acceptă) și scrie exact:
+           https://debitare-laser-neamt.ro/
+    c) Verificare: alege "Etichetă HTML". Pagina conține deja eticheta cu codul
+       cELnr32r5JHMp9bsvOE_9g1LJauc-ejlQHrW5aAPlSs : dacă Google îți arată același cod,
+       apasă direct "Verifică".
+       Dacă îți arată alt cod: alege metoda "Fișier HTML", descarcă fișierul (google….html),
+       trage-l în File Manager în htdocs (lângă index.html) și apasă "Verifică".
+       Nu șterge și nu redenumi fișierul după aceea (altfel se pierde verificarea).
+    d) "Sitemapuri" > scrie  sitemap.xml  > Trimite.
+    e) Bara de sus din Search Console: scrie  https://debitare-laser-neamt.ro/  >
+       "Solicită indexarea". Poți face la fel și pentru fiecare pagină de mai sus
+       (ex.  https://debitare-laser-neamt.ro/debitare-laser-inox/ ), câte una pe zi.
+    f) După o actualizare care adaugă pagini: "Sitemapuri" > sitemap.xml > retrimite.
+
+  CE MAI AJUTĂ (în afara site-ului, făcut de firmă):
+    - Profilul de firmă Google: categoria principală potrivită (ex. „Serviciu de tăiere
+      cu laser” / „Laser cutting service”), la "Servicii" adaugă: debitare laser oțel,
+      debitare laser inox, îndoire tablă pe abkant, piese metalice la comandă,
+      prototipuri, producție de serie, flanșe, plăci de bază, tablă perforată; poze reale
+      cu mașina și cu piese; postări din când în când.
+    - Recenzii reale de la clienți mulțumiți (cereți-le după livrare). Nu cumpărați și
+      nu scrieți recenzii false: Google le șterge și poate penaliza profilul.
+    - Un link de pe site-ul Promix Precast (cofraje-prefabricate-beton.ro) către
+      https://debitare-laser-neamt.ro/ — un link de la un site real ajută mult.
+    - Firma trecută cu același nume și același telefon în cataloage (ex. listafirme,
+      paginiaurii, Facebook). Numele și telefonul identice peste tot contează.
+
+  NORMAL PE INFINITYFREE GRATUIT (nu e o problemă a site-ului):
+    - Sistemul de siguranță InfinityFree („Checking your browser”) îl lasă pe Google să
+      intre, dar blochează uneltele de test din Search Console. Așa că poți vedea
+      „Nu s-a putut prelua” la sitemap, erori 403/5xx la „Testează adresa URL live”,
+      sau „Solicită indexarea” poate să nu meargă. Ignoră-le: Google găsește site-ul
+      oricum (din sitemap și din profilul de firmă), doar mai încet.
+    - Ce contează: în Search Console, „Pagini” (indexare) și Setări > „Statistici
+      privind accesarea cu crawlere” / „robots.txt”. Dacă după 2–3 săptămâni robots.txt
+      apare cu eroare acolo, merită scris la suportul InfinityFree.
+    - Durata: de la câteva zile la câteva săptămâni pentru un domeniu nou. Verifici
+      căutând în Google:  site:debitare-laser-neamt.ro
+    - Linkul trimis pe WhatsApp / Facebook nu arată poza de previzualizare: InfinityFree
+      gratuit blochează roboții acestor aplicații. Linkul merge, doar fără poză.
+    - Opțional: Bing Webmaster Tools (bing.com/webmasters) > Import din Google Search
+      Console — și site-ul apare și în Bing, fără altă verificare.

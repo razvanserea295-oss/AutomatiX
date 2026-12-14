@@ -101,7 +101,8 @@ export default defineConfig(({ mode }) => {
       globals: true,
       environment: 'happy-dom',
       setupFiles: './src/test/setup.ts',
-      exclude: ['**/node_modules/**', '**/dist/**', '**/dist-server/**', '**/dist-electron/**', 'tests/e2e/**'],
+      // promix-lc-site/ is a standalone website with its own node:test suite (`npm test` there).
+      exclude: ['**/node_modules/**', '**/dist/**', '**/dist-server/**', '**/dist-electron/**', 'tests/e2e/**', 'promix-lc-site/**'],
       coverage: {
         provider: 'v8',
         reporter: ['text-summary', 'html', 'lcov'],

@@ -1,0 +1,64 @@
+# Promix LC — Apache settings for PHP hosting (InfinityFree and similar).
+# Mirrors server.mjs: security headers, file types, caching, 404 page, order endpoint.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Send every visitor to https://debitare-laser-neamt.ro (free subdomain, www and http).
+  # OFF until the domain has a working SSL certificate, or the site would stop opening.
+  # To turn it on, remove "#R " from the 7 lines below, or build with:
+  #   tools/build-infinityfree.sh --redirect
+  # The first rule adds the final "/" to page addresses (/debitare-laser-inox) in the same step.
+#R RewriteCond %{REQUEST_FILENAME} -d
+#R RewriteRule ^(.*[^/])$ https://debitare-laser-neamt.ro/$1/ [L,R=301]
+#R RewriteCond %{HTTP_HOST} !^debitare-laser-neamt\.ro$ [NC]
+#R RewriteRule ^ https://debitare-laser-neamt.ro%{REQUEST_URI} [L,R=301]
+#R RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#R RewriteCond %{HTTPS} off
+#R RewriteRule ^ https://debitare-laser-neamt.ro%{REQUEST_URI} [L,R=301]
+
+  # The order form posts to /api/order (same URL as the Node server).
+  RewriteRule ^api/order/?$ api/order.php [L]
+</IfModule>
+
+AddType video/mp4 .mp4
+AddType image/webp .webp
+AddType image/avif .avif
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+AddType text/javascript .js .mjs
+AddType application/dxf .dxf
+AddDefaultCharset utf-8
+
+# Hidden files (.htaccess, .git, ...) are never served.
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-Frame-Options "DENY"
+
+  <FilesMatch "\.(html|css|js|mjs)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|png|svg|mp4|dxf)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
