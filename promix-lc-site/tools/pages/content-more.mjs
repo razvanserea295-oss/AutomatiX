@@ -437,40 +437,39 @@ export const MORE = [
     group: 'part',
     crumb: 'Suporți și console',
     title: 'Suporți și console metalice tăiate laser | Promix LC',
-    description: 'Suporți metalici și console din oțel carbon sau inox, tăiate laser după DXF și îndoite pe abkant în aceeași comandă. Vedeți online prețul estimativ.',
+    description: 'Suporți metalici și console din oțel carbon sau inox, tăiate laser după DXF și, la nevoie, îndoite pe abkant în aceeași comandă. Preț estimativ online.',
     kicker: 'Plani sau îndoiți · oțel carbon · inox',
     h1: 'Suporți și console metalice la comandă, din tablă tăiată laser',
-    lead: 'Executăm suporți metalici și console după desenul dumneavoastră: plăcuțe plane cu găuri de prindere și găuri alungite sau piese îndoite în L, U ori Z pe abkant, din oțel carbon sau inox.',
+    lead: 'Executăm suporți metalici și console după desenul dumneavoastră: plăcuțe plane cu găuri de prindere și găuri alungite sau piese îndoite pe abkant în L, U ori Z, din oțel carbon sau inox.',
     cta: 'Încarcă desenul suportului',
     service: { name: 'Suporți și console metalice la comandă', type: 'Execuție suporți și console metalice din tablă, prin tăiere laser și îndoire' },
     body: `
-      <p>Aproape orice utilaj sau structură metalică are nevoie de <strong>suporți și console</strong>: piese care prind un motor, un senzor, un cilindru, un traseu de cabluri sau o țeavă de cadrul pe care stau. La Promix LC, suporții metalici se taie cu laserul din tablă de <a href="/debitare-laser-otel/">oțel carbon</a> sau de <a href="/debitare-laser-inox/">inox</a>, după fișierul dumneavoastră, cu conturul, găurile de prindere și găurile alungite în același program de tăiere. Consolele care nu rămân plane se îndoaie apoi pe abkant, în aceeași comandă.</p>
+      <p>Aproape orice utilaj sau structură metalică are nevoie de <strong>suporți și console</strong>: piese care fixează pe cadru un motor, un senzor, un cilindru, un jgheab pentru cabluri sau o conductă. La Promix LC, suporții metalici se taie cu laserul din tablă de <a href="/debitare-laser-otel/">oțel carbon</a> sau de <a href="/debitare-laser-inox/">inox</a>, după fișierul dumneavoastră, cu conturul, găurile de prindere și găurile alungite în același program de tăiere, iar consolele se îndoaie apoi pe abkant.</p>
 
       <h2>Suporți metalici plani și console îndoite</h2>
-      <p>Un <strong>suport plan</strong> este o plăcuță cu contur și găuri: se taie direct din tablă și primește preț estimativ instant din DXF. O <strong>consolă îndoită</strong>, în L, U sau Z, pornește de la desfășurată: laserul taie forma plană, apoi piesa trece pe <a href="/indoire-tabla-abkant/">abkant</a>, la unghiurile din desen. La aceste piese vedeți pe loc prețul tăierii, iar îndoirea apare în oferta confirmată, după analiza desenului. Lungimea de îndoire, grosimea și raza posibile se confirmă pentru fiecare reper.</p>
-      <p>Dacă ansamblul are nevoie și de rigidizări sau de o placă de prindere, le puteți comanda în aceeași cerere: vedeți <a href="/gusee-rigidizari-metalice/">gusee și rigidizări</a> și <a href="/placi-de-baza-ancoraj/">plăci de bază și de ancoraj</a>.</p>
+      <p>Un <strong>suport plan</strong> este o plăcuță cu contur și găuri: se taie direct din tablă și, pentru grosimile din tabelul de proces, primește preț estimativ instant din DXF. O <strong>consolă îndoită</strong>, în L, U sau Z, pornește de la desfășurată: laserul taie forma plană, apoi piesa trece pe <a href="/indoire-tabla-abkant/">abkant</a>, la unghiurile din desen. La aceste piese vedeți pe loc prețul tăierii, iar îndoirea apare în oferta confirmată, după analiza desenului; tot atunci se confirmă ce se poate îndoi la fiecare reper.</p>
+      <p>Rigidizările și plăcile de prindere ale aceluiași ansamblu le puteți include în aceeași cerere: vedeți <a href="/gusee-rigidizari-metalice/">gusee și rigidizări</a> și <a href="/placi-de-baza-ancoraj/">plăci de bază și de ancoraj</a>.</p>
       {{photo:gallery-cabin}}
 
       <h2>Ce informații trimiteți pentru un suport metalic</h2>
       <ul class="checks">
       <li><strong>Fișierul DXF</strong> al piesei plane sau, la consolele îndoite, desfășurata, la scara 1:1, în milimetri.</li>
       <li><strong>Materialul, marca și grosimea</strong>, de exemplu S235JR, S355 sau inox 304.</li>
-      <li><strong>Cantitatea pe fiecare reper.</strong> Dacă suportul are o variantă stânga și una dreapta, în oglindă, trimiteți-le ca repere separate, mai ales când se îndoaie.</li>
+      <li><strong>Cantitatea pe fiecare reper.</strong> La consolele îndoite, varianta stânga și cea dreapta, în oglindă, sunt repere diferite: trimiteți-le separat.</li>
       <li>Pentru piesele îndoite: <strong>unghiul, cotele și direcția</strong> fiecărei îndoiri, la <em>Observații</em>, plus desenul piesei finite (PDF, STEP sau DWG), dacă îl aveți.</li>
-      <li><strong>Cotele importante pentru montaj</strong>, de exemplu distanța dintre găurile care trebuie să se suprapună cu cele din cadru, și toleranțele, trecute în desen.</li>
+      <li><strong>Cotele și toleranțele importante pentru montaj</strong>, de exemplu distanța dintre găurile care se suprapun cu cele din cadru, trecute în desen.</li>
       <li>O mențiune în câmpul <em>Cerințe speciale de finisare</em>, dacă piesa se vopsește ulterior, la dumneavoastră sau la alt furnizor.</li>
       </ul>
 
       <h2>Cum desenați consola în DXF</h2>
-      <p>Pe lângă regulile din <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>, la suporți și console contează câteva detalii specifice:</p>
+      <p>Pe lângă regulile din <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>, la suporți și console contează și:</p>
       <ul>
       <li><strong>Găurile alungite</strong>, folosite pentru reglaj, se desenează ca un contur închis: două arce și două linii sau o polilinie închisă.</li>
-      <li><strong>Nu lăsați liniile de îndoire pe un strat vizibil.</strong> Calculatorul citește orice linie vizibilă ca tăiere, așa că o linie de îndoire ar apărea ca un contur deschis și ar mări lungimea de tăiere. Puneți-le pe un strat oprit sau descrieți îndoirile la <em>Observații</em>.</li>
-      <li><strong>Găurile apropiate de linia de îndoire</strong> se pot deforma la îndoire. Dacă nu le puteți îndepărta, semnalați-le în cerere, ca să le verificăm înainte de ofertă.</li>
-      <li><strong>Găurile mai mici decât grosimea tablei</strong> se verifică la analiza tehnică; menționați-le în descriere.</li>
+      <li><strong>Nu lăsați liniile de îndoire pe un strat vizibil.</strong> Calculatorul le-ar citi ca tăiere: fiecare ar deveni un contur deschis, cu o străpungere și o lungime de tăiere în plus. Puneți-le pe un strat oprit sau descrieți îndoirile la <em>Observații</em>.</li>
+      <li><strong>Țineți găurile departe de linia de îndoire.</strong> O gaură prea apropiată se poate ovaliza; dacă poziția ei este impusă de montaj, scrieți acest lucru în cerere, ca să o verificăm înainte de ofertă.</li>
       <li><strong>Un singur suport pe fișier</strong>, cu materialul și grosimea în nume, de exemplu <code>consola_S235_6mm.dxf</code>, ca materialul și grosimea să fie precompletate.</li>
       </ul>
-      <p>Descărcați <a href="/samples/suport-S235_6mm.dxf">exemplul de suport din S235, de 6 mm</a> și încărcați-l în configurator: vedeți lungimea de tăiere, străpungerile, gabaritul și găurile detectate.</p>
+      <p>Descărcați <a href="/samples/suport-S235_6mm.dxf">exemplul de suport din S235, de 6 mm</a>, o plăcuță cu patru găuri de prindere, o gaură centrală și o gaură alungită, și încărcați-l în configurator ca să vedeți ce citește calculatorul.</p>
 
       <h2>Oțel carbon sau inox pentru suporți</h2>
       <div class="table-wrap">
@@ -483,22 +482,22 @@ export const MORE = [
       </table>
       </div>
       <p class="table-note">Grosimi din tabelele de proces HSG (v25.03 V2.0); fezabilitatea fiecărui suport, plan sau îndoit, se confirmă la ofertare.</p>
-      <p>La oțel carbon, muchia tăiată cu oxigen are un strat subțire de oxid; la inox, tăiat cu azot, muchia rămâne curată, gata de sudură sau de montaj. Alegeți grosimea după sarcina pe care o preia suportul: tabla mai subțire se taie mai repede și se îndoaie mai ușor.</p>
+      <p>La oțel carbon, muchia are un strat subțire de oxid, iar la inox rămâne fără oxidare. Grosimea o alegeți după sarcina suportului; tabla mai subțire se taie mai repede și se îndoaie mai ușor.</p>
 
       <h2>Ce influențează prețul unui suport</h2>
       <ul>
-      <li><strong>Găurile și găurile alungite.</strong> Fiecare contur are propria străpungere, deci un suport cu multe găuri mici costă mai mult decât unul cu același perimetru și mai puține găuri.</li>
+      <li><strong>Găurile și găurile alungite.</strong> Fiecare contur are propria străpungere, deci un suport cu multe găuri mici costă mai mult decât unul cu aceeași lungime totală de tăiere, dar cu mai puține contururi.</li>
       <li><strong>Grosimea.</strong> Pe tabla groasă viteza de tăiere scade mult.</li>
-      <li><strong>Cantitatea și gruparea.</strong> Programarea CAM și pregătirea mașinii se împart la numărul de bucăți, iar pregătirea se face o dată pentru fiecare material și grosime: grupați în aceeași comandă suporții de același fel.</li>
-      <li><strong>Îndoirea.</strong> Se ofertează după analiza desenului, în funcție de numărul de îndoiri, de dimensiuni și de cantitate.</li>
+      <li><strong>Cantitatea și gruparea.</strong> Programarea CAM și pregătirea mașinii se împart la numărul de bucăți, iar pregătirea se face o dată pentru fiecare material și grosime: grupați în aceeași comandă suporții din același material și de aceeași grosime.</li>
+      <li><strong>Îndoirea</strong> se ofertează separat, în funcție de numărul de îndoiri, de dimensiuni și de cantitate.</li>
       </ul>
       <p>Detaliile sunt pe pagina <a href="/pret-debitare-laser/">cum se calculează prețul debitării laser</a>.</p>
 
       <h2>De la primul suport la serie</h2>
-      <p>Un suport nou se poate testa mai întâi ca <a href="/prototipuri-debitare-laser/">prototip</a>, fără costuri de sculă. Dacă după montajul de probă mutați o gaură, încărcați din nou fișierul și vedeți estimarea actualizată. Pentru suporții folosiți constant pe o linie de utilaje, programele CAM rămân salvate, iar comenzile repetate se pot discuta ca <a href="/productie-serie-piese-metalice/">producție de serie</a>. Piesele vin etichetate pe reper, ca să știți ce suport merge pe ce poziție. Alte piese de acest fel găsiți la <a href="/repere-metalice-utilaje-echipamente/">repere metalice pentru utilaje și echipamente</a>.</p>
+      <p>Un suport nou se poate testa mai întâi ca <a href="/prototipuri-debitare-laser/">prototip</a>, fără costuri de sculă. Dacă după montajul de probă mutați o gaură, încărcați din nou fișierul și vedeți estimarea actualizată. Pentru suporții care se repetă de la un utilaj la altul, programele CAM rămân salvate, iar comenzile recurente le puteți discuta direct cu noi (vedeți <a href="/productie-serie-piese-metalice/">producție de serie</a>). Piesele vin etichetate pe reper, ca să știți ce suport merge pe ce poziție. Alte piese de acest fel: <a href="/repere-metalice-utilaje-echipamente/">repere metalice pentru utilaje și echipamente</a>.</p>
 
       <h2>Cum comandați suporții</h2>
-      <p>Încărcați în <a href="/#configurator">configurator</a> câte un DXF pentru fiecare suport, alegeți materialul, grosimea și cantitatea, iar la consolele îndoite bifați <em>Îndoire pe abkant</em> și completați numărul de îndoiri pe bucată. Alegeți cine furnizează materialul, Promix LC sau dumneavoastră, și trimiteți cererea, fără cont. Numărul cererii apare pe ecran, iar oferta confirmată, cu prețul și termenul, o primiți după ce un specialist analizează desenele.</p>
+      <p>Pentru fiecare suport încărcați în <a href="/#configurator">configurator</a> un DXF separat, apoi alegeți materialul, grosimea și cantitatea. La consolele îndoite bifați <em>Îndoire pe abkant</em>; numărul de îndoiri pe bucată este opțional. Precizați cine furnizează materialul, dumneavoastră sau Promix LC, și trimiteți cererea; nu aveți nevoie de cont. După analiza desenelor, un specialist vă trimite oferta confirmată, cu prețul și termenul.</p>
       <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Încarcă desenul suportului</a></p>
 `,
   },
@@ -516,33 +515,33 @@ export const MORE = [
     cta: 'Încarcă desenul discului',
     service: { name: 'Discuri, roți și capace metalice la comandă', type: 'Tăiere laser discuri, rondele, roți dințate plane și capace din tablă' },
     body: `
-      <p>Un <strong>disc metalic tăiat laser</strong> pornește de la un cerc, dar rareori rămâne doar atât: are o gaură centrală, găuri de prindere, un canal de pană sau un profil dințat. Laserul taie toate aceste contururi în același program, fără scule sau matrițe dedicate, așa că un disc cu diametru nestandard sau o roată dințată plană se execută la fel de simplu ca o piesă obișnuită. Lucrăm din <a href="/debitare-laser-otel/">oțel carbon</a> și din <a href="/debitare-laser-inox/">inox</a>, după desenul dumneavoastră.</p>
+      <p>Un <strong>disc metalic tăiat laser</strong> pornește de la un cerc, dar rareori rămâne doar atât: are o gaură centrală, găuri de prindere, un canal de pană sau un profil dințat. Laserul taie toate aceste contururi în același program, fără scule sau matrițe dedicate, așa că un disc cu diametru nestandard sau o roată dințată plană se programează și se taie ca orice altă piesă. Lucrăm din <a href="/debitare-laser-otel/">oțel carbon</a> și din <a href="/debitare-laser-inox/">inox</a>, după desenul dumneavoastră.</p>
 
       <h2>Ce discuri, roți și capace metalice tăiem</h2>
       <h3>Discuri și rondele metalice la comandă</h3>
-      <p>Discuri pline, discuri cu gaură centrală, inele, rondele (șaibe) cu diametre care nu se găsesc în standard, distanțiere plane și discuri de capăt pentru tamburi sau role. O rondelă se desenează simplu, din două cercuri concentrice: conturul exterior și gaura.</p>
+      <p>Discuri pline, discuri cu gaură centrală, inele, rondele (șaibe) cu diametre care nu se găsesc în standarde, distanțiere plane și discuri de capăt pentru tamburi sau role. O rondelă se desenează simplu, din două cercuri concentrice: conturul exterior și gaura.</p>
       <h3>Roți dințate plane</h3>
-      <p>Laserul urmează profilul dinților așa cum este desenat, deci DXF-ul trebuie să conțină <strong>profilul complet al fiecărui dinte</strong>, nu doar cercul de divizare și numărul de dinți. Generatoarele de roți dințate din programele CAD exportă adesea profilul ca spline sau ca polilinie cu multe segmente; calculatorul le citește pe amândouă, cu condiția ca conturul să fie închis. Canalul de pană și gaura pentru arbore fac parte din conturul interior și se desenează direct în el. Dacă roata are cerințe de precizie, treceți-le în desen: le verificăm la analiza tehnică, înainte de ofertă.</p>
+      <p>Laserul urmează profilul dinților așa cum este desenat, deci DXF-ul trebuie să conțină <strong>profilul complet al fiecărui dinte</strong>, nu doar cercul de divizare și numărul de dinți. Generatoarele de roți dințate din programele CAD exportă adesea profilul ca spline sau ca polilinie cu multe segmente; calculatorul le citește pe amândouă. Verificați doar ca profilul să formeze un contur închis, fără avertismentul „contururi deschise”. Gaura pentru arbore și canalul de pană formează împreună un singur contur interior: desenați-le ca un contur închis, cu arcul de cerc întrerupt în dreptul canalului, nu ca un cerc și un dreptunghi suprapuse. Dacă roata are cerințe de precizie, treceți-le în desen: le verificăm la analiza tehnică, înainte de ofertă.</p>
       <h3>Capace metalice</h3>
-      <p>Capace de vizitare, plăci de închidere pentru carcase și utilaje, capace rotunde sau dreptunghiulare cu găuri de prindere pe contur. Un capac dreptunghiular cu margini îndoite se taie mai întâi plan, apoi se îndoaie pe <a href="/indoire-tabla-abkant/">abkant</a>: încărcați desfășurata și descrieți îndoirile la <em>Observații</em>. Pentru capacele cu fante sau găuri de ventilație, vedeți și <a href="/tabla-perforata-la-comanda/">tablă perforată la comandă</a>.</p>
+      <p>Capace de vizitare, plăci de închidere pentru carcase și utilaje, capace rotunde sau dreptunghiulare cu găuri de prindere pe contur. Un capac dreptunghiular cu margini îndoite se taie mai întâi plan, apoi se îndoaie pe <a href="/indoire-tabla-abkant/">abkant</a>: încărcați desfășurata, bifați îndoirea în listă și treceți la <em>Observații</em> unghiul și înălțimea marginilor. Pentru capacele cu fante sau găuri de ventilație, vedeți și <a href="/tabla-perforata-la-comanda/">tablă perforată la comandă</a>.</p>
       {{photo:gallery-cutting}}
 
       <h2>Cum desenați un disc sau o roată în DXF</h2>
       <ul>
-      <li><strong>Ștergeți axele și crucile de centru.</strong> Pe desenele de discuri apar aproape mereu axe de simetrie. Calculatorul ignoră cotele și textele, dar orice linie vizibilă este considerată tăiere, așa că axele se șterg sau se mută pe un strat oprit.</li>
+      <li><strong>Ștergeți axele și marcajele de centru.</strong> Pe desenele de discuri apar aproape mereu axe de simetrie. Calculatorul ignoră cotele și textele, dar orice linie vizibilă este considerată tăiere, așa că axele se șterg sau se mută pe un strat oprit.</li>
       <li><strong>Desenați cercurile ca cercuri</strong> ori de câte ori programul CAD permite, nu ca zeci de segmente scurte: conturul rămâne curat și ușor de verificat.</li>
-      <li><strong>Discul din mijlocul unui inel se trimite separat.</strong> Dacă vreți și discul care rămâne în interiorul unei rondele, nu îl desenați în același fișier: calculatorul ar vedea două piese și ar afișa avertismentul „mai multe piese în fișier”. Faceți un fișier pentru inel și unul pentru disc.</li>
-      <li><strong>Găurile pe cerc</strong> se desenează în poziția lor reală. Dacă le-ați multiplicat cu o matrice polară, verificați în listă că numărul de găuri afișat este cel corect.</li>
+      <li><strong>Un disc tăiat din interiorul unui inel se trimite separat.</strong> Dacă îl desenați în același fișier, în gaura inelului, calculatorul îl numără ca a doua piesă și afișează avertismentul „mai multe piese în fișier”. Faceți un fișier pentru inel și unul pentru disc; așezarea pieselor pe tablă se stabilește la programarea CAM.</li>
+      <li><strong>Găurile pe cerc</strong> se desenează în poziția lor reală. Dacă le-ați multiplicat cu o matrice polară, verificați dacă numărul de găuri afișat în listă este cel corect.</li>
       <li><strong>Numele fișierului</strong> poate precompleta materialul și grosimea, de exemplu <code>disc_S355_12mm.dxf</code> sau <code>capac-inox-2mm.dxf</code>.</li>
       </ul>
       <p>Regulile generale, de la scara 1:1 la contururile închise, sunt în <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>.</p>
 
       <h2>Material: oțel carbon sau inox</h2>
-      <p>Pentru discuri de capăt, roți și capace de utilaje se folosește de obicei oțelul carbon S235 sau S355, tăiat cu oxigen, la grosimi de {{CS_RANGE}}; muchia are un strat subțire de oxid. Inoxul 304 sau 316 se taie cu azot, la {{SS_RANGE}}, iar muchia rămâne fără oxidare. Alegeți inoxul pentru capacele vizibile și pentru piesele expuse la umiditate. Pentru rondele și distanțiere subțiri, verificați listele de grosimi pe paginile de material: la inox, gama începe mai jos decât la oțel carbon. Pentru altă grosime, trimiteți cererea la analiză tehnică.</p>
+      <p>Pentru discuri de capăt, roți și capace de utilaje se folosește de obicei oțelul carbon S235 sau S355, tăiat cu oxigen, în grosimi de {{CS_RANGE}}; muchia are un strat subțire de oxid. Inoxul 304 sau 316 se taie cu azot, în grosimi de {{SS_RANGE}}, iar muchia rămâne fără oxidare. Alegeți inoxul pentru capacele vizibile și pentru piesele expuse la umiditate. La rondelele și distanțierele subțiri, comparați cele două game: la inox, lista de grosimi începe mai jos. Pentru o grosime care nu este în listă, trimiteți desenul la analiză tehnică.</p>
 
       <h2>Ce influențează prețul pieselor rotunde</h2>
       <ul>
-      <li><strong>Materialul se estimează pe gabarit.</strong> Când materialul îl furnizăm noi, estimarea îl calculează pe dreptunghiul care încadrează piesa, cu un adaos pentru pierderi; la un disc, acesta este pătratul cu latura egală cu diametrul. Dacă aveți deja tabla, o puteți aduce; atunci nu plătiți materialul, ci recepția lui.</li>
+      <li><strong>Materialul se estimează pe gabarit.</strong> Când materialul îl furnizăm noi, estimarea îl calculează pe dreptunghiul care încadrează piesa, cu un adaos pentru pierderi; la un disc, acesta este pătratul cu latura egală cu diametrul. Dacă aveți deja tabla, o puteți aduce: în estimare apare atunci recepția materialului, nu prețul tablei.</li>
       <li><strong>Dinții lungesc tăierea.</strong> O roată dințată are un contur mult mai lung decât un disc de același diametru, deci timpul de tăiere crește.</li>
       <li><strong>Fiecare gaură este o străpungere:</strong> gaura centrală, găurile de prindere și decupajele de ușurare se adună.</li>
       <li><strong>Grosimea și cantitatea.</strong> Discurile groase se taie mult mai încet, iar programarea și pregătirea mașinii se împart la numărul de bucăți.</li>
@@ -550,7 +549,7 @@ export const MORE = [
       <p>Vedeți <a href="/pret-debitare-laser/">cum se calculează prețul debitării laser</a>. Pentru discurile cu găuri pe cerc folosite la îmbinarea țevilor, consultați pagina <a href="/flanse-taiate-laser/">flanșe tăiate laser</a>.</p>
 
       <h2>Cum comandați</h2>
-      <p>Încărcați în <a href="/#configurator">configurator</a> fiecare disc, roată sau capac în fișierul lui și verificați în listă gabaritul și numărul de găuri: un disc trebuie să apară cu gabaritul egal cu diametrul pe ambele direcții. Completați cantitatea și marca materialului, bifați îndoirea acolo unde este cazul și trimiteți cererea. Prețul afișat este estimativ; oferta confirmată, cu prețul și termenul, vine după ce un specialist Promix LC analizează desenele. Pentru o singură bucată de probă, vedeți <a href="/prototipuri-debitare-laser/">prototipuri</a>, iar pentru loturi care se repetă, <a href="/productie-serie-piese-metalice/">producție de serie</a>. Alte tipuri de repere sunt pe pagina <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
+      <p>Încărcați în <a href="/#configurator">configurator</a> fiecare disc, roată sau capac în fișierul lui și verificați în listă gabaritul și numărul de găuri: la un disc, gabaritul afișat trebuie să fie egal cu diametrul, pe ambele direcții; altfel, unitățile fișierului nu sunt cele corecte. Alegeți materialul și grosimea, completați cantitatea și marca, bifați îndoirea acolo unde este cazul și trimiteți cererea. Prețul afișat este estimativ; oferta confirmată, cu prețul și termenul, vine după ce un specialist Promix LC analizează desenele. Pentru o singură bucată de probă, vedeți <a href="/prototipuri-debitare-laser/">prototipuri</a>, iar pentru loturi care se repetă, <a href="/productie-serie-piese-metalice/">producție de serie</a>. Alte tipuri de repere sunt pe pagina <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
       <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Încarcă desenul discului</a></p>
 `,
   },
@@ -564,17 +563,17 @@ export const MORE = [
     description: 'Tablă perforată la comandă din oțel carbon sau inox: forma, pasul și zonele de găuri le alegeți dumneavoastră. Tăiere laser după DXF, preț estimativ online.',
     kicker: 'Panouri perforate · model propriu · oțel și inox',
     h1: 'Tablă perforată la comandă, după modelul dumneavoastră',
-    lead: 'Tăiem cu laserul panouri perforate din oțel carbon și inox, cu găurile, fantele și zonele fără perforație exact unde le-ați desenat, împreună cu conturul și găurile de prindere ale panoului.',
+    lead: 'Tăiem cu laserul panouri perforate din oțel carbon și inox, cu găurile, fantele și zonele fără perforație acolo unde le-ați desenat, împreună cu conturul și găurile de prindere ale panoului.',
     cta: 'Încarcă modelul de perforare',
     service: { name: 'Tablă perforată la comandă', type: 'Perforare și tăiere laser a panourilor din tablă, după modelul clientului' },
     body: `
-      <p>Tabla perforată din comerț vine în modele și formate fixe. Când aveți nevoie de altă formă a găurilor, de alt pas, de o ramă fără găuri sau de decupaje pentru montaj, soluția este <strong>tabla perforată la comandă</strong>, tăiată cu laserul după fișierul dumneavoastră. Conturul panoului, perforația și găurile de prindere se taie în același program, din <a href="/debitare-laser-otel/">oțel carbon</a> sau din <a href="/debitare-laser-inox/">inox</a>, iar panoul se poate îndoi apoi pe <a href="/indoire-tabla-abkant/">abkant</a>, dacă desenul o cere.</p>
+      <p>Tabla perforată din comerț vine în modele și formate standard. Când aveți nevoie de altă formă a găurilor, de alt pas, de o ramă fără găuri sau de decupaje pentru montaj, soluția este <strong>tabla perforată la comandă</strong>, tăiată cu laserul după fișierul dumneavoastră. Conturul panoului, perforația și găurile de prindere se taie în același program, din <a href="/debitare-laser-otel/">oțel carbon</a> sau din <a href="/debitare-laser-inox/">inox</a>, iar panoul se poate îndoi apoi pe <a href="/indoire-tabla-abkant/">abkant</a>, dacă desenul o cere.</p>
 
       <h2>Panouri perforate pentru utilaje, ventilație și arhitectură</h2>
       <ul class="checks">
       <li>apărători și protecții pentru utilaje, prin care se vede zona de lucru și circulă aerul</li>
       <li>panouri de ventilație pentru carcase, dulapuri și echipamente</li>
-      <li>site și grătare pentru separarea materialelor în agricultură</li>
+      <li>site și grătare pentru utilaje agricole</li>
       <li>panouri decorative pentru fațade, garduri, mobilier metalic și amenajări</li>
       <li>capace și uși perforate pentru echipamente industriale</li>
       </ul>
@@ -583,21 +582,22 @@ export const MORE = [
       <h2>Cum desenați modelul de perforare în DXF</h2>
       <ul>
       <li><strong>Desenați fiecare gaură ca geometrie închisă</strong>: cerc sau polilinie închisă. Hașurile nu sunt citite de calculator, așa că un model desenat ca hașură nu apare ca perforație.</li>
-      <li><strong>Puteți folosi blocuri.</strong> O gaură desenată ca bloc și multiplicată în matrice este citită, inclusiv în blocurile imbricate. Ce stă pe straturi oprite sau înghețate este ignorat.</li>
-      <li><strong>Verificați numărul de găuri.</strong> După încărcare, lista afișează câte găuri și câte străpungeri a găsit calculatorul. Dacă numărul este mai mic decât în model, unele găuri sunt pe un strat oprit, sunt hașuri sau nu sunt închise.</li>
+      <li><strong>Puteți folosi blocuri.</strong> Calculatorul citește blocurile, inclusiv pe cele imbricate, deci o gaură definită ca bloc și multiplicată într-o matrice apare de câte ori a fost inserată. Ce stă pe straturi oprite sau înghețate este ignorat.</li>
+      <li><strong>Transformați textele și logo-urile în contururi</strong> (polilinii sau spline): entitățile de tip text sunt ignorate. Insulele din interiorul literelor, de exemplu la O, A sau B, cad la tăiere dacă nu le legați de panou prin punți.</li>
+      <li><strong>Verificați numărul de găuri.</strong> După încărcare, lista afișează câte găuri și câte străpungeri a găsit calculatorul. Dacă numărul este mai mic decât în model, verificați dacă unele găuri sunt pe un strat oprit, sunt desenate ca hașură sau nu sunt închise.</li>
       <li><strong>Lăsați o ramă fără găuri</strong> pe marginea panoului, pentru rigiditate și pentru găurile de prindere, și țineți perforația departe de liniile de îndoire.</li>
-      <li><strong>Nu micșorați excesiv puntea dintre găuri.</strong> Un model foarte des, mai ales în tablă subțire, acumulează căldură și poate deforma panoul. Îl verificăm la analiza tehnică și vă spunem dacă trebuie modificat, înainte de ofertă.</li>
-      <li><strong>Găurile mai mici decât grosimea tablei</strong> le semnalați în cerere; se verifică la analiza tehnică.</li>
-      <li><strong>Un panou pe fișier</strong>, cu materialul și grosimea în nume, de exemplu <code>panou-inox-2mm.dxf</code>.</li>
+      <li><strong>Nu micșorați excesiv puntea dintre găuri.</strong> Un model foarte des, mai ales în tablă subțire, acumulează căldură și poate deforma panoul. Îl verificăm la analiza tehnică, înainte de ofertă.</li>
+      <li><strong>Găurile cu diametrul mai mic decât grosimea tablei</strong> le semnalați în cerere; se verifică la analiza tehnică.</li>
+      <li><strong>Un panou pe fișier.</strong> Dacă numele conține materialul și grosimea, de pildă <code>panou-inox-2mm.dxf</code>, acestea se precompletează.</li>
       </ul>
-      <p>Restul regulilor sunt în <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>.</p>
+      <p>Dacă la un model foarte des apare avertismentul „fișier prea complex”, estimarea nu cuprinde tot panoul; trimiteți cererea, iar prețul se stabilește la analiza tehnică. Restul regulilor sunt în <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>.</p>
       {{photo:gallery-exchange}}
 
       <h2>De ce numărul de găuri contează în preț</h2>
-      <p>La un panou perforat, <strong>numărul de străpungeri</strong> cântărește mult în preț: fiecare gaură este un contur separat, cu propria străpungere și cu deplasarea capului laser până la următoarea. Un panou cu mii de găuri mici poate costa mai mult decât unul cu fante mai mari care lasă aceeași suprafață deschisă. Mai sunt câteva lucruri de știut:</p>
+      <p>La un panou perforat, <strong>numărul de străpungeri</strong> cântărește mult în preț: fiecare gaură este un contur separat, cu propria străpungere și cu deplasarea capului laser până la următoarea. Un panou cu mii de găuri mici poate costa mai mult decât unul cu fante mai mari care lasă aceeași suprafață deschisă. În plus:</p>
       <ul>
       <li><strong>Grosimea contează de două ori:</strong> pe tabla groasă durează mai mult și tăierea, și fiecare străpungere.</li>
-      <li><strong>Materialul se estimează pe gabaritul panoului</strong>, cu un adaos pentru pierderi, nu pe suprafața rămasă după perforare. Masa afișată în listă ține însă cont de găuri, fiind calculată din suprafața netă.</li>
+      <li><strong>Materialul se estimează pe gabaritul panoului.</strong> Când îl furnizăm noi, se calculează pe dreptunghiul care încadrează panoul, cu un adaos pentru pierderi, nu pe suprafața rămasă după perforare. Masa afișată în listă ține însă cont de găuri, fiind calculată din suprafața netă.</li>
       <li><strong>Gazul se calculează separat:</strong> oxigen la oțel carbon, azot la inox.</li>
       <li><strong>Cantitatea împarte costurile fixe:</strong> programarea CAM și pregătirea mașinii nu se repetă pentru fiecare panou identic din lot.</li>
       </ul>
@@ -606,7 +606,7 @@ export const MORE = [
       <h2>Oțel carbon sau inox pentru panouri perforate</h2>
       <div class="table-wrap">
       <table class="mat-table">
-      <thead><tr><th>Material</th><th>Grosimi</th><th>Gaz</th><th>Când îl alegeți</th></tr></thead>
+      <thead><tr><th>Material</th><th>Grosimi</th><th>Gaz</th><th>Recomandat pentru</th></tr></thead>
       <tbody>
       <tr><td>Oțel carbon S235, S355 și alte mărci uzuale</td><td>{{CS_RANGE}}</td><td>Oxigen (O₂)</td><td>apărători, site și grătare robuste, panouri care se vopsesc ulterior</td></tr>
       <tr><td>Inox 304, 316</td><td>{{SS_RANGE}}</td><td>Azot (N₂)</td><td>panouri vizibile, decorative sau expuse la umiditate; muchia găurilor rămâne fără oxidare</td></tr>
@@ -614,10 +614,10 @@ export const MORE = [
       </table>
       </div>
       <p class="table-note">Lista completă a grosimilor este pe paginile de <a href="/debitare-laser-otel/">oțel carbon</a> și de <a href="/debitare-laser-inox/">inox</a>; fezabilitatea fiecărui model se confirmă la ofertare.</p>
-      <p>Pentru panourile subțiri, gama de grosimi la inox începe mai jos decât la oțel carbon. Dacă panoul de oțel se vopsește la dumneavoastră sau la alt furnizor, menționați acest lucru la <em>Cerințe speciale de finisare</em>. Pentru panourile atinse des cu mâna puteți cere <strong>debavurarea</strong>, din opțiunile comenzii.</p>
+      <p>La inox, gama începe de la o grosime mai mică decât la oțel carbon, lucru util pentru panourile subțiri, decorative sau de ventilație. Dacă panoul de oțel se vopsește la dumneavoastră sau la alt furnizor, menționați acest lucru la <em>Cerințe speciale de finisare</em>. Pentru panourile atinse des cu mâna puteți cere <strong>debavurarea</strong>, din opțiunile comenzii; ea se aplică întregii comenzi.</p>
 
       <h2>Cum comandați un panou perforat</h2>
-      <p>Încărcați DXF-ul panoului în <a href="/#configurator">configurator</a>, verificați gabaritul și numărul de găuri, apoi alegeți materialul, grosimea și cantitatea. Dacă panoul are margini îndoite, cum sunt casetele, ușile sau carcasele, încărcați desfășurata, bifați <em>Îndoire pe abkant</em> și descrieți îndoirile la <em>Observații</em>. Un model decorativ aflat în PDF, AI sau SVG îl puteți trimite pentru analiză tehnică; prețul instant se calculează numai din DXF. Numărul cererii apare pe ecran, iar oferta confirmată o trimite un specialist Promix LC după analiza desenelor. Un panou de probă se poate executa mai întâi ca <a href="/prototipuri-debitare-laser/">prototip</a>, înainte de lot; alte repere găsiți la <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
+      <p>Încărcați DXF-ul panoului în <a href="/#configurator">configurator</a>, verificați gabaritul și numărul de găuri, apoi alegeți materialul, grosimea și cantitatea. Dacă panoul are margini îndoite, cum sunt casetele, ușile sau carcasele, încărcați desfășurata, bifați <em>Îndoire pe abkant</em> și treceți la <em>Observații</em> unghiurile și cotele marginilor. Un model decorativ salvat ca PDF, AI sau SVG îl puteți trimite la analiză tehnică; prețul instant se calculează numai din DXF. După trimitere, numărul cererii apare pe ecran; oferta confirmată vine de la un specialist Promix LC, după analiza desenelor. Un panou de probă se poate executa mai întâi ca <a href="/prototipuri-debitare-laser/">prototip</a>, înainte de lot; alte repere găsiți la <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
       <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Încarcă modelul de perforare</a></p>
 `,
   },

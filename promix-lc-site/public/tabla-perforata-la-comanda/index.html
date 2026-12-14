@@ -147,7 +147,7 @@
       </nav>
       <p class="kicker kicker-light">Panouri perforate · model propriu · oțel și inox</p>
       <h1>Tablă perforată la comandă, după modelul dumneavoastră</h1>
-      <p class="page-lead">Tăiem cu laserul panouri perforate din oțel carbon și inox, cu găurile, fantele și zonele fără perforație exact unde le-ați desenat, împreună cu conturul și găurile de prindere ale panoului.</p>
+      <p class="page-lead">Tăiem cu laserul panouri perforate din oțel carbon și inox, cu găurile, fantele și zonele fără perforație acolo unde le-ați desenat, împreună cu conturul și găurile de prindere ale panoului.</p>
       <div class="cta-row">
         <a href="/#configurator" class="btn btn-primary btn-lg"><span>Încarcă modelul de perforare</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="tel:+40729770003" class="btn btn-outline-light btn-lg"><svg class="ic ic-lead" aria-hidden="true"><use href="#i-phone"/></svg><span>Sunați: 0729 770 003 (Matei)</span></a>
@@ -158,13 +158,13 @@
 
   <div class="wrap page-grid">
     <article class="prose">
-<p>Tabla perforată din comerț vine în modele și formate fixe. Când aveți nevoie de altă formă a găurilor, de alt pas, de o ramă fără găuri sau de decupaje pentru montaj, soluția este <strong>tabla perforată la comandă</strong>, tăiată cu laserul după fișierul dumneavoastră. Conturul panoului, perforația și găurile de prindere se taie în același program, din <a href="/debitare-laser-otel/">oțel carbon</a> sau din <a href="/debitare-laser-inox/">inox</a>, iar panoul se poate îndoi apoi pe <a href="/indoire-tabla-abkant/">abkant</a>, dacă desenul o cere.</p>
+<p>Tabla perforată din comerț vine în modele și formate standard. Când aveți nevoie de altă formă a găurilor, de alt pas, de o ramă fără găuri sau de decupaje pentru montaj, soluția este <strong>tabla perforată la comandă</strong>, tăiată cu laserul după fișierul dumneavoastră. Conturul panoului, perforația și găurile de prindere se taie în același program, din <a href="/debitare-laser-otel/">oțel carbon</a> sau din <a href="/debitare-laser-inox/">inox</a>, iar panoul se poate îndoi apoi pe <a href="/indoire-tabla-abkant/">abkant</a>, dacă desenul o cere.</p>
 
       <h2>Panouri perforate pentru utilaje, ventilație și arhitectură</h2>
       <ul class="checks">
       <li>apărători și protecții pentru utilaje, prin care se vede zona de lucru și circulă aerul</li>
       <li>panouri de ventilație pentru carcase, dulapuri și echipamente</li>
-      <li>site și grătare pentru separarea materialelor în agricultură</li>
+      <li>site și grătare pentru utilaje agricole</li>
       <li>panouri decorative pentru fațade, garduri, mobilier metalic și amenajări</li>
       <li>capace și uși perforate pentru echipamente industriale</li>
       </ul>
@@ -173,24 +173,25 @@
       <h2>Cum desenați modelul de perforare în DXF</h2>
       <ul>
       <li><strong>Desenați fiecare gaură ca geometrie închisă</strong>: cerc sau polilinie închisă. Hașurile nu sunt citite de calculator, așa că un model desenat ca hașură nu apare ca perforație.</li>
-      <li><strong>Puteți folosi blocuri.</strong> O gaură desenată ca bloc și multiplicată în matrice este citită, inclusiv în blocurile imbricate. Ce stă pe straturi oprite sau înghețate este ignorat.</li>
-      <li><strong>Verificați numărul de găuri.</strong> După încărcare, lista afișează câte găuri și câte străpungeri a găsit calculatorul. Dacă numărul este mai mic decât în model, unele găuri sunt pe un strat oprit, sunt hașuri sau nu sunt închise.</li>
+      <li><strong>Puteți folosi blocuri.</strong> Calculatorul citește blocurile, inclusiv pe cele imbricate, deci o gaură definită ca bloc și multiplicată într-o matrice apare de câte ori a fost inserată. Ce stă pe straturi oprite sau înghețate este ignorat.</li>
+      <li><strong>Transformați textele și logo-urile în contururi</strong> (polilinii sau spline): entitățile de tip text sunt ignorate. Insulele din interiorul literelor, de exemplu la O, A sau B, cad la tăiere dacă nu le legați de panou prin punți.</li>
+      <li><strong>Verificați numărul de găuri.</strong> După încărcare, lista afișează câte găuri și câte străpungeri a găsit calculatorul. Dacă numărul este mai mic decât în model, verificați dacă unele găuri sunt pe un strat oprit, sunt desenate ca hașură sau nu sunt închise.</li>
       <li><strong>Lăsați o ramă fără găuri</strong> pe marginea panoului, pentru rigiditate și pentru găurile de prindere, și țineți perforația departe de liniile de îndoire.</li>
-      <li><strong>Nu micșorați excesiv puntea dintre găuri.</strong> Un model foarte des, mai ales în tablă subțire, acumulează căldură și poate deforma panoul. Îl verificăm la analiza tehnică și vă spunem dacă trebuie modificat, înainte de ofertă.</li>
-      <li><strong>Găurile mai mici decât grosimea tablei</strong> le semnalați în cerere; se verifică la analiza tehnică.</li>
-      <li><strong>Un panou pe fișier</strong>, cu materialul și grosimea în nume, de exemplu <code>panou-inox-2mm.dxf</code>.</li>
+      <li><strong>Nu micșorați excesiv puntea dintre găuri.</strong> Un model foarte des, mai ales în tablă subțire, acumulează căldură și poate deforma panoul. Îl verificăm la analiza tehnică, înainte de ofertă.</li>
+      <li><strong>Găurile cu diametrul mai mic decât grosimea tablei</strong> le semnalați în cerere; se verifică la analiza tehnică.</li>
+      <li><strong>Un panou pe fișier.</strong> Dacă numele conține materialul și grosimea, de pildă <code>panou-inox-2mm.dxf</code>, acestea se precompletează.</li>
       </ul>
-      <p>Restul regulilor sunt în <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>.</p>
+      <p>Dacă la un model foarte des apare avertismentul „fișier prea complex”, estimarea nu cuprinde tot panoul; trimiteți cererea, iar prețul se stabilește la analiza tehnică. Restul regulilor sunt în <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>.</p>
       <figure>
         <img src="/assets/media/gallery-exchange-800.webp" srcset="/assets/media/gallery-exchange-800.webp 800w, /assets/media/gallery-exchange-1600.webp 1600w" sizes="(max-width: 1080px) calc(100vw - 36px), 780px" width="800" height="533" loading="lazy" decoding="async" alt="Masa de schimb și unitatea de filtrare a fumului">
         <figcaption>Masa de schimb și unitatea de filtrare a fumului. Imagine reală din fabrica Promix LC.</figcaption>
       </figure>
 
       <h2>De ce numărul de găuri contează în preț</h2>
-      <p>La un panou perforat, <strong>numărul de străpungeri</strong> cântărește mult în preț: fiecare gaură este un contur separat, cu propria străpungere și cu deplasarea capului laser până la următoarea. Un panou cu mii de găuri mici poate costa mai mult decât unul cu fante mai mari care lasă aceeași suprafață deschisă. Mai sunt câteva lucruri de știut:</p>
+      <p>La un panou perforat, <strong>numărul de străpungeri</strong> cântărește mult în preț: fiecare gaură este un contur separat, cu propria străpungere și cu deplasarea capului laser până la următoarea. Un panou cu mii de găuri mici poate costa mai mult decât unul cu fante mai mari care lasă aceeași suprafață deschisă. În plus:</p>
       <ul>
       <li><strong>Grosimea contează de două ori:</strong> pe tabla groasă durează mai mult și tăierea, și fiecare străpungere.</li>
-      <li><strong>Materialul se estimează pe gabaritul panoului</strong>, cu un adaos pentru pierderi, nu pe suprafața rămasă după perforare. Masa afișată în listă ține însă cont de găuri, fiind calculată din suprafața netă.</li>
+      <li><strong>Materialul se estimează pe gabaritul panoului.</strong> Când îl furnizăm noi, se calculează pe dreptunghiul care încadrează panoul, cu un adaos pentru pierderi, nu pe suprafața rămasă după perforare. Masa afișată în listă ține însă cont de găuri, fiind calculată din suprafața netă.</li>
       <li><strong>Gazul se calculează separat:</strong> oxigen la oțel carbon, azot la inox.</li>
       <li><strong>Cantitatea împarte costurile fixe:</strong> programarea CAM și pregătirea mașinii nu se repetă pentru fiecare panou identic din lot.</li>
       </ul>
@@ -199,7 +200,7 @@
       <h2>Oțel carbon sau inox pentru panouri perforate</h2>
       <div class="table-wrap">
       <table class="mat-table">
-      <thead><tr><th>Material</th><th>Grosimi</th><th>Gaz</th><th>Când îl alegeți</th></tr></thead>
+      <thead><tr><th>Material</th><th>Grosimi</th><th>Gaz</th><th>Recomandat pentru</th></tr></thead>
       <tbody>
       <tr><td>Oțel carbon S235, S355 și alte mărci uzuale</td><td>3–40 mm</td><td>Oxigen (O₂)</td><td>apărători, site și grătare robuste, panouri care se vopsesc ulterior</td></tr>
       <tr><td>Inox 304, 316</td><td>1–40 mm</td><td>Azot (N₂)</td><td>panouri vizibile, decorative sau expuse la umiditate; muchia găurilor rămâne fără oxidare</td></tr>
@@ -207,10 +208,10 @@
       </table>
       </div>
       <p class="table-note">Lista completă a grosimilor este pe paginile de <a href="/debitare-laser-otel/">oțel carbon</a> și de <a href="/debitare-laser-inox/">inox</a>; fezabilitatea fiecărui model se confirmă la ofertare.</p>
-      <p>Pentru panourile subțiri, gama de grosimi la inox începe mai jos decât la oțel carbon. Dacă panoul de oțel se vopsește la dumneavoastră sau la alt furnizor, menționați acest lucru la <em>Cerințe speciale de finisare</em>. Pentru panourile atinse des cu mâna puteți cere <strong>debavurarea</strong>, din opțiunile comenzii.</p>
+      <p>La inox, gama începe de la o grosime mai mică decât la oțel carbon, lucru util pentru panourile subțiri, decorative sau de ventilație. Dacă panoul de oțel se vopsește la dumneavoastră sau la alt furnizor, menționați acest lucru la <em>Cerințe speciale de finisare</em>. Pentru panourile atinse des cu mâna puteți cere <strong>debavurarea</strong>, din opțiunile comenzii; ea se aplică întregii comenzi.</p>
 
       <h2>Cum comandați un panou perforat</h2>
-      <p>Încărcați DXF-ul panoului în <a href="/#configurator">configurator</a>, verificați gabaritul și numărul de găuri, apoi alegeți materialul, grosimea și cantitatea. Dacă panoul are margini îndoite, cum sunt casetele, ușile sau carcasele, încărcați desfășurata, bifați <em>Îndoire pe abkant</em> și descrieți îndoirile la <em>Observații</em>. Un model decorativ aflat în PDF, AI sau SVG îl puteți trimite pentru analiză tehnică; prețul instant se calculează numai din DXF. Numărul cererii apare pe ecran, iar oferta confirmată o trimite un specialist Promix LC după analiza desenelor. Un panou de probă se poate executa mai întâi ca <a href="/prototipuri-debitare-laser/">prototip</a>, înainte de lot; alte repere găsiți la <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
+      <p>Încărcați DXF-ul panoului în <a href="/#configurator">configurator</a>, verificați gabaritul și numărul de găuri, apoi alegeți materialul, grosimea și cantitatea. Dacă panoul are margini îndoite, cum sunt casetele, ușile sau carcasele, încărcați desfășurata, bifați <em>Îndoire pe abkant</em> și treceți la <em>Observații</em> unghiurile și cotele marginilor. Un model decorativ salvat ca PDF, AI sau SVG îl puteți trimite la analiză tehnică; prețul instant se calculează numai din DXF. După trimitere, numărul cererii apare pe ecran; oferta confirmată vine de la un specialist Promix LC, după analiza desenelor. Un panou de probă se poate executa mai întâi ca <a href="/prototipuri-debitare-laser/">prototip</a>, înainte de lot; alte repere găsiți la <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
       <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Încarcă modelul de perforare</a></p>
     </article>
     <aside class="page-aside">
