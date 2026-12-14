@@ -86,9 +86,20 @@ function jsonLd(page, url) {
     '@type': 'Organization', '@id': `${SITE_URL}#organization`, name: SITE.brand, url: SITE_URL,
     logo: `${SITE_URL}assets/img/logo-promix-lc-512.png`,
     ...(c.phone ? { telephone: intlPhone(c.phone) } : {}),
+    ...(c.email ? { email: c.email } : {}),
+    ...(c.address ? {
+      address: {
+        '@type': 'PostalAddress', streetAddress: c.address,
+        ...(c.city ? { addressLocality: c.city } : {}), addressCountry: 'RO',
+      },
+    } : {}),
   };
   const graph = [
     org,
+    {
+      '@type': 'WebSite', '@id': `${SITE_URL}#website`, name: SITE.brand, url: SITE_URL,
+      inLanguage: 'ro', publisher: { '@id': `${SITE_URL}#organization` },
+    },
     {
       '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description,
       inLanguage: 'ro', isPartOf: { '@id': `${SITE_URL}#website` }, breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -149,6 +160,7 @@ export function renderPage(page) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/montserrat-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="module" src="/assets/js/page.js"></script>
@@ -200,7 +212,7 @@ ${page.body.trim()}
     <aside class="page-aside">
       <div class="aside-card">
         <p class="aside-title">${icon('upload')}<span>Preț estimativ pe loc</span></p>
-        <p>Încărcați fișierul DXF: vedeți lungimea de tăiere, străpungerile și prețul estimativ. Oferta finală o confirmă un specialist.</p>
+        <p>Încărcați fișierul DXF și vedeți lungimea de tăiere, numărul de străpungeri și prețul. Oferta finală o confirmă un specialist.</p>
         <a href="/#configurator" class="btn btn-white btn-block"><span>Calculează prețul</span>${icon('arrow')}</a>${asideCall}
       </div>
       <nav class="aside-links" aria-label="Alte pagini">
@@ -227,7 +239,7 @@ ${related}
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="/assets/img/logo-promix-lc-dark.svg" alt="Promix LC — Laser Cutting" width="136" height="46">
-      <p>Tăiere laser industrială · oțel carbon · oțel inoxidabil · componente la comandă</p>
+      <p>Tăiere laser industrială în județul Neamț · oțel carbon · oțel inoxidabil · piese la comandă</p>
       <div class="footer-legal">${legal}</div>
     </div>
     <nav class="footer-col" aria-label="Navigare">
