@@ -11,6 +11,12 @@ Public website for **Promix LC** (laser cutting): company and machine presentati
 - Real footage of the HSG G6025X PRO: a muted background loop in the hero (pause button; not loaded for
   visitors who ask for reduced motion or data saving), a 40-second showreel and a photo gallery with a
   lightbox in the *Din fabrică* section, and a real photo of the machine in *Mașina*. See *Photos and video*.
+- Motion:
+  - pages morph into each other with cross-document View Transitions (`@view-transition` in `site.css` plus `assets/js/vt.js`, a classic script in `<head>`)
+  - a home card or part figure grows into the page's hero, then back; the header stays put and the nav underline slides
+  - the "Ce tăiem" section has a morphing contour cut by a laser spot (`assets/js/motion.js`), hero drawings are cut in, and hero glow shapes morph
+  - all of it is off for visitors who ask for reduced motion; text never depends on it
+  - browsers without View Transitions (e.g. Firefox) navigate normally
 - Plain HTML/CSS/JS with no build step; zero-framework Node server
 - Separate from the AutomatiX desktop app: nothing outside this folder is used or changed
 
