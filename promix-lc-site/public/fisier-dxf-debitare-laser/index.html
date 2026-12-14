@@ -114,7 +114,7 @@
       </nav>
       <p class="kicker kicker-light">Ghid pentru desenatori și ingineri</p>
       <h1>Cum pregătiți fișierul DXF pentru tăierea laser</h1>
-      <p class="page-lead">Un fișier DXF curat înseamnă preț instant corect și mai puține întrebări înainte de producție. Iată ce citește calculatorul nostru și cum să vă pregătiți desenul.</p>
+      <p class="page-lead">Un fișier DXF curat înseamnă o estimare calculată din geometria reală și mai puține întrebări înainte de producție. Iată ce citește calculatorul nostru și cum să vă pregătiți desenul.</p>
       <div class="cta-row">
         <a href="/#configurator" class="btn btn-primary btn-lg"><span>Încarcă DXF și vezi prețul</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="tel:+40729770003" class="btn btn-outline-light btn-lg"><svg class="ic ic-lead" aria-hidden="true"><use href="#i-phone"/></svg><span>Sunați: 0729 770 003 (Matei)</span></a>
@@ -132,23 +132,23 @@
         <li><strong>Fără chenar, indicator sau linii ajutătoare.</strong> Orice linie vizibilă din desen este considerată contur de tăiere.</li>
         <li><strong>Fără linii duble</strong> suprapuse.</li>
         <li>Salvat ca <strong>DXF text (ASCII)</strong>, nu binar.</li>
-        <li>Numele fișierului cu <strong>materialul și grosimea</strong>, de exemplu <code>flansa_S235_10mm.dxf</code> sau <code>capac_inox_3mm.dxf</code>.</li>
+        <li>Numele fișierului cu <strong>materialul și grosimea</strong>, de exemplu <code>flansa-S235-10mm.dxf</code> sau <code>capac-inox-3mm.dxf</code>.</li>
       </ul>
 
       <h2>Scara și unitățile de măsură</h2>
-      <p>Desenați piesa la dimensiunea reală. Calculatorul citește unitățile din fișier (variabila <code>$INSUNITS</code>). Dacă fișierul nu are unități, presupune milimetri și afișează avertismentul „fără unități → mm”. După încărcare, verificați gabaritul afișat în listă: dacă o placă de 200 mm apare de 20 sau de 2000 mm, unitățile nu sunt corecte. Unitatea se poate alege și direct în listă, la piesa respectivă.</p>
-      <p>Desenați cotele finale ale piesei. Compensarea lățimii tăieturii laser o face programul de tăiere, nu trebuie inclusă în desen.</p>
+      <p>Desenați piesa la dimensiunea reală. Calculatorul citește unitățile din fișier (variabila <code>$INSUNITS</code>). Dacă fișierul nu are unități, calculatorul lucrează în milimetri și afișează avertismentul „fără unități → mm”. După încărcare, verificați gabaritul afișat în listă: dacă o placă de 200 mm apare de 20 sau de 2000 mm, unitățile nu sunt corecte. Dacă fișierul nu are unități sau are alte unități decât milimetri, puteți alege unitatea (mm, cm sau inch) direct în listă, la piesa respectivă. Dacă fișierul declară milimetri, dar piesa a fost desenată în altă unitate, corectați desenul și încărcați-l din nou.</p>
+      <p>Păstrați în desen cotele finale ale piesei, fără să compensați lățimea tăieturii laser: compensarea o face programul de tăiere.</p>
 
       <h2>Contururi închise</h2>
-      <p>Laserul urmează conturul piesei. Dacă între două linii rămâne un gol mai mare de 0,05 mm, conturul este considerat deschis și primiți un avertisment. Calculatorul leagă singur liniile ale căror capete se ating. Dacă apare avertismentul, închideți golul în programul CAD (prelungiți sau tăiați liniile până se ating), apoi încărcați din nou fișierul.</p>
+      <p>Laserul urmează conturul piesei. Dacă între două linii rămâne un gol mai mare de 0,05 mm, conturul este considerat deschis și primiți un avertisment. Calculatorul leagă singur liniile ale căror capete se ating. Dacă apare avertismentul, închideți golul în programul CAD (prelungiți sau scurtați liniile până se întâlnesc), apoi încărcați din nou fișierul.</p>
 
       <h2>Ce citește calculatorul</h2>
       <ul>
-        <li><strong>Entități citite:</strong> linii, arce, cercuri, polilinii (inclusiv cu arce), spline, elipse și blocuri, inclusiv blocuri în blocuri.</li>
-        <li><strong>Ignorate:</strong> textele, hașurile și cotele, precum și straturile (layer-ele) oprite sau înghețate.</li>
+        <li><strong>Entități citite:</strong> linii, arce, cercuri, polilinii (și cele cu segmente de arc), spline, elipse și blocuri, inclusiv blocuri imbricate.</li>
+        <li><strong>Ignorate:</strong> textele, hașurile și cotele, precum și tot ce se află pe straturile (layer-ele) oprite sau înghețate.</li>
         <li><strong>DXF binar:</strong> nu este citit; fișierul trece la analiză manuală.</li>
-        <li><strong>Obiecte 3D</strong>, cum sunt rețelele de polilinii, sunt ignorate, cu avertisment. Restul geometriei se calculează, așa că verificați că piesa apare completă.</li>
-        <li><strong>Liniile, arcele și cercurile identice suprapuse</strong> se elimină automat. Poliliniile dublate și elementele suprapuse parțial rămân, așa că ștergeți-le din desen.</li>
+        <li><strong>Obiecte 3D</strong>, cum ar fi rețelele de polilinii, sunt ignorate, cu avertisment. Restul geometriei se calculează, așa că verificați dacă piesa apare completă.</li>
+        <li><strong>Liniile, arcele și cercurile identice suprapuse</strong> se elimină automat. Poliliniile dublate și elementele suprapuse parțial rămân: ștergeți-le din desen.</li>
       </ul>
       <p>Din geometrie, calculatorul determină lungimea de tăiere, numărul de străpungeri (contururi), gabaritul, găurile și suprafața netă. Pe baza lor calculează prețul estimativ.</p>
 
@@ -165,13 +165,13 @@
       <p>Separați codurile numerice prin cratimă sau spațiu (<code>capac-304-3mm.dxf</code>, nu <code>capac_304_3mm.dxf</code>) și scrieți <code>otel</code> fără diacritice. Grosimea se preia doar dacă există în tabelul de proces al materialului. Valorile precompletate se pot schimba oricând în listă.</p>
 
       <h2>Piese îndoite</h2>
-      <p>Pentru piesele care se îndoaie pe abkant, încărcați <strong>desfășurata</strong> (forma plană) în DXF. Bifați îndoirea în listă și descrieți la <em>Observații</em> unghiurile și cotele. Detalii la <a href="/indoire-tabla-abkant/">îndoire tablă pe abkant</a>.</p>
+      <p>Pentru piesele care se îndoaie pe abkant, încărcați <strong>desfășurata</strong> (forma plană) în DXF. Bifați îndoirea în listă și descrieți la <em>Observații</em> unghiurile și cotele. Detalii găsiți pe pagina <a href="/indoire-tabla-abkant/">Îndoire tablă pe abkant</a>.</p>
 
       <h2>Găuri mici în tablă groasă</h2>
       <p>Diametrul minim al unei găuri tăiate cu laserul depinde de grosimea tablei. Dacă desenul are găuri mai mici decât grosimea materialului, menționați-le în descriere: le verificăm la analiza tehnică înainte de ofertă.</p>
 
       <h2>Alte formate</h2>
-      <p>Acceptăm și <strong>DWG, STEP/STP, PDF, AI, SVG și arhive ZIP</strong>. Acestea nu primesc preț instant: le preia un specialist pentru analiză tehnică și vă trimite oferta. Pentru preț instant aveți nevoie de DXF, pe care îl puteți exporta din aproape orice program CAD (AutoCAD, SolidWorks, Inventor, Fusion 360, LibreCAD, QCAD). La piesele din tablă desenate 3D, exportați desfășurata (flat pattern).</p>
+      <p>Acceptăm și <strong>DWG, STEP/STP, PDF, AI, SVG și arhive ZIP</strong>. Acestea nu primesc preț instant: le preia un specialist pentru analiză tehnică și vă trimite oferta. Pentru calculul automat al prețului aveți nevoie de DXF, pe care îl puteți exporta din aproape orice program CAD (AutoCAD, SolidWorks, Inventor, Fusion 360, LibreCAD, QCAD). La piesele din tablă desenate 3D, exportați desfășurata (flat pattern).</p>
 
       <h2>Încercați cu un exemplu</h2>
       <p>Vreți să vedeți cum arată un fișier potrivit? Descărcați exemplele noastre, <a href="/samples/flansa-DN100_10mm.dxf">o flanșă de 10 mm</a> și <a href="/samples/suport-S235_6mm.dxf">un suport din S235 de 6 mm</a>. Le puteți încărca și direct din configurator, cu butonul „Încearcă cu un exemplu DXF”.</p>
