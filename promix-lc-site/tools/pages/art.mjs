@@ -67,23 +67,40 @@ function icon(name) {
 
 const iconArt = (name) => `<svg class="art-icon" viewBox="0 0 24 24">${withLength(icon(name))}</svg>`;
 
-/** Hero drawing per page slug. */
-const ART = {
-  'debitare-laser-otel': iconArt('layers'),
-  'debitare-laser-inox': iconArt('shield'),
-  'indoire-tabla-abkant': iconArt('bend'),
-  'piese-metalice-la-comanda': iconArt('target'),
-  'prototipuri-debitare-laser': iconArt('flask'),
-  'productie-serie-piese-metalice': iconArt('repeat'),
-  'repere-metalice-utilaje-echipamente': iconArt('factory'),
-  'flanse-taiate-laser': partArt('flange'),
-  'placi-de-baza-ancoraj': partArt('base'),
-  'gusee-rigidizari-metalice': partArt('gusset'),
-  'suporti-console-metalice': partArt('bracket'),
-  'discuri-roti-capace-metalice': partArt('gear'),
-  'tabla-perforata-la-comanda': partArt('perf'),
-  'pret-debitare-laser': iconArt('ruler'),
-  'fisier-dxf-debitare-laser': iconArt('file'),
+/** Drawing per page slug: a home-page icon, or the part's contour. */
+const ICON_OF = {
+  'masina-debitare-laser': 'chip',
+  'servicii-debitare-laser': 'grid',
+  'materiale-grosimi-tabla': 'gas',
+  'cum-lucram': 'check',
+  contact: 'phone',
+  'debitare-laser-otel': 'layers',
+  'debitare-laser-inox': 'shield',
+  'indoire-tabla-abkant': 'bend',
+  'piese-metalice-la-comanda': 'target',
+  'prototipuri-debitare-laser': 'flask',
+  'productie-serie-piese-metalice': 'repeat',
+  'repere-metalice-utilaje-echipamente': 'factory',
+  'pret-debitare-laser': 'ruler',
+  'fisier-dxf-debitare-laser': 'file',
+};
+const PART_OF = {
+  'flanse-taiate-laser': 'flange',
+  'placi-de-baza-ancoraj': 'base',
+  'gusee-rigidizari-metalice': 'gusset',
+  'suporti-console-metalice': 'bracket',
+  'discuri-roti-capace-metalice': 'gear',
+  'tabla-perforata-la-comanda': 'perf',
 };
 
-export const artFor = (slug) => ART[slug] ?? '';
+/** Large drawing in the page hero, cut in by the "laser" on first paint. */
+export const artFor = (slug) => PART_OF[slug] ? partArt(PART_OF[slug]) : ICON_OF[slug] ? iconArt(ICON_OF[slug]) : '';
+
+/** Small static version for a card that links to the page (the Servicii page). */
+export function cardIcon(slug) {
+  if (PART_OF[slug]) {
+    const [contour, inner] = PARTS[PART_OF[slug]];
+    return `<svg class="ic art-mini" viewBox="0 0 120 120" aria-hidden="true"><path d="${contour}"/><g class="inner">${inner}</g></svg>`;
+  }
+  return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icon(ICON_OF[slug] ?? 'arrow')}</svg>`;
+}

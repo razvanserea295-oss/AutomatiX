@@ -6,7 +6,10 @@
  * its drawing (vt-figure). On the home page nothing is named in advance: the
  * card or part figure that links to the page being opened, or the page the
  * visitor comes back from, gets the same names just for the transition, so it
- * grows into the hero (and shrinks back on the way home).
+ * grows into the hero (and shrinks back on the way home). The Servicii page has
+ * such cards and a hero of its own: while a card carries the names, the class
+ * vt-src takes them off that hero (two elements with one name would cancel the
+ * whole transition).
  *
  * A classic script in <head>, not a module, so the pagereveal listener exists
  * before the first frame. Browsers without the API navigate normally.
@@ -42,9 +45,13 @@
   function tag(map) {
     var named = [];
     if (map) for (var name in map) if (map[name]) { map[name].style.viewTransitionName = name; named.push(map[name]); }
+    if (named.length) root.classList.add('vt-src');
     return named;
   }
-  function untag(named) { named.forEach(function (el) { el.style.viewTransitionName = ''; }); }
+  function untag(named) {
+    named.forEach(function (el) { el.style.viewTransitionName = ''; });
+    if (named.length) root.classList.remove('vt-src');
+  }
 
   // Leaving this page.
   addEventListener('pageswap', function (e) {

@@ -187,8 +187,14 @@ Ce funcționează pe InfinityFree:
 -------------------------------------------
   Site-ul e deja pregătit pentru Google: titlul „Debitare laser Neamț…”, descrierea,
   adresa principală (https://debitare-laser-neamt.ro/), robots.txt, sitemap.xml, numele,
-  logo-ul și telefonul firmei. Pe lângă prima pagină are 16 pagini separate, fiecare
+  logo-ul și telefonul firmei. Pe lângă prima pagină are 21 de pagini separate, fiecare
   pentru alt tip de căutare:
+    Meniul de sus (Mașina · Servicii · Materiale · Proces · Contact)
+      /masina-debitare-laser/                  mașina HSG G6025X PRO, fotografii și film
+      /servicii-debitare-laser/                toate serviciile și piesele
+      /materiale-grosimi-tabla/                materiale și grosimi de tablă
+      /cum-lucram/                             cei cinci pași, de la desen la piesă
+      /contact/                                telefon și cerere de ofertă
     Servicii
       /debitare-laser-otel/                    debitare laser oțel carbon, tablă neagră
       /debitare-laser-inox/                    debitare laser inox

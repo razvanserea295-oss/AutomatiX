@@ -9,6 +9,7 @@
  */
 import { CUT_PARAMS, CHART_VERSION } from '../../public/assets/js/cut-params.js';
 import { MORE } from './content-more.mjs';
+import { mainPages } from './content-main.mjs';
 
 export const SITE_URL = 'https://debitare-laser-neamt.ro/';
 
@@ -508,8 +509,12 @@ function expand(text, slug) {
 }
 const more = MORE.map(p => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, typeof v === 'string' ? expand(v, p.slug) : v])));
 
+/* ---------- the main menu's pages (content-main.mjs) ---------- */
+const main = mainPages({ photo, materialModels, CS, SS, CHART_VERSION });
+
 /** Order of the pages in the footer, the side panel and the sitemap. */
-const GROUP_ORDER = ['service', 'part', 'guide'];
-export const PAGES = GROUP_ORDER.flatMap(g => [...BASE, ...more].filter(p => p.group === g));
+const GROUP_ORDER = ['main', 'service', 'part', 'guide'];
+export const PAGES = GROUP_ORDER.flatMap(g => [...main, ...BASE, ...more].filter(p => p.group === g));
 export const HUB = 'piese-metalice-la-comanda';
+export const SERVICES = 'servicii-debitare-laser';
 

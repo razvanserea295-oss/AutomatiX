@@ -73,6 +73,8 @@ export const EN = {
   'services.cta_b': 'Calculate now',
   'services.more': 'Details (in Romanian)',
   'links.guide': 'How to prepare the DXF file (RO)', 'links.price': 'How the price is calculated (RO)', 'links.faq': 'Frequently asked questions (RO)',
+  'links.machine': 'All about the machine, with photos and video (RO)', 'links.services': 'All services and parts (RO)',
+  'links.materials': 'Materials and thicknesses in detail (RO)', 'links.process': 'How we work, step by step (RO)',
 
   'materials.kicker': 'Materials & thicknesses',
   'materials.title': 'Validated thicknesses, the right gas for each material.',
@@ -95,7 +97,7 @@ export const EN = {
   'cfg.no_files': 'No drawing yet? Send a simple request →',
 
   'form.title': 'Quotation & order details',
-  'form.lead': 'No account needed. You will receive the request number by e-mail; the final quotation is sent by a Promix LC specialist after technical review.',
+  'form.lead': 'No account needed. The request number appears on screen once you send it; the final quotation is sent by a Promix LC specialist after technical review.',
   'form.company': 'Company', 'form.contact': 'Contact person', 'form.email': 'E-mail', 'form.phone': 'Phone', 'form.country': 'Country',
   'form.vat': 'VAT ID', 'form.optional': '(optional)', 'form.date': 'Required delivery date',
   'form.project': 'Project description', 'form.project_ph': 'E.g. 40 brackets for a steel structure, material grades, tolerances, packing…',
@@ -105,7 +107,7 @@ export const EN = {
 
   'done.title': 'Your request has been sent.',
   'done.number': 'Request number:',
-  'done.text': 'We have sent a confirmation by e-mail. A Promix LC specialist will review the drawings and send you a confirmed quotation, usually within one working day.',
+  'done.text': 'Keep the number above. A Promix LC specialist will review the drawings and send you a confirmed quotation.',
   'done.new': 'New order',
 
   'sum.title': 'Estimate',

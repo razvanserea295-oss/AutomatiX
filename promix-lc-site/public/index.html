@@ -99,12 +99,12 @@
       <img src="/assets/img/logo-promix-lc.svg" alt="Promix LC — Laser Cutting" width="166" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#top" data-i18n="nav.home">Acasă</a>
-      <a href="#machine" data-i18n="nav.machine">Mașina</a>
-      <a href="#services" data-i18n="nav.services">Servicii</a>
-      <a href="#materials" data-i18n="nav.materials">Materiale</a>
-      <a href="#process" data-i18n="nav.process">Proces</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="#top" aria-current="page"><span data-i18n="nav.home">Acasă</span><span class="nav-ind" aria-hidden="true"></span></a>
+      <a href="/masina-debitare-laser/" data-i18n="nav.machine">Mașina</a>
+      <a href="/servicii-debitare-laser/" data-i18n="nav.services">Servicii</a>
+      <a href="/materiale-grosimi-tabla/" data-i18n="nav.materials">Materiale</a>
+      <a href="/cum-lucram/" data-i18n="nav.process">Proces</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="header-actions">
       <div class="lang" role="group" aria-label="Limba / Language">
@@ -176,6 +176,7 @@
         <h2 data-i18n="machine.title">HSG G6025X PRO. Construită pentru producție.</h2>
         <p class="section-lead" data-i18n="machine.lead">Sursă laser fiber, masă dublă de schimb și control CNC HSG cu monitorizare video. Tabla următoare se pregătește în timp ce mașina taie — timpii morți dintre table se reduc la minimum.</p>
         <p class="about-note" data-i18n="machine.specs_note">Publicăm doar specificații verificate pe plăcuța mașinii și în documentația tehnică.</p>
+        <p class="section-more align-start"><a href="/masina-debitare-laser/" data-i18n="links.machine">Totul despre mașină, cu fotografii și film</a></p>
         <a href="#configurator" class="btn btn-primary btn-lg"><span data-i18n="nav.cta">Calculează prețul</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
       <figure class="machine-photo reveal">
@@ -244,6 +245,7 @@
       <p class="kicker" data-i18n="services.kicker">Serviciile noastre</p>
       <h2 data-i18n="services.title">De la o singură piesă la producție de serie.</h2>
       <p class="section-lead" data-i18n="services.lead">Lucrăm din material propriu sau din materialul furnizat de dumneavoastră — după desenul tehnic primit.</p>
+      <p class="section-more"><a href="/servicii-debitare-laser/" data-i18n="links.services">Toate serviciile și piesele</a></p>
     </header>
     <div class="cards">
       <article class="card reveal">
@@ -314,6 +316,7 @@
       <p class="kicker" data-i18n="materials.kicker">Materiale și grosimi</p>
       <h2 data-i18n="materials.title">Grosimi validate, gaz potrivit fiecărui material.</h2>
       <p class="section-lead" data-i18n="materials.lead">Grosimile de mai jos provin din tabelele de proces ale mașinii. Prețul instant este disponibil doar pentru aceste combinații — orice altceva trece prin analiză tehnică.</p>
+      <p class="section-more"><a href="/materiale-grosimi-tabla/" data-i18n="links.materials">Materiale și grosimi, pe larg</a></p>
     </header>
     <div class="ranges reveal" id="ranges"></div>
     <div class="table-wrap reveal">
@@ -404,7 +407,7 @@
         <!-- STEP 2 -->
         <form id="orderForm" class="order-form" hidden novalidate action="/api/order" method="post" enctype="multipart/form-data">
           <h3 data-i18n="form.title">Date pentru ofertă și comandă</h3>
-          <p class="muted" data-i18n="form.lead">Nu este nevoie de cont. Veți primi pe e-mail numărul cererii; oferta finală este trimisă de un specialist Promix LC după analiza tehnică.</p>
+          <p class="muted" data-i18n="form.lead">Nu este nevoie de cont. Numărul cererii apare pe ecran după trimitere; oferta finală este trimisă de un specialist Promix LC după analiza tehnică.</p>
           <div class="form-grid">
             <label class="field"><span data-i18n="form.company">Companie</span><input name="company" autocomplete="organization" required maxlength="160"></label>
             <label class="field"><span data-i18n="form.contact">Persoană de contact</span><input name="contact" autocomplete="name" required maxlength="120"></label>
@@ -432,7 +435,7 @@
           <span class="done-ic"><svg class="ic"><use href="#i-check"/></svg></span>
           <h3 data-i18n="done.title">Cererea a fost trimisă.</h3>
           <p><span data-i18n="done.number">Numărul cererii:</span> <strong class="mono" id="doneNumber"></strong></p>
-          <p class="muted" data-i18n="done.text">Am trimis o confirmare pe e-mail. Un specialist Promix LC verifică desenele și vă trimite oferta confirmată, de regulă în cel mult o zi lucrătoare.</p>
+          <p class="muted" data-i18n="done.text">Păstrați numărul de mai sus. Un specialist Promix LC verifică desenele și vă trimite oferta confirmată.</p>
           <div class="form-actions">
             <button type="button" class="btn btn-ghost" id="doneCsv"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="cfg.export">Export BOM (CSV)</span></button>
             <button type="button" class="btn btn-primary" id="newOrder"><span data-i18n="done.new">Comandă nouă</span></button>
@@ -470,6 +473,7 @@
     <header class="section-head reveal">
       <p class="kicker" data-i18n="process.kicker">Cum lucrăm</p>
       <h2 data-i18n="process.title">Cinci pași, de la desen la piesă.</h2>
+      <p class="section-more"><a href="/cum-lucram/" data-i18n="links.process">Cum lucrăm, pas cu pas</a></p>
     </header>
     <ol class="timeline">
       <li class="reveal"><span class="n">01</span><h3 data-i18n="process.s1t">Trimiteți desenul</h3><p data-i18n="process.s1p">DXF pentru preț instant, sau DWG, STEP, PDF — împreună cu materialul, grosimea și cantitatea.</p></li>
@@ -552,12 +556,12 @@
     <nav class="footer-col" aria-label="Footer">
       <h3 data-i18n="footer.nav">Navigare</h3>
       <a href="#top" data-i18n="nav.home">Acasă</a>
-      <a href="#machine" data-i18n="nav.machine">Mașina</a>
-      <a href="#fabrica" data-i18n="factory.kicker">Din fabrică</a>
-      <a href="#materials" data-i18n="nav.materials">Materiale</a>
+      <a href="/masina-debitare-laser/" data-i18n="nav.machine">Mașina</a>
+      <a href="/servicii-debitare-laser/" data-i18n="nav.services">Servicii</a>
+      <a href="/materiale-grosimi-tabla/" data-i18n="nav.materials">Materiale</a>
+      <a href="/cum-lucram/" data-i18n="nav.process">Proces</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
       <a href="#configurator" data-i18n="nav.cta">Calculează prețul</a>
-      <a href="#process" data-i18n="nav.process">Proces</a>
-      <a href="#parts" data-i18n="parts.kicker">Ce tăiem</a>
       <a href="/pret-debitare-laser/" data-i18n="links.price">Cum se calculează prețul</a>
       <a href="/fisier-dxf-debitare-laser/" data-i18n="links.guide">Cum pregătiți fișierul DXF</a>
       <a href="/intrebari-frecvente/" data-i18n="links.faq">Întrebări frecvente</a>

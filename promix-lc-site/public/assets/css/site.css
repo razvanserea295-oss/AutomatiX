@@ -530,8 +530,8 @@ input[type="date"] { color-scheme: light; }
 .draft-pill button:hover { opacity: 1; }
 
 /* ---------- Service and guide pages (public/<slug>/index.html) ---------- */
-.nav a[aria-current="page"] { color: var(--brand); }
-.nav a[aria-current="page"]::after { transform: none; }
+.nav a[aria-current] { color: var(--brand); }
+.nav a[aria-current]::after { transform: none; }
 .page-hero { position: relative; overflow: hidden; padding: 56px 0 72px; color: #fff; background: var(--anthracite); }
 .page-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 420px at 85% -10%, rgba(45,184,114,.22), transparent 70%), linear-gradient(180deg, rgba(12,74,44,.35), transparent 60%); pointer-events: none; }
 .page-hero .wrap { position: relative; }
@@ -600,6 +600,7 @@ input[type="date"] { color-scheme: light; }
 .section-more { margin: 14px auto 0; text-align: center; font-size: 15.5px; }
 .section-more a { font-weight: 600; }
 .section-more span { margin: 0 8px; color: var(--border-2); }
+.section-more.align-start { margin: 0 0 24px; text-align: left; }
 
 @media (max-width: 1080px) {
   .page-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -709,6 +710,46 @@ input[type="date"] { color-scheme: light; }
   .draft-pill { left: 10px; right: 10px; bottom: 10px; max-width: none; }
 }
 
+/* ---------- Main menu pages (Mașina, Servicii, Materiale, Proces, Contact) ---------- */
+.prose .spec-list { margin: 8px 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--border); }
+.prose .spec-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.prose .spec-list dt { font-size: 12.5px; font-weight: 600; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.prose .spec-list dd { margin: 0; font-weight: 600; line-height: 1.45; text-align: right; color: var(--fg); }
+.prose .figure-tall { max-width: 420px; }
+.prose .prose-video video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #111; }
+
+.prose .hub-cards { margin: 8px 0 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.prose .hub-cards .card { padding: 24px 22px; gap: 10px; }
+.prose .hub-cards .card-ic { margin-bottom: 4px; }
+.prose .hub-cards h3 { margin: 0; font-size: 18px; }
+.prose .hub-cards p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+.prose .hub-cards a { text-decoration: none; }
+.card-ic .art-mini { width: 32px; height: 32px; stroke-width: 7; }
+.card-ic .art-mini .inner > * { stroke-width: 5; }
+
+.prose .process-steps { position: relative; margin: 0 0 12px; padding: 0; list-style: none; }
+.prose .process-steps::before { content: ""; position: absolute; top: 27px; bottom: 27px; left: 26px; width: 2px; background: linear-gradient(180deg, var(--brand), var(--border)); }
+.prose .process-steps > li { position: relative; display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 26px; margin: 0 0 34px; }
+.prose .process-steps > li:last-child { margin-bottom: 0; }
+.prose .process-steps .n { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff; font: 700 16px/1 var(--font-head); box-shadow: 0 0 0 6px #fff; }
+.prose .process-steps h2 { margin: 12px 0 12px; }
+
+.prose .contact-cards { margin: 8px 0 20px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.prose .contact-cards li { margin: 0; display: flex; align-items: flex-start; gap: 16px; padding: 22px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); line-height: 1.45; }
+.prose .contact-cards .card-ic { flex: none; width: 48px; height: 48px; margin: 0; }
+.prose .contact-cards small { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.prose .contact-cards a, .prose .contact-cards strong { font: 700 19px/1.35 var(--font-head); color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
+.prose .contact-cards a:hover { color: var(--brand); }
+.prose .contact-cards .sub { display: block; margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+.prose .legal-lines { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+@media (max-width: 680px) {
+  .prose .spec-list, .prose .hub-cards, .prose .contact-cards { grid-template-columns: 1fr; }
+  .prose .hub-cards .card-wide { grid-column: auto; }
+  .prose .process-steps > li { gap: 18px; grid-template-columns: 46px minmax(0, 1fr); }
+  .prose .process-steps .n { width: 46px; height: 46px; font-size: 14px; }
+  .prose .process-steps::before { left: 22px; top: 23px; bottom: 23px; }
+}
+
 /* ---------- Motion: morphing between pages ---------- */
 /* Cross-document View Transitions. vt.js names the home card or part figure
    that matches the page being opened, so it grows into that page's hero. */
@@ -717,8 +758,9 @@ input[type="date"] { color-scheme: light; }
 .subpage .page-hero { view-transition-name: vt-hero; }
 .subpage .page-hero h1 { view-transition-name: vt-title; }
 .subpage .hero-art svg { view-transition-name: vt-figure; }
+.vt-src .page-hero, .vt-src .page-hero h1, .vt-src .hero-art svg { view-transition-name: none; }
 .nav-ind { position: absolute; left: 14px; right: 14px; top: calc(50% + 14px); height: 2px; background: var(--brand); view-transition-name: nav-ind; }
-.nav a[aria-current="page"]::after { display: none; }
+.nav a[aria-current]::after { display: none; }
 ::view-transition-group(*) { animation-duration: .62s; animation-timing-function: cubic-bezier(.22, .9, .24, 1); }
 ::view-transition-old(root) { animation: vt-root-out .3s cubic-bezier(.4, 0, 1, 1) both; }
 ::view-transition-new(root) { animation: vt-root-in .55s cubic-bezier(.22, .9, .24, 1) .1s both; }
@@ -807,7 +849,8 @@ input[type="date"] { color-scheme: light; }
 /* Article blocks rise in as they scroll into view (no script; where the
    browser has no scroll timelines they are simply shown). */
 @supports (animation-timeline: view()) {
-  .prose > h2, .prose > h3, .prose > figure, .prose > .table-wrap, .prose > .callout, .prose > .inline-cta, .prose .checks > li, .faq > h3 {
+  .prose > h2, .prose > h3, .prose > figure, .prose > .table-wrap, .prose > .callout, .prose > .inline-cta, .prose .checks > li, .faq > h3,
+  .prose .process-steps > li, .prose .hub-cards > .card, .prose .contact-cards > li, .prose > .spec-list {
     animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
   }
   .prose > figure img { animation: img-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
@@ -890,5 +933,7 @@ input[type="date"] { color-scheme: light; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
   .hero-art .spot, .hero-art::after, .morph-stage .m-spot, .morph-stage .m-trail { display: none; }
+  /* scroll-linked reveals ignore animation-duration, so switch them off */
+  .prose > *, .prose > figure img, .prose .checks > li, .faq > h3, .prose .process-steps > li, .prose .hub-cards > .card, .prose .contact-cards > li { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

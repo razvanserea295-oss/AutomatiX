@@ -5,7 +5,7 @@ import { readFile, access } from 'node:fs/promises';
 import { PAGES, SITE_URL, renderAll, telHref } from '../tools/pages/build-pages.mjs';
 import { SITE } from '../public/assets/js/site-config.js';
 import { CUT_PARAMS } from '../public/assets/js/cut-params.js';
-import { HUB } from '../tools/pages/content.mjs';
+import { HUB, SERVICES } from '../tools/pages/content.mjs';
 
 const pub = (p) => new URL(`../public/${p}`, import.meta.url);
 const read = (p) => readFile(pub(p), 'utf8');
@@ -53,7 +53,8 @@ test('no inline styles or scripts on the pages (the CSP forbids them); structure
     assert.equal(blocks.length, 1, p.path);
     const graph = blocks[0]['@graph'];
     const crumbs = graph.find(n => n['@type'] === 'BreadcrumbList');
-    const trail = [SITE_URL, ...(p.group === 'part' ? [`${SITE_URL}${HUB}/`] : []), `${SITE_URL}${p.slug}/`];
+    const up = { part: [SERVICES, HUB], service: [SERVICES] }[p.group] ?? [];
+    const trail = [SITE_URL, ...up.map(s => `${SITE_URL}${s}/`), `${SITE_URL}${p.slug}/`];
     assert.deepEqual(crumbs.itemListElement.map(i => i.item), trail, p.path);
     assert.equal((p.html.match(/<nav class="crumbs"[\s\S]*?<\/nav>/)[0].match(/<li/g) || []).length, trail.length, `${p.path}: visible breadcrumb`);
     assert.equal(graph.some(n => n['@type'] === 'Service'), !!p.service, p.path);
@@ -125,11 +126,11 @@ test('the pages state nothing that is not verified yet', () => {
   }
 });
 
-test('every page has a real article, not a thin page (at least 400 words)', () => {
+test('every page has a real article, not a thin page (at least 400 words; 250 for the contact page)', () => {
   for (const p of pages) {
     const article = p.html.match(/<article class="prose">([\s\S]*?)<\/article>/)[1];
     const words = strip(article).trim().split(' ').length;
-    assert.ok(words >= 400, `${p.path}: ${words} words`);
+    assert.ok(words >= (p.slug === 'contact' ? 250 : 400), `${p.path}: ${words} words`);
   }
 });
 
@@ -152,4 +153,40 @@ test('pages morph into each other, except for visitors who ask for reduced motio
   }
   // part pages carry the same drawing as their figure on the home page, so one can morph into the other
   for (const p of pages.filter(q => q.group === 'part')) assert.match(p.html, /<div class="hero-art" aria-hidden="true"><svg class="art-part"/, p.path);
+});
+
+test('every page has the same main menu, and it marks where you are', () => {
+  const main = pages.filter(p => p.group === 'main');
+  assert.deepEqual(main.map(p => p.nav), ['Mașina', 'Servicii', 'Materiale', 'Proces', 'Contact']);
+  const hrefs = ['/', ...main.map(p => p.path)];
+  for (const p of all) {
+    const nav = p.html.match(/<nav class="nav" id="nav"[\s\S]*?<\/nav>/)[0];
+    const links = [...nav.matchAll(/<a href="([^"]+)"/g)].map(m => (m[1] === '#top' ? '/' : m[1]));
+    assert.deepEqual(links, hrefs, `${p.path}: menu`);
+    const current = [...nav.matchAll(/<a href="([^"]+)" aria-current="(page|true)">/g)].map(m => [m[1], m[2]]);
+    const expected = p.group === 'main' ? [[p.path, 'page']]
+      : ['service', 'part'].includes(p.group) ? [[`/${SERVICES}/`, 'true']]
+      : p.group === 'guide' ? [] : [['#top', 'page']];
+    assert.deepEqual(current, expected, `${p.path}: current menu entry`);
+    assert.equal((nav.match(/class="nav-ind"/g) || []).length, expected.length, `${p.path}: one sliding underline`);
+  }
+});
+
+test('the main pages show the data, not a copy of it', () => {
+  const html = (slug) => pages.find(p => p.slug === slug).html;
+  // machine: every verified spec and nothing else
+  const specs = html('masina-debitare-laser').match(/<dl class="spec-list">([\s\S]*?)<\/dl>/)[1];
+  const shown = Object.values(SITE.machine).filter(s => s.verified).map(s => (typeof s.value === 'object' ? s.value.ro : s.value));
+  assert.equal((specs.match(/<dd>/g) || []).length, shown.length);
+  for (const v of shown) assert.ok(specs.includes(`<dd>${v}</dd>`), v);
+  // materials: the thickness lists of the process charts
+  const mat = html('materiale-grosimi-tabla');
+  for (const m of ['carbon_steel', 'stainless_steel']) assert.ok(mat.includes(`<td class="thk-list">${CUT_PARAMS[m].map(r => r.thickness).join(' · ')}</td>`), m);
+  // services: one card per service and part page, each linking its page
+  const hub = html(SERVICES);
+  for (const p of pages.filter(q => q.group === 'service' || q.group === 'part')) {
+    assert.ok(hub.includes(`<a href="${p.path}" class="card-title-link">`), `${SERVICES}: card for ${p.path}`);
+  }
+  // contact: the configured phone, as a link
+  if (SITE.company.phone) assert.ok(html('contact').includes(`<a href="${telHref(SITE.company.phone)}">${SITE.company.phone}</a>`));
 });

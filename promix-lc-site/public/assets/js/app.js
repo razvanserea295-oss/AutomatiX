@@ -238,12 +238,6 @@ function initNav() {
   });
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
 
-  const links = $$('#nav a');
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  ['top', 'machine', 'services', 'materials', 'configurator', 'process', 'parts', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
-
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 }
 
