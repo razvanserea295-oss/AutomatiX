@@ -53,8 +53,12 @@ Connecting it to InfinityFree (full steps in Romanian in `CITESTE-MA.txt`, secti
 **Search engines.** The page is indexable:
 - no `noindex` header (the `.htaccess` line is gone, and `server.mjs` sends it only while `draftMode` is on)
 - `<link rel="canonical">` to `https://debitare-laser-neamt.ro/`, so the free subdomain and `www` count as the same page
-- `robots.txt` with the sitemap, `sitemap.xml` (one URL, no `lastmod` to keep stale), and a local title and description ("Debitare laser Neamț")
+- `robots.txt` with the sitemap, `sitemap.xml` (home + service pages, no `lastmod` to keep stale), and a local title and description ("Debitare laser Neamț")
 - JSON-LD (`Organization` + `WebSite`): name, URL, phone (a test keeps it equal to `site-config.js`) and a 512 px PNG logo (`node tools/media/render-logo-png.cjs`). The CSP does not apply to JSON-LD, which is data, not script. Add `LocalBusiness` once there is a street address, which Google requires for it.
+
+**Service pages.** One Romanian page per kind of search, each with its own title, description, canonical link, breadcrumb and `BreadcrumbList`/`Service` JSON-LD, linked from the home page's service cards and footer:
+`/debitare-laser-otel/`, `/debitare-laser-inox/`, `/indoire-tabla-abkant/`, `/piese-metalice-la-comanda/`, `/pret-debitare-laser/`, `/fisier-dxf-debitare-laser/`, `/intrebari-frecvente/`.
+They are generated: edit the text in `tools/pages/content.mjs`, then run `node tools/pages/build-pages.mjs` (it also writes `sitemap.xml`; `--check` reports stale files, and a test fails if you forget). Thickness lists come from `cut-params.js`, phone and company data from `site-config.js`. Write only verified facts there: `test/pages.test.mjs` rejects unverified machine specs, kW, tolerances (±), lead times, prices, certifications and aluminium while it is not validated. The pages use `assets/js/page.js` (menu only) and the shared stylesheet. There are no town pages on purpose: near-identical pages per town count as doorway pages for Google.
 
 The page opens in Romanian for every new visitor, crawlers included; English comes from the RO/EN switch (remembered) or `/?lang=en`. Search Console and Business Profile steps (Romanian) are in `CITESTE-MA.txt`, section 10.
 
@@ -234,6 +238,7 @@ lib/validate.mjs           field, file-signature and BOM validation
 lib/store.mjs              order numbers + storage (0700/0600)
 lib/mailer.mjs             optional e-mails (nodemailer)
 public/index.html          the site (RO source text; EN in i18n.js)
+public/<slug>/index.html   Romanian service and guide pages, GENERATED from tools/pages/ (don't edit)
 public/assets/js/
   site-config.js           company, machine specs, materials, upload limits  ← edit
   pricing-config.js        tariffs (DEMO until configured)                    ← edit
@@ -242,6 +247,7 @@ public/assets/js/
   dxf.js, geometry.js      DXF parser + contour analysis (shared browser/server)
   configurator.js          upload / BOM / estimate / order UI
   app.js, media.js, i18n.js page rendering, hero video / showreel / gallery lightbox, RO/EN
+  page.js                  header and mobile menu of the service pages
 public/assets/media/       edited photos (WebP), hero loop + showreel (MP4, muted), posters, og image
 public/assets/img/         logo for the green header panel, the dark footer and white pages; mark; favicon
                            (text converted to outlines, so no font is needed to render them)
@@ -251,4 +257,5 @@ test/                      node:test suites + DXF fixtures
 hosting/infinityfree/      PHP version of the order endpoint + admin, for free PHP hosting previews
 tools/                     logo generator, photo/video build scripts (make-photos.py, make-media.sh),
                            build-infinityfree.sh (zip for PHP hosting)
+tools/pages/               content.mjs (text of the service pages) + build-pages.mjs (pages + sitemap.xml)
 ```

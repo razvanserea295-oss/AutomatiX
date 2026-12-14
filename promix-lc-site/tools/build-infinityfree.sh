@@ -10,8 +10,10 @@
 #
 # Contents of htdocs/: the static site (public/) + hosting/infinityfree/ (.htaccess, api/order.php,
 # admin/, inc/, data/). Upload limits in site-config.js are lowered to what the PHP side accepts.
-# The canonical link, the link-preview tags (og:url, og:image), robots.txt and sitemap.xml point to
-# https://debitare-laser-neamt.ro; give another address to point them there instead.
+# The canonical links, the link-preview tags (og:url, og:image), the structured data, robots.txt and
+# sitemap.xml point to https://debitare-laser-neamt.ro; give another address to point them there instead.
+# The service pages (public/<slug>/) are regenerated first, so a phone number changed in site-config.js
+# reaches them too.
 # --redirect turns on the .htaccess rules that send every visitor to https://debitare-laser-neamt.ro.
 # Use it only once that address opens with a valid SSL certificate.
 set -euo pipefail
@@ -26,6 +28,9 @@ for a in "$@"; do
 done
 [ "$REDIRECT" = 0 ] || [ -z "$URL" ] \
   || { echo "--redirect sends visitors to https://debitare-laser-neamt.ro; do not combine it with another address" >&2; exit 2; }
+# Service pages and sitemap.xml are generated from tools/pages/ and site-config.js (phone, company data).
+node "$ROOT/tools/pages/build-pages.mjs" >/dev/null
+
 OUT="$ROOT/dist/infinityfree"
 rm -rf "$OUT" && mkdir -p "$OUT/htdocs"
 cp -R "$ROOT/public/." "$OUT/htdocs/"
@@ -45,13 +50,16 @@ big=$(find "$OUT/htdocs" -type f \( \( -name '*.html' -o -name '*.php' -o -name 
 [ -z "$big" ] || { echo "files too large for InfinityFree:" >&2; echo "$big" >&2; exit 1; }
 
 if [ -n "$URL" ]; then
-  sed -i "s#https://debitare-laser-neamt.ro#$URL#g" "$OUT/htdocs/index.html" "$OUT/htdocs/robots.txt" "$OUT/htdocs/sitemap.xml"
+  find "$OUT/htdocs" -name '*.html' -exec sed -i "s#https://debitare-laser-neamt.ro#$URL#g" {} +
+  sed -i "s#https://debitare-laser-neamt.ro#$URL#g" "$OUT/htdocs/robots.txt" "$OUT/htdocs/sitemap.xml"
+  ! grep -rq "debitare-laser-neamt.ro" --include='*.html' --include='*.xml' --include='*.txt' "$OUT/htdocs" \
+    || { echo "some pages still point to debitare-laser-neamt.ro" >&2; exit 1; }
 fi
 
 HT="$OUT/htdocs/.htaccess"
 if [ "$REDIRECT" = 1 ]; then
   sed -i 's/^#R //' "$HT"
-  [ "$(grep -c '^Rewrite' "$HT")" = 5 ] && ! grep -q '^#R' "$HT" \
+  [ "$(grep -c '^Rewrite' "$HT")" = 7 ] && ! grep -q '^#R' "$HT" \
     || { echo "could not turn on the redirect in .htaccess" >&2; exit 1; }
 fi
 

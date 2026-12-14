@@ -41,6 +41,15 @@ function renderSpecs() {
   $$('[data-spec-stat]').forEach(li => {
     const spec = SITE.machine[li.dataset.specStat];
     li.hidden = !show(spec);
+    // The value is not in the HTML, so an unverified figure never reaches the page source.
+    const strong = li.querySelector('strong');
+    if (li.hidden) strong.replaceChildren();
+    else {
+      const [num, ...unit] = String(spec.value).split(/\s+/);
+      const small = document.createElement('small');
+      small.textContent = unit.join(' ');
+      strong.replaceChildren(num, small);
+    }
     li.querySelector('.tbc')?.remove();
     if (spec && !spec.verified && draft) li.querySelector('span').after(tbcTag());
   });

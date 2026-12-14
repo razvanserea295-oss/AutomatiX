@@ -187,7 +187,16 @@ Ce funcționează pe InfinityFree:
 -------------------------------------------
   Site-ul e deja pregătit pentru Google: titlul „Debitare laser Neamț…”, descrierea,
   adresa principală (https://debitare-laser-neamt.ro/), robots.txt, sitemap.xml, numele,
-  logo-ul și telefonul firmei. Google îl poate găsi și singur; pașii de mai jos grăbesc.
+  logo-ul și telefonul firmei. Pe lângă prima pagină are 7 pagini separate, fiecare pentru
+  alt tip de căutare:
+      /debitare-laser-otel/          debitare laser oțel carbon, tablă neagră
+      /debitare-laser-inox/          debitare laser inox
+      /indoire-tabla-abkant/         îndoire tablă pe abkant
+      /piese-metalice-la-comanda/    piese metalice la comandă, flanșe, plăci de bază…
+      /pret-debitare-laser/          cât costă debitarea laser, cum se calculează prețul
+      /fisier-dxf-debitare-laser/    cum se pregătește fișierul DXF
+      /intrebari-frecvente/          întrebări frecvente
+  Toate sunt în sitemap.xml. Google le poate găsi și singur; pașii de mai jos grăbesc.
   Fă-i DUPĂ ce https://debitare-laser-neamt.ro se deschide cu lacăt (pasul 8 g).
 
     a) Profilul de firmă Google (cel de pe Google Maps) — CEL MAI IMPORTANT pentru
@@ -207,7 +216,21 @@ Ce funcționează pe InfinityFree:
        Nu șterge și nu redenumi fișierul după aceea (altfel se pierde verificarea).
     d) "Sitemapuri" > scrie  sitemap.xml  > Trimite.
     e) Bara de sus din Search Console: scrie  https://debitare-laser-neamt.ro/  >
-       "Solicită indexarea".
+       "Solicită indexarea". Poți face la fel și pentru fiecare pagină de mai sus
+       (ex.  https://debitare-laser-neamt.ro/debitare-laser-inox/ ), câte una pe zi.
+    f) După o actualizare care adaugă pagini: "Sitemapuri" > sitemap.xml > retrimite.
+
+  CE MAI AJUTĂ (în afara site-ului, făcut de firmă):
+    - Profilul de firmă Google: categoria principală potrivită (ex. „Serviciu de tăiere
+      cu laser” / „Laser cutting service”), la "Servicii" adaugă: debitare laser oțel,
+      debitare laser inox, îndoire tablă pe abkant, piese metalice la comandă; poze reale
+      cu mașina și cu piese; postări din când în când.
+    - Recenzii reale de la clienți mulțumiți (cereți-le după livrare). Nu cumpărați și
+      nu scrieți recenzii false: Google le șterge și poate penaliza profilul.
+    - Un link de pe site-ul Promix Precast (cofraje-prefabricate-beton.ro) către
+      https://debitare-laser-neamt.ro/ — un link de la un site real ajută mult.
+    - Firma trecută cu același nume și același telefon în cataloage (ex. listafirme,
+      paginiaurii, Facebook). Numele și telefonul identice peste tot contează.
 
   NORMAL PE INFINITYFREE GRATUIT (nu e o problemă a site-ului):
     - Sistemul de siguranță InfinityFree („Checking your browser”) îl lasă pe Google să

@@ -56,6 +56,11 @@ test('search engines may index the page, at one canonical address', async () => 
   assert.match(html, new RegExp(`<link rel="canonical" href="${site}">`));
   assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
   assert.match(html, /<title>[^<]*Debitare laser Neamț[^<]*<\/title>/);
+  // Unverified machine specs are not even in the page source (app.js fills them in once verified).
+  for (const [key, spec] of Object.entries(SITE.machine)) {
+    if (!spec.verified && typeof spec.value === 'string') assert.ok(!html.includes(spec.value.split(' ')[0] + '<small>'), `${key} is in the HTML`);
+  }
+  assert.doesNotMatch(html, /\b12\s*(<small>)?\s*kW/i);
   const desc = html.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? '';
   assert.ok(desc.length >= 70 && desc.length <= 160, `description is ${desc.length} characters`);
 
@@ -63,7 +68,7 @@ test('search engines may index the page, at one canonical address', async () => 
   assert.match(robots, new RegExp(`^Sitemap: ${site}sitemap\\.xml$`, 'm'));
   assert.doesNotMatch(robots, /^Disallow: \/$/m);
   const sitemap = await read('../public/sitemap.xml');
-  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), [site]);
+  assert.equal([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)][0]?.[1], site);   // the service pages follow (pages.test.mjs)
 
   // Structured data: valid JSON, the same phone as the contact section, a logo that exists.
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));

@@ -71,6 +71,8 @@ export const EN = {
   'services.cta_t': 'Already have the drawing?',
   'services.cta_p': 'Upload your DXF file and instantly see the cut length, pierces and estimated price.',
   'services.cta_b': 'Calculate now',
+  'services.more': 'Details (in Romanian)',
+  'links.guide': 'How to prepare the DXF file (RO)', 'links.price': 'How the price is calculated (RO)', 'links.faq': 'Frequently asked questions (RO)',
 
   'materials.kicker': 'Materials & thicknesses',
   'materials.title': 'Validated thicknesses, the right gas for each material.',
