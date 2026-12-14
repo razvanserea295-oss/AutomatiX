@@ -7,6 +7,7 @@ import { CUT_PARAMS, thicknessesFor } from './cut-params.js';
 import { applyLang, initialLang, t, getLang, onLangChange } from './i18n.js';
 import { initMedia } from './media.js';
 import { initConfigurator } from './configurator.js';
+import { initMorph, initPointerLight } from './motion.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -215,7 +216,7 @@ function drawParts() {
       const x = 24 + c * 12 + (r % 2 ? 6 : 0), y = 34 + r * 13;
       if (x > 100) continue;
       const ci = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      ci.setAttribute('cx', x); ci.setAttribute('cy', y); ci.setAttribute('r', 3.6);
+      ci.setAttribute('cx', x); ci.setAttribute('cy', y); ci.setAttribute('r', 3.6); ci.setAttribute('pathLength', '1');
       perf.append(ci);
     }
   }
@@ -269,4 +270,6 @@ initConfigurator();
 applyLang(initialLang());
 renderAll();
 initReveal();
+initMorph();
+initPointerLight();
 initMedia();

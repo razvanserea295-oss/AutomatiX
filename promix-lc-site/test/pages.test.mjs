@@ -5,6 +5,7 @@ import { readFile, access } from 'node:fs/promises';
 import { PAGES, SITE_URL, renderAll, telHref } from '../tools/pages/build-pages.mjs';
 import { SITE } from '../public/assets/js/site-config.js';
 import { CUT_PARAMS } from '../public/assets/js/cut-params.js';
+import { HUB } from '../tools/pages/content.mjs';
 
 const pub = (p) => new URL(`../public/${p}`, import.meta.url);
 const read = (p) => readFile(pub(p), 'utf8');
@@ -52,7 +53,9 @@ test('no inline styles or scripts on the pages (the CSP forbids them); structure
     assert.equal(blocks.length, 1, p.path);
     const graph = blocks[0]['@graph'];
     const crumbs = graph.find(n => n['@type'] === 'BreadcrumbList');
-    assert.deepEqual(crumbs.itemListElement.map(i => i.item), [SITE_URL, `${SITE_URL}${p.slug}/`], p.path);
+    const trail = [SITE_URL, ...(p.group === 'part' ? [`${SITE_URL}${HUB}/`] : []), `${SITE_URL}${p.slug}/`];
+    assert.deepEqual(crumbs.itemListElement.map(i => i.item), trail, p.path);
+    assert.equal((p.html.match(/<nav class="crumbs"[\s\S]*?<\/nav>/)[0].match(/<li/g) || []).length, trail.length, `${p.path}: visible breadcrumb`);
     assert.equal(graph.some(n => n['@type'] === 'Service'), !!p.service, p.path);
     // ids in the page are unique
     const ids = [...p.html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
@@ -120,4 +123,33 @@ test('the pages state nothing that is not verified yet', () => {
     if (!SITE.company.address) assert.doesNotMatch(p.html, /#i-pin"/, p.path);
     if (!SITE.company.email) assert.doesNotMatch(p.html, /mailto:/, p.path);
   }
+});
+
+test('every page has a real article, not a thin page (at least 400 words)', () => {
+  for (const p of pages) {
+    const article = p.html.match(/<article class="prose">([\s\S]*?)<\/article>/)[1];
+    const words = strip(article).trim().split(' ').length;
+    assert.ok(words >= 400, `${p.path}: ${words} words`);
+  }
+});
+
+test('each kind of part on the home page opens its own page', () => {
+  const figs = [...home.matchAll(/<figure class="part[^"]*">[\s\S]*?<\/figure>/g)].map(m => m[0]);
+  const parts = pages.filter(p => p.group === 'part').map(p => p.path);
+  assert.equal(figs.length, parts.length);
+  assert.deepEqual(figs.map(f => f.match(/href="([^"]+)"/)?.[1]).sort(), [...parts].sort());
+});
+
+test('pages morph into each other, except for visitors who ask for reduced motion', async () => {
+  const css = await read('assets/css/site.css');
+  assert.match(css, /@view-transition \{ navigation: auto; \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ @view-transition \{ navigation: none; \} \}/);
+  for (const p of all) {
+    // a classic script in <head>, so its pagereveal listener runs before the first frame
+    const head = p.html.split('</head>')[0];
+    assert.match(head, /<script src="\/assets\/js\/vt\.js"><\/script>/, p.path);
+    assert.ok(head.indexOf('vt.js') < head.indexOf('type="module"'), `${p.path}: vt.js before the module`);
+  }
+  // part pages carry the same drawing as their figure on the home page, so one can morph into the other
+  for (const p of pages.filter(q => q.group === 'part')) assert.match(p.html, /<div class="hero-art" aria-hidden="true"><svg class="art-part"/, p.path);
 });

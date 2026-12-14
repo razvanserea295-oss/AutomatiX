@@ -187,15 +187,27 @@ Ce funcționează pe InfinityFree:
 -------------------------------------------
   Site-ul e deja pregătit pentru Google: titlul „Debitare laser Neamț…”, descrierea,
   adresa principală (https://debitare-laser-neamt.ro/), robots.txt, sitemap.xml, numele,
-  logo-ul și telefonul firmei. Pe lângă prima pagină are 7 pagini separate, fiecare pentru
-  alt tip de căutare:
-      /debitare-laser-otel/          debitare laser oțel carbon, tablă neagră
-      /debitare-laser-inox/          debitare laser inox
-      /indoire-tabla-abkant/         îndoire tablă pe abkant
-      /piese-metalice-la-comanda/    piese metalice la comandă, flanșe, plăci de bază…
-      /pret-debitare-laser/          cât costă debitarea laser, cum se calculează prețul
-      /fisier-dxf-debitare-laser/    cum se pregătește fișierul DXF
-      /intrebari-frecvente/          întrebări frecvente
+  logo-ul și telefonul firmei. Pe lângă prima pagină are 16 pagini separate, fiecare
+  pentru alt tip de căutare:
+    Servicii
+      /debitare-laser-otel/                    debitare laser oțel carbon, tablă neagră
+      /debitare-laser-inox/                    debitare laser inox
+      /indoire-tabla-abkant/                   îndoire tablă pe abkant
+      /piese-metalice-la-comanda/              piese metalice la comandă
+      /prototipuri-debitare-laser/             prototipuri, piese unicat
+      /productie-serie-piese-metalice/         producție de serie, comenzi recurente
+      /repere-metalice-utilaje-echipamente/    repere pentru utilaje și echipamente
+    Piese
+      /flanse-taiate-laser/                    flanșe
+      /placi-de-baza-ancoraj/                  plăci de bază, plăci de ancoraj
+      /gusee-rigidizari-metalice/              gusee și rigidizări
+      /suporti-console-metalice/               suporți și console
+      /discuri-roti-capace-metalice/           discuri, roți, capace
+      /tabla-perforata-la-comanda/             tablă perforată, panouri perforate
+    Ghiduri
+      /pret-debitare-laser/                    cum se calculează prețul
+      /fisier-dxf-debitare-laser/              cum se pregătește fișierul DXF
+      /intrebari-frecvente/                    întrebări frecvente
   Toate sunt în sitemap.xml. Google le poate găsi și singur; pașii de mai jos grăbesc.
   Fă-i DUPĂ ce https://debitare-laser-neamt.ro se deschide cu lacăt (pasul 8 g).
 
@@ -223,7 +235,8 @@ Ce funcționează pe InfinityFree:
   CE MAI AJUTĂ (în afara site-ului, făcut de firmă):
     - Profilul de firmă Google: categoria principală potrivită (ex. „Serviciu de tăiere
       cu laser” / „Laser cutting service”), la "Servicii" adaugă: debitare laser oțel,
-      debitare laser inox, îndoire tablă pe abkant, piese metalice la comandă; poze reale
+      debitare laser inox, îndoire tablă pe abkant, piese metalice la comandă,
+      prototipuri, producție de serie, flanșe, plăci de bază, tablă perforată; poze reale
       cu mașina și cu piese; postări din când în când.
     - Recenzii reale de la clienți mulțumiți (cereți-le după livrare). Nu cumpărați și
       nu scrieți recenzii false: Google le șterge și poate penaliza profilul.

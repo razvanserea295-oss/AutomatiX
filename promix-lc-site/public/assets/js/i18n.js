@@ -137,6 +137,8 @@ export const EN = {
   'contact.lead': 'Send drawings through the online configurator or contact us directly for complex projects, repeat orders and framework agreements.',
   'contact.cta': 'Request a quote',
 
+  'footer.batch': 'Series production',
+  'footer.parts': 'Parts',
   'footer.tag': 'Industrial laser cutting in Neamț county · carbon steel · stainless steel · custom parts',
   'footer.nav': 'Navigation', 'footer.services': 'Services', 'footer.contact': 'Contact', 'footer.rights': 'All rights reserved.',
   'footer.ref': 'Reference technical data: HSG process charts, v25.03 V2.0.',

@@ -23,6 +23,8 @@
   <link rel="preload" href="/assets/fonts/montserrat-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="expect" href="#parts" blocking="render">
+  <script src="/assets/js/vt.js"></script>
   <script type="module" src="/assets/js/app.js"></script>
   <script type="application/ld+json">
   {
@@ -279,19 +281,19 @@
       </article>
       <article class="card reveal">
         <span class="card-ic"><svg class="ic"><use href="#i-factory"/></svg></span>
-        <h3><a href="/piese-metalice-la-comanda/" class="card-title-link" data-i18n="services.ind_t">Fabricație industrială</a></h3>
+        <h3><a href="/repere-metalice-utilaje-echipamente/" class="card-title-link" data-i18n="services.ind_t">Fabricație industrială</a></h3>
         <p data-i18n="services.ind_p">Repere pentru utilaje, structuri și echipamente, cu trasabilitatea materialului și a comenzii.</p>
         <span class="card-more" aria-hidden="true"><span data-i18n="services.more">Detalii</span><svg class="ic"><use href="#i-arrow"/></svg></span>
       </article>
       <article class="card reveal">
         <span class="card-ic"><svg class="ic"><use href="#i-flask"/></svg></span>
-        <h3><a href="/piese-metalice-la-comanda/#prototipuri" class="card-title-link" data-i18n="services.proto_t">Prototipuri</a></h3>
+        <h3><a href="/prototipuri-debitare-laser/" class="card-title-link" data-i18n="services.proto_t">Prototipuri</a></h3>
         <p data-i18n="services.proto_p">Bucăți unice și serii zero pentru validarea designului, fără costuri de sculă.</p>
         <span class="card-more" aria-hidden="true"><span data-i18n="services.more">Detalii</span><svg class="ic"><use href="#i-arrow"/></svg></span>
       </article>
       <article class="card reveal">
         <span class="card-ic"><svg class="ic"><use href="#i-repeat"/></svg></span>
-        <h3><a href="/piese-metalice-la-comanda/#productie-de-serie" class="card-title-link" data-i18n="services.batch_t">Producție de serie și comenzi recurente</a></h3>
+        <h3><a href="/productie-serie-piese-metalice/" class="card-title-link" data-i18n="services.batch_t">Producție de serie și comenzi recurente</a></h3>
         <p data-i18n="services.batch_p">Loturi mici, medii și mari; programele CAM rămân salvate pentru recomenzi rapide.</p>
         <span class="card-more" aria-hidden="true"><span data-i18n="services.more">Detalii</span><svg class="ic"><use href="#i-arrow"/></svg></span>
       </article>
@@ -496,13 +498,19 @@
       <p class="kicker" data-i18n="parts.kicker">Ce tăiem</p>
       <h2 data-i18n="parts.title">Tipuri de piese pe care le executăm.</h2>
     </header>
-    <div class="parts">
-      <figure class="part reveal"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="20"/><g id="boltCircle"><circle cx="60" cy="27" r="5"/><circle cx="83.3" cy="36.7" r="5"/><circle cx="93" cy="60" r="5"/><circle cx="83.3" cy="83.3" r="5"/><circle cx="60" cy="93" r="5"/><circle cx="36.7" cy="83.3" r="5"/><circle cx="27" cy="60" r="5"/><circle cx="36.7" cy="36.7" r="5"/></g><path class="dim" d="M14 112h92M14 108v8M106 108v8"/></svg><figcaption data-i18n="parts.flange">Flanșe</figcaption></figure>
-      <figure class="part reveal"><svg viewBox="0 0 120 120"><path d="M16 20h88v26H62v54H16z"/><rect x="26" y="27" width="22" height="10" rx="5"/><rect x="74" y="27" width="22" height="10" rx="5"/><circle cx="32" cy="76" r="6"/><circle cx="32" cy="58" r="6"/><path class="dim" d="M16 112h46M16 108v8M62 108v8"/></svg><figcaption data-i18n="parts.bracket">Suporți și console</figcaption></figure>
-      <figure class="part reveal"><svg viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="4"/><circle cx="28" cy="28" r="6"/><circle cx="92" cy="28" r="6"/><circle cx="28" cy="92" r="6"/><circle cx="92" cy="92" r="6"/><rect x="44" y="44" width="32" height="32" rx="3"/></svg><figcaption data-i18n="parts.base">Plăci de bază</figcaption></figure>
-      <figure class="part reveal"><svg viewBox="0 0 120 120"><path d="M18 104V16h12l74 76v12z"/><circle cx="40" cy="80" r="9"/><path class="dim" d="M10 16v88M6 16h8M6 104h8"/></svg><figcaption data-i18n="parts.gusset">Gusee și rigidizări</figcaption></figure>
-      <figure class="part reveal"><svg viewBox="0 0 120 120"><path id="gearPath" d=""/><circle cx="60" cy="60" r="12"/><rect x="56" y="44" width="8" height="6"/></svg><figcaption data-i18n="parts.gear">Roți și discuri</figcaption></figure>
-      <figure class="part reveal"><svg viewBox="0 0 120 120"><rect x="12" y="22" width="96" height="76" rx="3"/><g id="perfHoles"></g></svg><figcaption data-i18n="parts.perf">Panouri perforate</figcaption></figure>
+    <div class="parts-layout">
+      <figure class="morph-stage reveal" id="morphStage" aria-hidden="true" hidden>
+        <svg viewBox="-6 -6 132 132"><path class="m-contour" d=""/><g class="m-inner"></g><path class="m-trail" d=""/><circle class="m-spot" r="1.9" cx="-20" cy="-20"/></svg>
+        <figcaption><span class="morph-name"></span><small>Debitare laser</small></figcaption>
+      </figure>
+      <div class="parts">
+      <figure class="part reveal"><svg viewBox="0 0 120 120"><circle pathLength="1" cx="60" cy="60" r="46"/><circle pathLength="1" cx="60" cy="60" r="20"/><g id="boltCircle"><circle pathLength="1" cx="60" cy="27" r="5"/><circle pathLength="1" cx="83.3" cy="36.7" r="5"/><circle pathLength="1" cx="93" cy="60" r="5"/><circle pathLength="1" cx="83.3" cy="83.3" r="5"/><circle pathLength="1" cx="60" cy="93" r="5"/><circle pathLength="1" cx="36.7" cy="83.3" r="5"/><circle pathLength="1" cx="27" cy="60" r="5"/><circle pathLength="1" cx="36.7" cy="36.7" r="5"/></g><path class="dim" d="M14 112h92M14 108v8M106 108v8"/></svg><figcaption><a href="/flanse-taiate-laser/" class="part-link" data-i18n="parts.flange">Flanșe</a></figcaption></figure>
+      <figure class="part reveal"><svg viewBox="0 0 120 120"><path pathLength="1" d="M16 20h88v26H62v54H16z"/><rect pathLength="1" x="26" y="27" width="22" height="10" rx="5"/><rect pathLength="1" x="74" y="27" width="22" height="10" rx="5"/><circle pathLength="1" cx="32" cy="76" r="6"/><circle pathLength="1" cx="32" cy="58" r="6"/><path class="dim" d="M16 112h46M16 108v8M62 108v8"/></svg><figcaption><a href="/suporti-console-metalice/" class="part-link" data-i18n="parts.bracket">Suporți și console</a></figcaption></figure>
+      <figure class="part reveal"><svg viewBox="0 0 120 120"><rect pathLength="1" x="14" y="14" width="92" height="92" rx="4"/><circle pathLength="1" cx="28" cy="28" r="6"/><circle pathLength="1" cx="92" cy="28" r="6"/><circle pathLength="1" cx="28" cy="92" r="6"/><circle pathLength="1" cx="92" cy="92" r="6"/><rect pathLength="1" x="44" y="44" width="32" height="32" rx="3"/></svg><figcaption><a href="/placi-de-baza-ancoraj/" class="part-link" data-i18n="parts.base">Plăci de bază</a></figcaption></figure>
+      <figure class="part reveal"><svg viewBox="0 0 120 120"><path pathLength="1" d="M18 104V16h12l74 76v12z"/><circle pathLength="1" cx="40" cy="80" r="9"/><path class="dim" d="M10 16v88M6 16h8M6 104h8"/></svg><figcaption><a href="/gusee-rigidizari-metalice/" class="part-link" data-i18n="parts.gusset">Gusee și rigidizări</a></figcaption></figure>
+      <figure class="part reveal"><svg viewBox="0 0 120 120"><path pathLength="1" id="gearPath" d=""/><circle pathLength="1" cx="60" cy="60" r="12"/><rect pathLength="1" x="56" y="44" width="8" height="6"/></svg><figcaption><a href="/discuri-roti-capace-metalice/" class="part-link" data-i18n="parts.gear">Roți și discuri</a></figcaption></figure>
+      <figure class="part reveal"><svg viewBox="0 0 120 120"><rect pathLength="1" x="12" y="22" width="96" height="76" rx="3"/><g id="perfHoles"></g></svg><figcaption><a href="/tabla-perforata-la-comanda/" class="part-link" data-i18n="parts.perf">Panouri perforate</a></figcaption></figure>
+    </div>
     </div>
     <div class="industries reveal">
       <h3 data-i18n="ind.title">Pentru industrii precum</h3>
@@ -550,6 +558,7 @@
       <a href="#configurator" data-i18n="nav.cta">Calculează prețul</a>
       <a href="#process" data-i18n="nav.process">Proces</a>
       <a href="#parts" data-i18n="parts.kicker">Ce tăiem</a>
+      <a href="/pret-debitare-laser/" data-i18n="links.price">Cum se calculează prețul</a>
       <a href="/fisier-dxf-debitare-laser/" data-i18n="links.guide">Cum pregătiți fișierul DXF</a>
       <a href="/intrebari-frecvente/" data-i18n="links.faq">Întrebări frecvente</a>
     </nav>
@@ -559,8 +568,18 @@
       <a href="/debitare-laser-inox/" data-i18n="services.ss_t">Tăiere laser oțel inoxidabil</a>
       <a href="/indoire-tabla-abkant/" data-i18n="services.bend_t">Îndoire pe abkant</a>
       <a href="/piese-metalice-la-comanda/" data-i18n="services.custom_t">Piese metalice la comandă</a>
-      <a href="/piese-metalice-la-comanda/#prototipuri" data-i18n="services.proto_t">Prototipuri</a>
-      <a href="/pret-debitare-laser/" data-i18n="links.price">Cum se calculează prețul</a>
+      <a href="/prototipuri-debitare-laser/" data-i18n="services.proto_t">Prototipuri</a>
+      <a href="/productie-serie-piese-metalice/" data-i18n="footer.batch">Producție de serie</a>
+      <a href="/repere-metalice-utilaje-echipamente/" data-i18n="services.ind_t">Fabricație industrială</a>
+    </div>
+    <div class="footer-col">
+      <h3 data-i18n="footer.parts">Piese</h3>
+      <a href="/flanse-taiate-laser/" data-i18n="parts.flange">Flanșe</a>
+      <a href="/placi-de-baza-ancoraj/" data-i18n="parts.base">Plăci de bază</a>
+      <a href="/gusee-rigidizari-metalice/" data-i18n="parts.gusset">Gusee și rigidizări</a>
+      <a href="/suporti-console-metalice/" data-i18n="parts.bracket">Suporți și console</a>
+      <a href="/discuri-roti-capace-metalice/" data-i18n="parts.gear">Roți și discuri</a>
+      <a href="/tabla-perforata-la-comanda/" data-i18n="parts.perf">Panouri perforate</a>
     </div>
     <div class="footer-col">
       <h3 data-i18n="footer.contact">Contact</h3>

@@ -22,6 +22,8 @@
   <link rel="preload" href="/assets/fonts/montserrat-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="expect" href="#main" blocking="render">
+  <script src="/assets/js/vt.js"></script>
   <script type="module" src="/assets/js/page.js"></script>
   <script type="application/ld+json">
 {
@@ -108,7 +110,7 @@
       <a href="/piese-metalice-la-comanda/">Piese</a>
       <a href="/pret-debitare-laser/">Preț</a>
       <a href="/fisier-dxf-debitare-laser/">Ghid DXF</a>
-      <a href="/intrebari-frecvente/" aria-current="page">Întrebări</a>
+      <a href="/intrebari-frecvente/" aria-current="page">Întrebări<span class="nav-ind" aria-hidden="true"></span></a>
     </nav>
     <div class="header-actions">
       <a href="/#configurator" class="btn btn-primary btn-sm header-cta">Calculează prețul</a>
@@ -198,14 +200,13 @@
         <p class="aside-call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+40729770003">0729 770 003 (Matei)</a></p>
       </div>
       <nav class="aside-links" aria-label="Alte pagini">
-        <p class="aside-title"><span>Servicii și ghiduri</span></p>
+        <p class="aside-title"><span>Ghiduri și servicii</span></p>
         <ul>
-        <li><a href="/debitare-laser-otel/">Debitare laser oțel carbon</a></li>
-        <li><a href="/debitare-laser-inox/">Debitare laser inox</a></li>
-        <li><a href="/indoire-tabla-abkant/">Îndoire tablă pe abkant</a></li>
-        <li><a href="/piese-metalice-la-comanda/">Piese metalice la comandă</a></li>
         <li><a href="/pret-debitare-laser/">Preț debitare laser</a></li>
         <li><a href="/fisier-dxf-debitare-laser/">Ghid fișier DXF</a></li>
+        <li><a href="/debitare-laser-otel/">Debitare laser oțel carbon</a></li>
+        <li><a href="/debitare-laser-inox/">Debitare laser inox</a></li>
+        <li><a href="/piese-metalice-la-comanda/">Piese metalice la comandă</a></li>
         </ul>
       </nav>
     </aside>
@@ -236,6 +237,7 @@
       <a href="/#machine">Mașina</a>
       <a href="/#fabrica">Din fabrică</a>
       <a href="/#configurator">Calculează prețul</a>
+      <a href="/pret-debitare-laser/">Cum se calculează prețul</a>
       <a href="/fisier-dxf-debitare-laser/">Ghid fișier DXF</a>
       <a href="/intrebari-frecvente/">Întrebări frecvente</a>
     </nav>
@@ -245,7 +247,10 @@
       <a href="/debitare-laser-inox/">Debitare laser inox</a>
       <a href="/indoire-tabla-abkant/">Îndoire tablă pe abkant</a>
       <a href="/piese-metalice-la-comanda/">Piese metalice la comandă</a>
-      <a href="/pret-debitare-laser/">Cum se calculează prețul</a>
+    </nav>
+    <nav class="footer-col" aria-label="Piese">
+      <h3>Piese</h3>
+
     </nav>
     <div class="footer-col">
       <h3>Contact</h3>

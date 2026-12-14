@@ -8,6 +8,7 @@
  * are verified. Thickness lists are read from the process charts, never typed.
  */
 import { CUT_PARAMS, CHART_VERSION } from '../../public/assets/js/cut-params.js';
+import { MORE } from './content-more.mjs';
 
 export const SITE_URL = 'https://debitare-laser-neamt.ro/';
 
@@ -41,10 +42,11 @@ const materialModels = `
 
 const chartNote = `Grosimi din tabelele de proces ale producătorului (HSG, versiunea ${CHART_VERSION}). Fezabilitatea fiecărei piese se confirmă la ofertare.`;
 
-export const PAGES = [
+const BASE = [
   /* ------------------------------------------------------------------ */
   {
     slug: 'debitare-laser-otel',
+    group: 'service',
     crumb: 'Debitare laser oțel carbon',
     title: `Debitare laser oțel carbon (tablă neagră) ${CS} | Promix LC`,
     description: `Tăiere laser CNC pentru tablă de oțel carbon S235, S355, de la ${CS.replace('–', ' la ')}, cu oxigen. Piese după desen, din materialul nostru sau al dumneavoastră.`,
@@ -104,6 +106,7 @@ ${orderSteps}
   /* ------------------------------------------------------------------ */
   {
     slug: 'debitare-laser-inox',
+    group: 'service',
     crumb: 'Debitare laser inox',
     title: `Debitare laser tablă inox ${SS}, cu azot | Promix LC`,
     description: `Tăiere laser pentru tablă inox 304 și 316, de la ${SS.replace('–', ' la ')}, cu azot: muchii fără oxidare, gata de sudură sau montaj. Preț estimativ din fișierul DXF.`,
@@ -164,6 +167,7 @@ ${orderSteps}
   /* ------------------------------------------------------------------ */
   {
     slug: 'indoire-tabla-abkant',
+    group: 'service',
     crumb: 'Îndoire tablă pe abkant',
     title: 'Îndoire tablă pe abkant, după tăierea laser | Promix LC',
     description: 'Piese tăiate laser și apoi îndoite pe abkant, în aceeași comandă: console, suporți, carcase, profile din tablă. Trimiteți desfășurata în DXF și unghiurile.',
@@ -216,6 +220,7 @@ ${orderSteps}
   /* ------------------------------------------------------------------ */
   {
     slug: 'piese-metalice-la-comanda',
+    group: 'service',
     crumb: 'Piese metalice la comandă',
     title: 'Piese metalice la comandă, tăiate laser după desen | Promix LC',
     description: 'Flanșe, plăci de bază, gusee, suporți, discuri și tablă perforată din oțel sau inox, tăiate laser după desenul dumneavoastră. De la o bucată la serie.',
@@ -278,7 +283,9 @@ ${orderSteps}
   /* ------------------------------------------------------------------ */
   {
     slug: 'pret-debitare-laser',
+    group: 'guide',
     crumb: 'Preț debitare laser',
+    footer: 'Cum se calculează prețul',
     title: 'Preț debitare laser: cum se calculează | Promix LC',
     description: 'Prețul tăierii laser nu se dă pe metru: contează timpul de tăiere, străpungerile, gazul, programarea și materialul. Calculați online prețul estimativ din DXF.',
     kicker: 'Preț estimativ instant din DXF',
@@ -342,6 +349,7 @@ ${orderSteps}
   /* ------------------------------------------------------------------ */
   {
     slug: 'fisier-dxf-debitare-laser',
+    group: 'guide',
     crumb: 'Ghid fișier DXF',
     title: 'Fișier DXF pentru debitare laser: cum îl pregătiți | Promix LC',
     description: 'Ghid practic pentru fișierul DXF: scară 1:1 în mm, contururi închise, fără chenar și linii duble, o piesă pe fișier. Aflați și ce formate acceptăm.',
@@ -408,6 +416,7 @@ ${orderSteps}
   /* ------------------------------------------------------------------ */
   {
     slug: 'intrebari-frecvente',
+    group: 'guide',
     crumb: 'Întrebări frecvente',
     title: 'Întrebări frecvente despre debitarea laser | Promix LC',
     description: 'Răspunsuri despre debitarea laser la Promix LC: materiale și grosimi, fișiere acceptate, preț estimativ, material propriu, îndoire pe abkant, comandă și ofertă.',
@@ -473,3 +482,34 @@ ${orderSteps}
 `,
   },
 ];
+
+/* ---------- pages written in content-more.mjs, with tokens ---------- */
+const PHOTO_ALT = {
+  'gallery-cutting': 'Capul laser HSG în timpul tăierii',
+  'gallery-sparks': 'Tăiere în tablă, pe masa cu lamele',
+  'gallery-cabin': 'Zona de tăiere închisă, cu portalul deasupra mesei',
+  'gallery-exchange': 'Masa de schimb și unitatea de filtrare a fumului',
+};
+const TOKENS = {
+  CS_RANGE: CS, SS_RANGE: SS, CS_LIST: list('carbon_steel'), SS_LIST: list('stainless_steel'),
+};
+function expand(text, slug) {
+  const out = text
+    .replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
+      if (!(k in TOKENS)) throw new Error(`${slug}: unknown token ${m}`);
+      return TOKENS[k];
+    })
+    .replace(/^[ \t]*\{\{photo:([a-z-]+)\}\}[ \t]*$/gm, (m, name) => {
+      if (!PHOTO_ALT[name]) throw new Error(`${slug}: unknown photo ${name}`);
+      return photo(name, 800, 533, PHOTO_ALT[name]).replace(/^\n/, '');
+    });
+  if (out.includes('{{')) throw new Error(`${slug}: unexpanded token`);
+  return out;
+}
+const more = MORE.map(p => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, typeof v === 'string' ? expand(v, p.slug) : v])));
+
+/** Order of the pages in the footer, the side panel and the sitemap. */
+const GROUP_ORDER = ['service', 'part', 'guide'];
+export const PAGES = GROUP_ORDER.flatMap(g => [...BASE, ...more].filter(p => p.group === g));
+export const HUB = 'piese-metalice-la-comanda';
+

@@ -13,7 +13,8 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../public/assets/js/site-config.js';
-import { PAGES, SITE_URL } from './content.mjs';
+import { PAGES, SITE_URL, HUB } from './content.mjs';
+import { artFor } from './art.mjs';
 
 const PUBLIC = new URL('../../public/', import.meta.url);
 
@@ -80,6 +81,23 @@ function legalLines(c) {
   ].filter(Boolean).map(l => `<div>${esc(l)}</div>`).join('');
 }
 
+const bySlug = (slug) => PAGES.find(p => p.slug === slug);
+const inGroup = (g) => PAGES.filter(p => p.group === g);
+
+/** Part pages sit under the custom-parts page in the breadcrumb. */
+function trail(page) {
+  const parent = page.group === 'part' ? bySlug(HUB) : null;
+  return [['/', 'Acasă'], ...(parent ? [[`/${parent.slug}/`, parent.crumb]] : []), [`/${page.slug}/`, page.crumb]];
+}
+
+/** Side-panel links: the page's own kind first, so the list stays short. */
+function relatedOf(page) {
+  const others = (list) => list.filter(p => p.slug !== page.slug);
+  if (page.group === 'part') return ['Alte piese la comandă', [bySlug(HUB), ...others(inGroup('part'))]];
+  if (page.group === 'guide') return ['Ghiduri și servicii', [...others(inGroup('guide')), bySlug('debitare-laser-otel'), bySlug('debitare-laser-inox'), bySlug(HUB)]];
+  return ['Servicii', others(inGroup('service'))];
+}
+
 function jsonLd(page, url) {
   const c = SITE.company;
   const org = {
@@ -107,10 +125,9 @@ function jsonLd(page, url) {
     },
     {
       '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: page.crumb, item: url },
-      ],
+      itemListElement: trail(page).map(([href, name], i) => ({
+        '@type': 'ListItem', position: i + 1, name, item: `${SITE_URL}${href.slice(1)}`,
+      })),
     },
   ];
   if (page.service) {
@@ -126,17 +143,22 @@ export function renderPage(page) {
   const c = SITE.company;
   const url = `${SITE_URL}${page.slug}/`;
   const path = `/${page.slug}/`;
-  const nav = NAV.map(([href, label]) => `      <a href="${href}"${href === path ? ' aria-current="page"' : ''}>${label}</a>`).join('\n');
-  const related = PAGES.filter(p => p.slug !== page.slug)
-    .map(p => `        <li><a href="/${p.slug}/">${esc(p.crumb)}</a></li>`).join('\n');
+  const nav = NAV.map(([href, label]) => href === path
+    ? `      <a href="${href}" aria-current="page">${label}<span class="nav-ind" aria-hidden="true"></span></a>`
+    : `      <a href="${href}">${label}</a>`).join('\n');
+  const art = artFor(page.slug);
+  const [relatedTitle, relatedPages] = relatedOf(page);
+  const related = relatedPages.map(p => `        <li><a href="/${p.slug}/">${esc(p.crumb)}</a></li>`).join('\n');
+  const crumbs = trail(page).map(([href, name], i, all) => i === all.length - 1
+    ? `<li aria-current="page">${esc(name)}</li>`
+    : `<li><a href="${href}">${esc(name)}</a></li>`).join('');
   const callBtn = c.phone
     ? `\n        <a href="${telHref(c.phone)}" class="btn btn-outline-light btn-lg">${icon('phone', 'ic ic-lead')}<span>Sunați: ${esc(phoneLine(c))}</span></a>`
     : '';
   const asideCall = c.phone
     ? `\n        <p class="aside-call">${icon('phone')}<a href="${telHref(c.phone)}">${esc(phoneLine(c))}</a></p>`
     : '';
-  const footerServices = PAGES.filter(p => p.service)
-    .map(p => `      <a href="/${p.slug}/">${esc(p.crumb)}</a>`).join('\n');
+  const footerLinks = (g) => inGroup(g).map(p => `      <a href="/${p.slug}/">${esc(p.footer ?? p.crumb)}</a>`).join('\n');
   const legal = legalLines(c);
 
   return `<!doctype html>
@@ -163,6 +185,8 @@ export function renderPage(page) {
   <link rel="preload" href="/assets/fonts/montserrat-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="expect" href="#main" blocking="render">
+  <script src="/assets/js/vt.js"></script>
   <script type="module" src="/assets/js/page.js"></script>
   <script type="application/ld+json">
 ${jsonLd(page, url)}
@@ -191,17 +215,17 @@ ${nav}
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-hero${art ? ' has-art' : ''}">
     <div class="wrap">
       <nav class="crumbs" aria-label="Unde vă aflați">
-        <ol><li><a href="/">Acasă</a></li><li aria-current="page">${esc(page.crumb)}</li></ol>
+        <ol>${crumbs}</ol>
       </nav>
       <p class="kicker kicker-light">${page.kicker}</p>
       <h1>${page.h1}</h1>
       <p class="page-lead">${page.lead}</p>
       <div class="cta-row">
         <a href="/#configurator" class="btn btn-primary btn-lg"><span>${page.cta ?? 'Încarcă DXF și vezi prețul'}</span>${icon('arrow')}</a>${callBtn}
-      </div>
+      </div>${art ? `\n      <div class="hero-art" aria-hidden="true">${art}</div>` : ''}
     </div>
   </section>
 
@@ -216,7 +240,7 @@ ${page.body.trim()}
         <a href="/#configurator" class="btn btn-white btn-block"><span>Calculează prețul</span>${icon('arrow')}</a>${asideCall}
       </div>
       <nav class="aside-links" aria-label="Alte pagini">
-        <p class="aside-title"><span>Servicii și ghiduri</span></p>
+        <p class="aside-title"><span>${relatedTitle}</span></p>
         <ul>
 ${related}
         </ul>
@@ -248,13 +272,15 @@ ${related}
       <a href="/#machine">Mașina</a>
       <a href="/#fabrica">Din fabrică</a>
       <a href="/#configurator">Calculează prețul</a>
-      <a href="/fisier-dxf-debitare-laser/">Ghid fișier DXF</a>
-      <a href="/intrebari-frecvente/">Întrebări frecvente</a>
+${footerLinks('guide')}
     </nav>
     <nav class="footer-col" aria-label="Servicii">
       <h3>Servicii</h3>
-${footerServices}
-      <a href="/pret-debitare-laser/">Cum se calculează prețul</a>
+${footerLinks('service')}
+    </nav>
+    <nav class="footer-col" aria-label="Piese">
+      <h3>Piese</h3>
+${footerLinks('part')}
     </nav>
     <div class="footer-col">
       <h3>Contact</h3>
