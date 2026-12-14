@@ -53,7 +53,7 @@ export const PAGES = [
     lead: 'Tăiem piese din tablă de oțel carbon pe o mașină laser fiber HSG G6025X PRO, cu oxigen ca gaz de asistare. Lucrăm după desenul dumneavoastră, din materialul nostru sau din cel pe care ni-l aduceți.',
     service: { name: 'Debitare laser oțel carbon', type: 'Tăiere laser tablă de oțel carbon' },
     body: `
-      <p>Oțelul carbon, numit des și <strong>tablă neagră</strong>, este materialul cel mai des tăiat cu laserul: plăci de bază, flanșe, gusee, console, capace sau repere pentru utilaje. La Promix LC îl tăiem în <a href="/fisier-dxf-debitare-laser/">fișiere DXF</a> trimise direct din configuratorul online. Vedeți pe loc lungimea de tăiere, numărul de străpungeri și prețul estimativ.</p>
+      <p>Oțelul carbon, numit adesea și <strong>tablă neagră</strong>, este materialul cel mai frecvent tăiat cu laserul: plăci de bază, flanșe, gusee, console, capace sau repere pentru utilaje. La Promix LC îl tăiem după <a href="/fisier-dxf-debitare-laser/">fișierele DXF</a> pe care le încărcați în configuratorul online. Vedeți pe loc lungimea de tăiere, numărul de străpungeri și prețul estimativ.</p>
 
       <h2>Grosimi și gaz de asistare</h2>
       <div class="table-wrap">
@@ -65,13 +65,13 @@ export const PAGES = [
         </table>
       </div>
       <p class="table-note">${chartNote}</p>
-      <p>Prețul instant este disponibil pentru grosimile din tabel. Pentru altă grosime sau altă marcă de oțel trimiteți desenul cu o descriere: cererea trece prin analiză tehnică, iar un specialist vă răspunde cu oferta.</p>
-      <p>Mărcile vechi românești se regăsesc în standardele actuale: OL37 corespunde, în linii mari, lui S235, iar OL52 lui S355. Dacă desenul are încă notația veche, o putem citi. Spuneți-ne însă clar ce marcă doriți.</p>
+      <p>Prețul instant este disponibil pentru grosimile din tabel. Pentru altă grosime trimiteți desenul cu o descriere, iar un specialist vă răspunde cu oferta după analiza tehnică. Marca exactă a oțelului o scrieți în câmpul <em>Marcă</em> din lista de piese; o verificăm la analiza tehnică.</p>
+      <p>Mărcile vechi românești se regăsesc în standardele actuale: OL37 corespunde, în linii mari, lui S235, iar OL52 lui S355. Dacă desenul are încă notația veche, nu este o problemă; precizați însă marca actuală dorită (de exemplu S235JR).</p>
 ${photo('gallery-sparks', 800, 533, 'Tăiere în tablă, pe masa cu lamele')}
 
       <h2>De ce se taie oțelul carbon cu oxigen</h2>
       <p>La oțelul carbon, oxigenul nu doar suflă metalul topit din tăietură. El reacționează cu fierul și adaugă căldură în zona de tăiere, iar asta permite tăierea tablelor groase. Muchia rezultată este dreaptă și curată, cu un strat subțire de oxid la suprafață.</p>
-      <p>Dacă piesele urmează să fie vopsite, zincate sau sudate cu cerințe speciale, scrieți asta în câmpul <em>Cerințe speciale de finisare</em> din formular. Discutăm pregătirea muchiei înainte de ofertă.</p>
+      <p>Dacă piesele urmează să fie vopsite, zincate sau sudate cu cerințe speciale, scrieți asta în câmpul <em>Cerințe speciale de finisare</em> din formular. Le verificăm la analiza tehnică, înainte de ofertă.</p>
 
       <h2>Ce piese tăiem din tablă neagră</h2>
       <ul class="checks">
@@ -109,7 +109,7 @@ ${orderSteps}
     lead: 'Tăiem tablă din oțel inoxidabil cu azot ca gaz de asistare, pe mașina laser fiber HSG G6025X PRO. Muchiile rămân fără oxidare, gata de sudură sau de montaj.',
     service: { name: 'Debitare laser inox', type: 'Tăiere laser tablă din oțel inoxidabil' },
     body: `
-      <p>Oțelul inoxidabil se alege pentru rezistența la coroziune și pentru aspect, așa că muchia tăiată contează la fel de mult ca piesa. La Promix LC, inoxul se taie cu <strong>azot</strong>. Încărcați desenul în format DXF și vedeți imediat prețul estimativ pentru grosimea aleasă.</p>
+      <p>Oțelul inoxidabil se alege pentru rezistența la coroziune și pentru aspect, așa că și calitatea muchiei tăiate contează. La Promix LC, inoxul se taie cu <strong>azot</strong>. Încărcați desenul în format DXF și vedeți imediat prețul estimativ pentru grosimea aleasă.</p>
 
       <h2>Grosimi de inox</h2>
       <div class="table-wrap">
@@ -121,14 +121,14 @@ ${orderSteps}
         </table>
       </div>
       <p class="table-note">${chartNote}</p>
-      <p>Pentru grosimile din tabel primiți preț instant din fișierul DXF. Pentru alte grosimi sau mărci, trimiteți cererea cu desenul: o analizăm tehnic și vă răspundem cu oferta.</p>
+      <p>Pentru grosimile din tabel primiți preț instant din fișierul DXF. Pentru alte grosimi trimiteți cererea cu desenul: o analizăm tehnic și vă răspundem cu oferta. Marca exactă (de exemplu 304L sau 316L) o scrieți în câmpul <em>Marcă</em> din lista de piese.</p>
 
       <h2>De ce azot la inox</h2>
       <p>Azotul este un gaz inert: nu reacționează cu metalul, ci doar împinge materialul topit afară din tăietură. Muchia rămâne <strong>fără strat de oxid</strong>, deschisă la culoare. Asta înseamnă:</p>
       <ul class="checks">
         <li>piese gata de sudură, fără curățarea oxidului de pe muchie;</li>
         <li>aspect curat pentru piesele vizibile, de exemplu capace, panouri sau elemente de mobilier metalic;</li>
-        <li>muchia nu preia oxidul de la tăiere, important la piesele care trebuie să reziste la coroziune.</li>
+        <li>fără oxid pe muchie, care ar putea favoriza coroziunea, lucru important la piesele expuse la umiditate.</li>
       </ul>
       <p>Tăierea cu azot consumă mai mult gaz decât tăierea cu oxigen. De aceea calculăm gazul separat pentru fiecare material, nu printr-un tarif unic pe metru.</p>
 ${photo('gallery-cutting', 800, 533, 'Capul laser HSG în timpul tăierii')}
@@ -147,9 +147,11 @@ ${photo('gallery-cutting', 800, 533, 'Capul laser HSG în timpul tăierii')}
       <p>Pe tablele subțiri de inox viteza de tăiere este mare. Pe măsură ce grosimea crește, viteza scade mult, iar asta se vede în timpul de tăiere și în preț. Calculatorul folosește viteza din tabelul de proces pentru fiecare grosime, așa că estimarea ține cont de asta automat.</p>
       <p>Pentru piesele cu cerințe de aspect (inox periat, cu folie de protecție, fețe vizibile), scrieți-le în formular la <em>Cerințe speciale de finisare</em>.</p>
 
-      <h2>Preț și comandă</h2>
-      <p>Prețul se formează din timpul de tăiere, străpungeri, azot, programare și pregătirea mașinii. Materialul, dacă îl furnizăm noi, apare separat. Vedeți <a href="/pret-debitare-laser/">cum se calculează prețul</a>.</p>
+      <h2>Preț și material</h2>
+      <p>Prețul se formează din timpul de tăiere, străpungeri, azot, programare și pregătirea mașinii. Vedeți <a href="/pret-debitare-laser/">cum se calculează prețul</a>.</p>
 ${materialModels}
+
+      <h2>Cum comandați</h2>
 ${orderSteps}
       <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Încarcă DXF și vezi prețul</a></p>
 `,
@@ -176,7 +178,7 @@ ${orderSteps}
         <li>Profile din tablă la comandă</li>
         <li>Repere îndoite pentru utilaje, echipamente și structuri</li>
       </ul>
-      <p>Tăierea se face din <a href="/debitare-laser-otel/">oțel carbon</a> sau <a href="/debitare-laser-inox/">inox</a>. Pentru îndoire, lungimea, grosimea și raza posibile se confirmă pentru fiecare piesă, la analiza tehnică.</p>
+      <p>Piesele pot fi din <a href="/debitare-laser-otel/">oțel carbon</a> sau din <a href="/debitare-laser-inox/">inox</a>. Pentru îndoire, lungimea, grosimea și raza posibile se confirmă pentru fiecare piesă, la analiza tehnică.</p>
 
       <h2>Cum trimiteți o piesă îndoită</h2>
       <ol>
@@ -193,7 +195,7 @@ ${orderSteps}
 
       <h2>Sfaturi pentru desenul pieselor îndoite</h2>
       <ul>
-        <li><strong>Precizați cotele exterioare sau interioare.</strong> La o piesă îndoită diferența dintre ele este grosimea tablei.</li>
+        <li><strong>Precizați dacă cotele sunt exterioare sau interioare.</strong> Diferența dintre ele este de una sau două grosimi de tablă.</li>
         <li><strong>Indicați raza interioară</strong> dacă este importantă pentru montaj; altfel spuneți-ne că nu contează.</li>
         <li><strong>Găurile foarte apropiate de linia de îndoire se pot deforma.</strong> Dacă nu le puteți muta, menționați-le, ca să le verificăm înainte de ofertă.</li>
         <li><strong>Marcați direcția îndoirii</strong> (în sus sau în jos) când piesa nu este simetrică.</li>
@@ -226,7 +228,7 @@ ${orderSteps}
       <h3>Plăci de bază și plăci de ancoraj</h3>
       <p>Tălpi de stâlp, plăci de bază pentru utilaje și structuri, cu găurile de prindere tăiate direct cu laserul.</p>
       <h3>Gusee și rigidizări</h3>
-      <p>Piese de rigidizare pentru construcții metalice, cadre și console, tăiate pe grosimile din tabelul de proces.</p>
+      <p>Piese de rigidizare pentru construcții metalice, cadre și console, în grosimile din tabelul de proces.</p>
       <h3>Suporți și console</h3>
       <p>Suporți metalici plani sau îndoiți; cei îndoiți trec după tăiere pe <a href="/indoire-tabla-abkant/">abkant</a>, în aceeași comandă.</p>
       <h3>Capace, discuri și roți</h3>
@@ -239,7 +241,7 @@ ${photo('gallery-exchange', 800, 533, 'Masa de schimb și unitatea de filtrare a
       <p>Bucăți unice și serii zero pentru validarea designului, fără costuri de sculă. Dacă desenul se schimbă după primul test, trimiteți fișierul nou și vedeți imediat prețul estimativ actualizat.</p>
 
       <h2 id="productie-de-serie">Producție de serie și comenzi recurente</h2>
-      <p>Executăm loturi mici, medii și mari. Piesele se așază pe tablă prin nesting, iar masa dublă de schimb a mașinii permite pregătirea tablei următoare în timp ce mașina taie. Programele CAM rămân salvate, așa că o recomandă se pornește rapid.</p>
+      <p>Executăm loturi mici, medii și mari. Piesele se așază pe tablă prin nesting, iar masa dublă de schimb a mașinii permite pregătirea tablei următoare în timp ce mașina taie. Programele CAM rămân salvate, așa că o comandă repetată pornește rapid.</p>
 
       <h2>Pentru industrii precum</h2>
       <ul class="checks">
@@ -256,11 +258,11 @@ ${photo('gallery-exchange', 800, 533, 'Masa de schimb și unitatea de filtrare a
       <h2>Opțiuni la comandă</h2>
       <ul>
         <li><strong>Material furnizat de client sau de Promix LC.</strong> Materialul nostru apare separat în ofertă.</li>
-        <li><strong>Debavurare.</strong> O bifați în lista de piese.</li>
-        <li><strong>Urgent.</strong> Opțiune cu supliment, pe care o bifați în listă.</li>
-        <li><strong>Îndoire pe abkant.</strong> Se ofertează după analiza desenului.</li>
-        <li><strong>Etichetare pe reper.</strong> Piesele vin etichetate, ca să le regăsiți ușor la montaj.</li>
+        <li><strong>Debavurare.</strong> O activați din opțiunile comenzii, deasupra listei de piese.</li>
+        <li><strong>Urgent.</strong> Opțiune cu supliment, tot din opțiunile comenzii.</li>
+        <li><strong>Îndoire pe abkant.</strong> O bifați la piesa respectivă; se ofertează după analiza desenului.</li>
       </ul>
+      <p>Piesele vin etichetate pe reper, ca să le regăsiți ușor la montaj.</p>
 
       <h2>Cum comandați</h2>
 ${orderSteps}
@@ -273,20 +275,20 @@ ${orderSteps}
   {
     slug: 'pret-debitare-laser',
     crumb: 'Preț debitare laser',
-    title: 'Preț debitare laser: cum se calculează costul tăierii | Promix LC',
+    title: 'Preț debitare laser: cum se calculează | Promix LC',
     description: 'Prețul tăierii laser nu se dă pe metru: contează timpul de tăiere, străpungerile, gazul, programarea și materialul. Vedeți prețul estimativ pe loc din DXF.',
     kicker: 'Preț estimativ instant din DXF',
     h1: 'Cât costă debitarea laser și cum se calculează prețul',
     lead: 'Prețul unei piese tăiate laser depinde de geometrie, de material și de grosime. Calculatorul nostru îl estimează din fișierul DXF, iar un specialist confirmă oferta finală.',
     service: null,
     body: `
-      <p>„Cât costă metrul de tăiere laser?” este prima întrebare pe care o primim. Răspunsul cinstit este că <strong>nu există un preț corect pe metru</strong>. Doi metri de tăiere pot costa foarte diferit, în funcție de material, grosime și numărul de găuri. Iată cum calculăm noi prețul și cum îl vedeți pe loc pentru piesa dumneavoastră.</p>
+      <p>„Cât costă metrul de tăiere laser?” este o întrebare frecventă. Răspunsul cinstit este că <strong>nu există un preț corect pe metru</strong>. Doi metri de tăiere pot costa foarte diferit, în funcție de material, grosime și numărul de găuri. Iată cum calculăm noi prețul și cum îl vedeți pe loc pentru piesa dumneavoastră.</p>
 
       <h2>De ce nu dăm un preț pe metru liniar</h2>
       <ul>
-        <li><strong>Grosimea schimbă viteza.</strong> La tabla groasă, mașina taie de câteva ori mai încet decât la tabla subțire. Același metru durează deci mult mai mult.</li>
+        <li><strong>Grosimea schimbă viteza.</strong> Conform tabelelor de proces, la 40 mm mașina taie oțelul carbon de peste zece ori mai încet decât la 3 mm, iar la inox diferența este și mai mare. Același metru durează deci mult mai mult.</li>
         <li><strong>Fiecare contur are o străpungere.</strong> O piesă cu multe găuri mici costă mai mult decât una cu un contur lung și simplu, chiar dacă lungimea totală e aceeași.</li>
-        <li><strong>Gazul diferă.</strong> Oțelul carbon se taie cu oxigen, inoxul cu azot, iar consumul de gaz diferă. Fiecare gaz se calculează separat.</li>
+        <li><strong>Gazul diferă.</strong> Oțelul carbon se taie cu oxigen, inoxul cu azot, la un consum mult mai mare. Fiecare gaz se calculează separat.</li>
         <li><strong>Pregătirea se împarte la cantitate.</strong> Programarea și pregătirea mașinii se fac o dată pentru un lot. La 100 de bucăți, partea care revine unei piese e mult mai mică decât la o singură bucată.</li>
       </ul>
 
@@ -312,15 +314,15 @@ ${orderSteps}
       <h2>Cum puteți reduce costul</h2>
       <ul class="checks">
         <li><strong>Grupați piesele de același material și aceeași grosime</strong> în aceeași comandă: mașina se pregătește o singură dată.</li>
-        <li><strong>Comandați mai multe bucăți odată</strong>, dacă le veți folosi: programarea și pregătirea se împart la mai multe piese.</li>
+        <li><strong>Comandați mai multe bucăți deodată</strong>, dacă le veți folosi: programarea și pregătirea se împart la mai multe piese.</li>
         <li><strong>Evitați găurile și detaliile care nu sunt necesare.</strong> Fiecare contur în plus înseamnă o străpungere în plus.</li>
-        <li><strong>Alegeți grosimea de care piesa are nevoie, nu mai mult.</strong> Tabla mai subțire se taie mai repede.</li>
-        <li><strong>Trimiteți un DXF curat</strong>, cu contururi închise și fără linii duble, ca să primiți preț instant și nu analiză manuală. Vedeți <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>.</li>
-        <li><strong>Aduceți materialul</strong>, dacă îl aveți deja: plătiți doar tăierea și pregătirea.</li>
+        <li><strong>Alegeți grosimea de care piesa are nevoie, nu una mai mare.</strong> Tabla mai subțire se taie mai repede.</li>
+        <li><strong>Trimiteți un DXF curat</strong>, cu contururi închise și fără linii duble, ca prețul instant să fie corect și să evitați întrebări suplimentare la analiza tehnică. Vedeți <a href="/fisier-dxf-debitare-laser/">ghidul pentru fișierul DXF</a>.</li>
+        <li><strong>Aduceți materialul</strong>, dacă îl aveți deja: nu mai plătiți tabla, ci doar programarea, tăierea, pregătirea și recepția materialului.</li>
       </ul>
 
       <h2>Preț estimativ și ofertă confirmată</h2>
-      <p>Prețul din calculator este <strong>estimativ</strong>, calculat automat din geometria DXF și din parametrii de proces. După ce trimiteți cererea, recalculăm piesele pe server. Un specialist Promix LC analizează desenele (geometrie, toleranțe, material, posibilitate de execuție) și vă trimite oferta confirmată, cu prețul, termenul și condițiile tehnice. Nicio comandă nu intră în producție fără această confirmare.</p>
+      <p>Prețul din calculator este <strong>estimativ</strong>, calculat automat din geometria DXF și din parametrii de proces. După ce trimiteți cererea, un specialist Promix LC analizează desenele (geometrie, toleranțe, material, posibilitate de execuție) și vă trimite oferta confirmată, cu prețul, termenul și condițiile tehnice. Nicio comandă nu intră în producție fără această confirmare.</p>
 
       <h2>Ce nu se calculează automat</h2>
       <ul>
@@ -329,7 +331,7 @@ ${orderSteps}
         <li>grosimile și materialele care nu sunt în tabelele de proces pentru <a href="/debitare-laser-otel/">oțel carbon</a> și <a href="/debitare-laser-inox/">inox</a>.</li>
       </ul>
       <p>Pentru acestea primiți oferta după analiză. Fișierele le puteți trimite tot prin configurator.</p>
-      <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Vezi prețul pentru piesa ta</a></p>
+      <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Calculează prețul piesei</a></p>
 `,
   },
 
@@ -338,7 +340,7 @@ ${orderSteps}
     slug: 'fisier-dxf-debitare-laser',
     crumb: 'Ghid fișier DXF',
     title: 'Fișier DXF pentru debitare laser: cum îl pregătiți | Promix LC',
-    description: 'Ghid practic pentru fișierul DXF: scară 1:1 în milimetri, contururi închise, fără cote și text, o piesă pe fișier. Plus formatele acceptate și ce verificăm.',
+    description: 'Ghid practic pentru fișierul DXF: scară 1:1 în mm, contururi închise, fără chenar și linii duble, o piesă pe fișier. Aflați și ce formate acceptăm.',
     kicker: 'Ghid pentru desenatori și ingineri',
     h1: 'Cum pregătiți fișierul DXF pentru tăierea laser',
     lead: 'Un fișier DXF curat înseamnă preț instant corect și mai puține întrebări înainte de producție. Iată ce citește calculatorul nostru și cum să vă pregătiți desenul.',
@@ -356,23 +358,24 @@ ${orderSteps}
       </ul>
 
       <h2>Scara și unitățile de măsură</h2>
-      <p>Desenați piesa la dimensiunea reală. Calculatorul citește unitățile din fișier (variabila <code>$INSUNITS</code>). Dacă fișierul nu are unități, presupune milimetri și afișează avertismentul „fără unități → mm”. După încărcare, verificați gabaritul afișat în listă: dacă o placă de 200 mm apare de 20 sau de 2000 mm, unitățile nu sunt corecte.</p>
+      <p>Desenați piesa la dimensiunea reală. Calculatorul citește unitățile din fișier (variabila <code>$INSUNITS</code>). Dacă fișierul nu are unități, presupune milimetri și afișează avertismentul „fără unități → mm”. După încărcare, verificați gabaritul afișat în listă: dacă o placă de 200 mm apare de 20 sau de 2000 mm, unitățile nu sunt corecte. Unitatea se poate alege și direct în listă, la piesa respectivă.</p>
       <p>Desenați cotele finale ale piesei. Compensarea lățimii tăieturii laser o face programul de tăiere, nu trebuie inclusă în desen.</p>
 
       <h2>Contururi închise</h2>
-      <p>Laserul urmează conturul piesei. Dacă între două linii rămâne un gol mai mare de 0,05 mm, conturul este considerat deschis și primiți un avertisment. Închideți conturul în programul CAD, unind liniile într-o polilinie (de exemplu cu comanda Join), apoi încărcați din nou fișierul.</p>
+      <p>Laserul urmează conturul piesei. Dacă între două linii rămâne un gol mai mare de 0,05 mm, conturul este considerat deschis și primiți un avertisment. Calculatorul leagă singur liniile ale căror capete se ating. Dacă apare avertismentul, închideți golul în programul CAD (prelungiți sau tăiați liniile până se ating), apoi încărcați din nou fișierul.</p>
 
       <h2>Ce citește calculatorul</h2>
       <ul>
         <li><strong>Entități citite:</strong> linii, arce, cercuri, polilinii (inclusiv cu arce), spline, elipse și blocuri, inclusiv blocuri în blocuri.</li>
         <li><strong>Ignorate:</strong> textele, hașurile și cotele, precum și straturile (layer-ele) oprite sau înghețate.</li>
-        <li><strong>Nesuportate:</strong> DXF binar și polilinii 3D. Aceste fișiere trec la analiză manuală, cu un avertisment.</li>
-        <li><strong>Liniile duble identice</strong> se elimină automat. Cele suprapuse parțial rămân, așa că ștergeți-le din desen.</li>
+        <li><strong>DXF binar:</strong> nu este citit; fișierul trece la analiză manuală.</li>
+        <li><strong>Obiecte 3D</strong>, cum sunt rețelele de polilinii, sunt ignorate, cu avertisment. Restul geometriei se calculează, așa că verificați că piesa apare completă.</li>
+        <li><strong>Liniile, arcele și cercurile identice suprapuse</strong> se elimină automat. Poliliniile dublate și elementele suprapuse parțial rămân, așa că ștergeți-le din desen.</li>
       </ul>
       <p>Din geometrie, calculatorul determină lungimea de tăiere, numărul de străpungeri (contururi), gabaritul, găurile și suprafața netă. Pe baza lor calculează prețul estimativ.</p>
 
       <h2>O piesă pe fișier</h2>
-      <p>Dacă un fișier conține mai multe piese separate, primiți avertismentul „mai multe piese în fișier”. Fișierul este tratat ca o singură poziție. Pentru un preț corect pe bucată, salvați fiecare piesă în fișierul ei și completați cantitatea în listă. Piesele cu materiale sau grosimi diferite trebuie oricum separate.</p>
+      <p>Dacă un fișier conține mai multe piese separate, primiți avertismentul „mai multe piese în fișier”. Fișierul este tratat ca o singură poziție, iar estimarea, inclusiv materialul, se face pentru tot desenul. Pentru un preț corect pe bucată, salvați fiecare piesă în fișierul ei și completați cantitatea în listă. Piesele cu materiale sau grosimi diferite trebuie oricum separate.</p>
 
       <h2>Numele fișierului completează materialul</h2>
       <p>Calculatorul citește numele fișierului și precompletează materialul și grosimea:</p>
@@ -381,7 +384,7 @@ ${orderSteps}
         <li><code>S235</code>, <code>S355</code>, <code>DC01</code>, <code>otel</code> → oțel carbon;</li>
         <li><code>10mm</code> sau <code>t10</code> → grosime 10 mm.</li>
       </ul>
-      <p>Valorile precompletate se pot schimba oricând în listă.</p>
+      <p>Separați codurile numerice prin cratimă sau spațiu (<code>capac-304-3mm.dxf</code>, nu <code>capac_304_3mm.dxf</code>) și scrieți <code>otel</code> fără diacritice. Grosimea se preia doar dacă există în tabelul de proces al materialului. Valorile precompletate se pot schimba oricând în listă.</p>
 
       <h2>Piese îndoite</h2>
       <p>Pentru piesele care se îndoaie pe abkant, încărcați <strong>desfășurata</strong> (forma plană) în DXF. Bifați îndoirea în listă și descrieți la <em>Observații</em> unghiurile și cotele. Detalii la <a href="/indoire-tabla-abkant/">îndoire tablă pe abkant</a>.</p>
@@ -413,7 +416,7 @@ ${orderSteps}
       <h2>Materiale și grosimi</h2>
       <h3>Ce materiale tăiați cu laserul?</h3>
       <p>Oțel carbon (tablă neagră) de la ${CS.replace('–', ' la ')}, tăiat cu oxigen, și oțel inoxidabil de la ${SS.replace('–', ' la ')}, tăiat cu azot. Detalii pe paginile <a href="/debitare-laser-otel/">debitare laser oțel</a> și <a href="/debitare-laser-inox/">debitare laser inox</a>.</p>
-      <h3>Ce mărci de oțel și inox?</h3>
+      <h3>Ce mărci de oțel și de inox tăiați?</h3>
       <p>La oțel carbon: S235, S355, DC01 și alte mărci uzuale. La inox: 304, 316 și alte mărci uzuale. Pentru o marcă anume, scrieți-o în cerere.</p>
       <h3>Care este grosimea maximă?</h3>
       <p>40 mm, atât la oțel carbon, cât și la inox, conform tabelelor de proces ale producătorului mașinii (HSG, v${CHART_VERSION}). Fezabilitatea fiecărei piese se confirmă la ofertare.</p>
@@ -444,7 +447,7 @@ ${orderSteps}
       <h3>Prețul din calculator este final?</h3>
       <p>Nu, este estimativ. După trimitere, un specialist Promix LC analizează desenele și vă trimite oferta confirmată, cu prețul, termenul și condițiile tehnice.</p>
       <h3>Pot comanda o singură piesă?</h3>
-      <p>Da. Executăm și bucăți unice și prototipuri, fără costuri de sculă. Pentru comenzile foarte mici se aplică o valoare minimă de comandă, iar ajustarea apare în calculator.</p>
+      <p>Da. Executăm și bucăți unice sau prototipuri, fără costuri de sculă. Pentru comenzile foarte mici se aplică o valoare minimă de comandă, iar ajustarea apare în calculator.</p>
       <h3>În ce monedă văd prețul?</h3>
       <p>În lei sau în euro, la alegere, fără TVA și cu TVA.</p>
       <h3>Cât costă îndoirea pe abkant?</h3>
@@ -454,13 +457,13 @@ ${orderSteps}
       <h3>Cum comand?</h3>
       <p>Încărcați desenele în configurator, alegeți materialul, grosimea și cantitatea, vedeți prețul estimativ și trimiteți cererea. Urmează analiza tehnică, oferta confirmată, producția și livrarea sau ridicarea pieselor.</p>
       <h3>Care este termenul de execuție?</h3>
-      <p>Termenul apare în oferta confirmată și depinde de comandă. În formular puteți indica termenul dorit. Pentru comenzile grabnice există opțiunea „urgent”, cu supliment.</p>
+      <p>Termenul apare în oferta confirmată și depinde de comandă. În formular puteți indica termenul dorit. Pentru comenzile urgente există opțiunea „Urgent”, cu supliment.</p>
       <h3>Faceți și producție de serie?</h3>
-      <p>Da: loturi mici, medii și mari. Programele CAM rămân salvate, așa că o recomandă se pornește rapid. Vedeți <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
+      <p>Da: loturi mici, medii și mari. Pentru comenzile recurente, programele de tăiere rămân salvate. Vedeți <a href="/piese-metalice-la-comanda/">piese metalice la comandă</a>.</p>
       <h3>Cum primesc piesele?</h3>
-      <p>Piesele sunt etichetate pe reper. Le puteți ridica sau vi le putem livra; modul de livrare se stabilește la confirmarea ofertei.</p>
+      <p>Piesele sunt etichetate pe reper. Le puteți ridica sau vi le putem livra; detaliile se stabilesc împreună cu oferta.</p>
       <h3>Cu ce mașină lucrați?</h3>
-      <p>Cu un laser fiber HSG G6025X PRO, din 2026, cu masă dublă de schimb, control CNC HSG și monitorizare video a zonei de lucru. Masa dublă permite pregătirea tablei următoare în timp ce mașina taie. Vedeți <a href="/#fabrica">imagini din fabrică</a>.</p>
+      <p>Cu o mașină laser fiber HSG G6025X PRO, pusă în funcțiune în 2026, cu masă dublă de schimb, control CNC HSG și monitorizare video a zonei de lucru. Masa dublă permite pregătirea tablei următoare în timp ce mașina taie. Vedeți <a href="/#fabrica">imagini din fabrică</a>.</p>
       </div>
       <p class="inline-cta"><a href="/#configurator" class="btn btn-primary">Încarcă DXF și vezi prețul</a></p>
 `,

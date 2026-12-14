@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fișier DXF pentru debitare laser: cum îl pregătiți | Promix LC</title>
-  <meta name="description" content="Ghid practic pentru fișierul DXF: scară 1:1 în milimetri, contururi închise, fără cote și text, o piesă pe fișier. Plus formatele acceptate și ce verificăm.">
+  <meta name="description" content="Ghid practic pentru fișierul DXF: scară 1:1 în mm, contururi închise, fără chenar și linii duble, o piesă pe fișier. Aflați și ce formate acceptăm.">
   <link rel="canonical" href="https://debitare-laser-neamt.ro/fisier-dxf-debitare-laser/">
   <meta name="theme-color" content="#13683F">
   <meta property="og:title" content="Fișier DXF pentru debitare laser: cum îl pregătiți | Promix LC">
-  <meta property="og:description" content="Ghid practic pentru fișierul DXF: scară 1:1 în milimetri, contururi închise, fără cote și text, o piesă pe fișier. Plus formatele acceptate și ce verificăm.">
+  <meta property="og:description" content="Ghid practic pentru fișierul DXF: scară 1:1 în mm, contururi închise, fără chenar și linii duble, o piesă pe fișier. Aflați și ce formate acceptăm.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://debitare-laser-neamt.ro/fisier-dxf-debitare-laser/">
   <meta property="og:locale" content="ro_RO">
@@ -39,7 +39,7 @@
       "@id": "https://debitare-laser-neamt.ro/fisier-dxf-debitare-laser/#webpage",
       "url": "https://debitare-laser-neamt.ro/fisier-dxf-debitare-laser/",
       "name": "Fișier DXF pentru debitare laser: cum îl pregătiți | Promix LC",
-      "description": "Ghid practic pentru fișierul DXF: scară 1:1 în milimetri, contururi închise, fără cote și text, o piesă pe fișier. Plus formatele acceptate și ce verificăm.",
+      "description": "Ghid practic pentru fișierul DXF: scară 1:1 în mm, contururi închise, fără chenar și linii duble, o piesă pe fișier. Aflați și ce formate acceptăm.",
       "inLanguage": "ro",
       "isPartOf": {
         "@id": "https://debitare-laser-neamt.ro/#website"
@@ -136,23 +136,24 @@
       </ul>
 
       <h2>Scara și unitățile de măsură</h2>
-      <p>Desenați piesa la dimensiunea reală. Calculatorul citește unitățile din fișier (variabila <code>$INSUNITS</code>). Dacă fișierul nu are unități, presupune milimetri și afișează avertismentul „fără unități → mm”. După încărcare, verificați gabaritul afișat în listă: dacă o placă de 200 mm apare de 20 sau de 2000 mm, unitățile nu sunt corecte.</p>
+      <p>Desenați piesa la dimensiunea reală. Calculatorul citește unitățile din fișier (variabila <code>$INSUNITS</code>). Dacă fișierul nu are unități, presupune milimetri și afișează avertismentul „fără unități → mm”. După încărcare, verificați gabaritul afișat în listă: dacă o placă de 200 mm apare de 20 sau de 2000 mm, unitățile nu sunt corecte. Unitatea se poate alege și direct în listă, la piesa respectivă.</p>
       <p>Desenați cotele finale ale piesei. Compensarea lățimii tăieturii laser o face programul de tăiere, nu trebuie inclusă în desen.</p>
 
       <h2>Contururi închise</h2>
-      <p>Laserul urmează conturul piesei. Dacă între două linii rămâne un gol mai mare de 0,05 mm, conturul este considerat deschis și primiți un avertisment. Închideți conturul în programul CAD, unind liniile într-o polilinie (de exemplu cu comanda Join), apoi încărcați din nou fișierul.</p>
+      <p>Laserul urmează conturul piesei. Dacă între două linii rămâne un gol mai mare de 0,05 mm, conturul este considerat deschis și primiți un avertisment. Calculatorul leagă singur liniile ale căror capete se ating. Dacă apare avertismentul, închideți golul în programul CAD (prelungiți sau tăiați liniile până se ating), apoi încărcați din nou fișierul.</p>
 
       <h2>Ce citește calculatorul</h2>
       <ul>
         <li><strong>Entități citite:</strong> linii, arce, cercuri, polilinii (inclusiv cu arce), spline, elipse și blocuri, inclusiv blocuri în blocuri.</li>
         <li><strong>Ignorate:</strong> textele, hașurile și cotele, precum și straturile (layer-ele) oprite sau înghețate.</li>
-        <li><strong>Nesuportate:</strong> DXF binar și polilinii 3D. Aceste fișiere trec la analiză manuală, cu un avertisment.</li>
-        <li><strong>Liniile duble identice</strong> se elimină automat. Cele suprapuse parțial rămân, așa că ștergeți-le din desen.</li>
+        <li><strong>DXF binar:</strong> nu este citit; fișierul trece la analiză manuală.</li>
+        <li><strong>Obiecte 3D</strong>, cum sunt rețelele de polilinii, sunt ignorate, cu avertisment. Restul geometriei se calculează, așa că verificați că piesa apare completă.</li>
+        <li><strong>Liniile, arcele și cercurile identice suprapuse</strong> se elimină automat. Poliliniile dublate și elementele suprapuse parțial rămân, așa că ștergeți-le din desen.</li>
       </ul>
       <p>Din geometrie, calculatorul determină lungimea de tăiere, numărul de străpungeri (contururi), gabaritul, găurile și suprafața netă. Pe baza lor calculează prețul estimativ.</p>
 
       <h2>O piesă pe fișier</h2>
-      <p>Dacă un fișier conține mai multe piese separate, primiți avertismentul „mai multe piese în fișier”. Fișierul este tratat ca o singură poziție. Pentru un preț corect pe bucată, salvați fiecare piesă în fișierul ei și completați cantitatea în listă. Piesele cu materiale sau grosimi diferite trebuie oricum separate.</p>
+      <p>Dacă un fișier conține mai multe piese separate, primiți avertismentul „mai multe piese în fișier”. Fișierul este tratat ca o singură poziție, iar estimarea, inclusiv materialul, se face pentru tot desenul. Pentru un preț corect pe bucată, salvați fiecare piesă în fișierul ei și completați cantitatea în listă. Piesele cu materiale sau grosimi diferite trebuie oricum separate.</p>
 
       <h2>Numele fișierului completează materialul</h2>
       <p>Calculatorul citește numele fișierului și precompletează materialul și grosimea:</p>
@@ -161,7 +162,7 @@
         <li><code>S235</code>, <code>S355</code>, <code>DC01</code>, <code>otel</code> → oțel carbon;</li>
         <li><code>10mm</code> sau <code>t10</code> → grosime 10 mm.</li>
       </ul>
-      <p>Valorile precompletate se pot schimba oricând în listă.</p>
+      <p>Separați codurile numerice prin cratimă sau spațiu (<code>capac-304-3mm.dxf</code>, nu <code>capac_304_3mm.dxf</code>) și scrieți <code>otel</code> fără diacritice. Grosimea se preia doar dacă există în tabelul de proces al materialului. Valorile precompletate se pot schimba oricând în listă.</p>
 
       <h2>Piese îndoite</h2>
       <p>Pentru piesele care se îndoaie pe abkant, încărcați <strong>desfășurata</strong> (forma plană) în DXF. Bifați îndoirea în listă și descrieți la <em>Observații</em> unghiurile și cotele. Detalii la <a href="/indoire-tabla-abkant/">îndoire tablă pe abkant</a>.</p>
