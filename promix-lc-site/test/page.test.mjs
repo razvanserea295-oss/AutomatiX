@@ -47,3 +47,24 @@ test('published photos and videos carry no camera metadata (GPS location, device
     }
   }
 });
+
+test('search engines may index the page, at one canonical address', async () => {
+  const read = (p) => readFile(new URL(p, import.meta.url), 'utf8');
+  const site = 'https://debitare-laser-neamt.ro/';
+  assert.match(html, new RegExp(`<link rel="canonical" href="${site}">`));
+  assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
+  assert.match(html, /<title>[^<]*Debitare laser Neamț[^<]*<\/title>/);
+  const desc = html.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? '';
+  assert.ok(desc.length >= 70 && desc.length <= 160, `description is ${desc.length} characters`);
+
+  const robots = await read('../public/robots.txt');
+  assert.match(robots, new RegExp(`^Sitemap: ${site}sitemap\\.xml$`, 'm'));
+  assert.doesNotMatch(robots, /^Disallow: \/$/m);
+  const sitemap = await read('../public/sitemap.xml');
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), [site]);
+
+  // The PHP hosting must not send the old preview "noindex" header (the admin page sets its own).
+  assert.doesNotMatch(await read('../hosting/infinityfree/.htaccess'), /^\s*Header[^\n]*X-Robots-Tag/m);
+  // Crawlers browse in English: the starting language must not come from the browser.
+  assert.doesNotMatch(await read('../public/assets/js/i18n.js'), /navigator\.language/);
+});

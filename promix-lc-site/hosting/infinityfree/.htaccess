@@ -48,8 +48,6 @@ AddDefaultCharset utf-8
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   Header always set X-Frame-Options "DENY"
-  # Preview: keep the site out of search engines. Delete this line when the site goes live.
-  Header always set X-Robots-Tag "noindex, nofollow"
 
   <FilesMatch "\.(html|css|js|mjs)$">
     Header set Cache-Control "no-cache"

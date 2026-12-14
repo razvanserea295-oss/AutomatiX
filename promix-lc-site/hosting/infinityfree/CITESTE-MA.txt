@@ -89,11 +89,11 @@ Ce funcționează pe InfinityFree:
        https://debitare-laser-neamt.ro — puteți încărca un desen DXF ca să vedeți
        estimarea de preț. Tarifele afișate sunt orientative, oferta finală o confirmăm noi."
 
-  Site-ul e în modul PREVIEW:
-    - tarifele sunt marcate „demonstrativ”, iar specificațiile neconfirmate „de confirmat”
-      (12 kW, 6000 × 2500) — se schimbă din assets/js/site-config.js și pricing-config.js;
-    - nu apare în Google (antet noindex în .htaccess — scoate linia X-Robots-Tag
-      doar când site-ul e final).
+  Site-ul e PUBLIC și poate apărea în Google (pasul 10):
+    - ce nu e confirmat (12 kW, 6000 × 2500, aluminiul) NU se afișează; după confirmare
+      se pune verified: true în assets/js/site-config.js;
+    - tarifele rămân marcate „demonstrative” până se completează prețurile reale în
+      assets/js/pricing-config.js (configured: true).
 
 
 7. LIMITE ȘI SECURITATE
@@ -159,9 +159,9 @@ Ce funcționează pe InfinityFree:
        memento la 60 de zile și cere-l din nou, la fel.
     h) După ce  https://debitare-laser-neamt.ro  se deschide cu lacăt: se poate porni
        redirecționarea, adică laser.infinityfreeapp.com, www și http duc toate la
-       https://debitare-laser-neamt.ro. Cere arhiva "cu redirecționare", sau în
-       htdocs/.htaccess șterge "#R " din fața celor 5 linii marcate. NU o porni înainte
-       de lacăt, altfel site-ul nu se mai deschide.
+       https://debitare-laser-neamt.ro. Urci arhiva  promix-lc-infinityfree-DUPA-LACAT-https.zip
+       la fel ca o actualizare (pasul 9), sau în htdocs/.htaccess ștergi "#R " din fața
+       celor 5 linii marcate. NU o porni înainte de lacăt, altfel site-ul nu se mai deschide.
        Nu șterge niciodată laser.infinityfreeapp.com din cont: domeniul e alias pe el.
 
 
@@ -176,3 +176,24 @@ Ce funcționează pe InfinityFree:
     c) Deschide site-ul și apasă Ctrl+F5 ca să vezi versiunea nouă.
   Dacă ai pornit redirecționarea din pasul 8 h) de mână, o actualizare îți înlocuiește
   .htaccess: refă pasul 8 h), sau cere arhiva cu redirecționarea deja pornită.
+
+
+10. GOOGLE (ca site-ul să apară la căutări)
+-------------------------------------------
+  Site-ul e deja pregătit: titlul „Debitare laser Neamț…”, descriere, robots.txt și
+  sitemap.xml. Google îl găsește și singur, dar mai greu; pașii de mai jos grăbesc.
+  Fă-i DUPĂ ce https://debitare-laser-neamt.ro se deschide cu lacăt (pasul 8 g).
+
+    a) Intră pe  search.google.com/search-console  cu contul Google al firmei.
+       "Adaugă o proprietate" > alege "Prefix URL" (NU "Domeniu") și scrie:
+           https://debitare-laser-neamt.ro/
+    b) Verificare: alege metoda "Fișier HTML". Descarcă fișierul (google....html),
+       trage-l în File Manager în htdocs (lângă index.html), apoi apasă "Verifică".
+       Nu șterge fișierul după aceea.
+    c) În Search Console, la "Sitemapuri", scrie  sitemap.xml  și trimite.
+    d) Sus, în bara de căutare din Search Console, scrie  https://debitare-laser-neamt.ro/
+       și apasă "Solicită indexarea".
+    e) Profilul de firmă Google (Google Maps, unde apare firma): la "Site web" pune
+       https://debitare-laser-neamt.ro . Asta contează cel mai mult la căutările din zonă.
+    f) Verificare: în Google caută  site:debitare-laser-neamt.ro . Pentru un domeniu nou,
+       apariția durează de obicei de la câteva zile la câteva săptămâni.

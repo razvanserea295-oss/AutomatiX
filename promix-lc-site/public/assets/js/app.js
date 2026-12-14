@@ -123,6 +123,11 @@ function renderMaterials() {
     const m = SITE.materials[card.dataset.materialCard];
     card.hidden = !(m?.enabled && (m.validated || draft));
   });
+  // An odd number of service cards (aluminium hidden: 7) would leave a hole in the
+  // 2- and 4-column grids, so the last one spans two columns.
+  const shown = $$('.cards > .card:not(.card-cta)').filter(c => !c.hidden);
+  shown.forEach(c => c.classList.remove('card-wide'));
+  if (shown.length % 2) shown.at(-1).classList.add('card-wide');
 }
 
 /* ---------------- contact + footer ---------------- */

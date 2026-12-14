@@ -254,6 +254,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card-cta .btn { align-self: flex-start; }
 /* The call-to-action card takes a full row under the service cards (phones keep the plain card). */
 .cards .card-cta { grid-column: 1 / -1; }
+@media (min-width: 681px) { .cards .card-wide { grid-column: span 2; } }
 @media (min-width: 681px) {
   .cards .card-cta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 24px; row-gap: 4px; align-items: center; }
   .cards .card-cta .card-ic { grid-row: 1 / 3; }

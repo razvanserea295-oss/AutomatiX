@@ -50,6 +50,13 @@ Connecting it to InfinityFree (full steps in Romanian in `CITESTE-MA.txt`, secti
 3. *Free SSL Certificates*: request a Let's Encrypt certificate for the base domain, which covers `www`. Let the tool create its CNAME records, then install the certificate. Custom-domain certificates are not renewed automatically, so request a new one about every 60–90 days.
 4. When `https://debitare-laser-neamt.ro` works, rebuild with `--redirect`.
 
+**Search engines.** The page is indexable:
+- no `noindex` header (the `.htaccess` line is gone, and `server.mjs` sends it only while `draftMode` is on)
+- `<link rel="canonical">` to `https://debitare-laser-neamt.ro/`, so the free subdomain and `www` count as the same page
+- `robots.txt` with the sitemap, `sitemap.xml`, and a local title and description ("Debitare laser Neamț")
+
+The page opens in Romanian for every new visitor, crawlers included; English comes from the RO/EN switch (remembered) or `/?lang=en`. Search Console and Business Profile steps (Romanian) are in `CITESTE-MA.txt`, section 10.
+
 If RoTLD rejects InfinityFree's nameservers, the fallback is Cloudflare DNS: InfinityFree's verification CNAME, then an A record to the account's website IP and a `www` CNAME.
 
 ## Publish on laser.automatix.online
@@ -140,7 +147,7 @@ Edit these files only. No code changes are needed.
 **`public/assets/js/site-config.js`**
 - [ ] Fill in `company`: legal name, CUI, Reg. Com., address, phone, e-mail, hours. Empty fields are hidden, and nothing is invented.
 - [ ] Check every `machine` spec against the nameplate, invoice and documentation, and set `verified: true`. **12 kW** and **6000 × 2500 mm** are still `verified: false`.
-- [ ] Set `draftMode: false`. Unverified items then disappear instead of showing the amber *de confirmat / to confirm* tag.
+- [x] `draftMode: false` (since the site went public on debitare-laser-neamt.ro). Unverified items are hidden; set it back to `true` to see them with the amber *de confirmat / to confirm* tag.
 - [ ] Aluminium: keep `validated: false` (manual review) until its process parameters exist.
 
 **`public/assets/js/pricing-config.js`** — every value there is a **DEMO** placeholder.
@@ -178,7 +185,7 @@ tools/build-infinityfree.sh             # → dist/promix-lc-infinityfree.zip (f
 tools/build-infinityfree.sh --redirect  # same, with .htaccess sending every visitor to https://debitare-laser-neamt.ro
 ```
 
-- `hosting/infinityfree/` holds the PHP side: root `.htaccess` (same security headers as `server.mjs`, `noindex`), `api/order.php` (same request/reply format as `POST /api/order`, same field, file and BOM checks), `admin/` (password-protected list of orders and file downloads), `inc/config.php` (admin password, optional SMTP), `data/` (orders, blocked to visitors).
+- `hosting/infinityfree/` holds the PHP side: root `.htaccess` (same security headers as `server.mjs`), `api/order.php` (same request/reply format as `POST /api/order`, same field, file and BOM checks), `admin/` (password-protected list of orders and file downloads), `inc/config.php` (admin password, optional SMTP), `data/` (orders, blocked to visitors).
 - InfinityFree has no PHP `mail()`, so e-mails go through an SMTP account (e.g. Gmail with an App password); without one, orders are only visible in `/admin/`.
 - The build lowers the upload limits to what the host accepts (8 MB per file, 10 files, 18 MB per order) and fails if a file is over InfinityFree's size limits.
 - **The PHP side does not re-price orders**: it stores the browser's estimate marked as `source: browser`. Every quotation is confirmed by a person anyway; the Node server remains the production setup.

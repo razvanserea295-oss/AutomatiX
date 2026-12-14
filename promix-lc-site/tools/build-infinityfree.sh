@@ -10,8 +10,8 @@
 #
 # Contents of htdocs/: the static site (public/) + hosting/infinityfree/ (.htaccess, api/order.php,
 # admin/, inc/, data/). Upload limits in site-config.js are lowered to what the PHP side accepts.
-# The link-preview tags (og:url, og:image) point to https://debitare-laser-neamt.ro; give another
-# address to point them there instead (e.g. a free InfinityFree subdomain).
+# The canonical link, the link-preview tags (og:url, og:image), robots.txt and sitemap.xml point to
+# https://debitare-laser-neamt.ro; give another address to point them there instead.
 # --redirect turns on the .htaccess rules that send every visitor to https://debitare-laser-neamt.ro.
 # Use it only once that address opens with a valid SSL certificate.
 set -euo pipefail
@@ -45,7 +45,7 @@ big=$(find "$OUT/htdocs" -type f \( \( -name '*.html' -o -name '*.php' -o -name 
 [ -z "$big" ] || { echo "files too large for InfinityFree:" >&2; echo "$big" >&2; exit 1; }
 
 if [ -n "$URL" ]; then
-  sed -i "s#https://debitare-laser-neamt.ro#$URL#g" "$OUT/htdocs/index.html"
+  sed -i "s#https://debitare-laser-neamt.ro#$URL#g" "$OUT/htdocs/index.html" "$OUT/htdocs/robots.txt" "$OUT/htdocs/sitemap.xml"
 fi
 
 HT="$OUT/htdocs/.htaccess"

@@ -254,12 +254,17 @@ export const getLang = () => lang;
 export const t = (key) => DYN[lang][key] ?? DYN.ro[key] ?? key;
 export const onLangChange = (fn) => listeners.add(fn);
 
+// Romanian unless the visitor chose English (the RO/EN switch, remembered) or the link
+// asks for it (/?lang=en). Not taken from the browser language: search engines crawl
+// with an English browser and must index the Romanian page.
 export function initialLang() {
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (asked === 'ro' || asked === 'en') return asked;
   try {
     const saved = localStorage.getItem('plc-lang');
     if (saved === 'ro' || saved === 'en') return saved;
   } catch { /* storage blocked */ }
-  return (navigator.language || 'ro').toLowerCase().startsWith('ro') ? 'ro' : 'en';
+  return 'ro';
 }
 
 export function applyLang(next) {
@@ -280,7 +285,7 @@ export function applyLang(next) {
   });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.title = lang === 'en'
-    ? 'Promix LC — Industrial laser cutting | carbon & stainless steel'
-    : 'Promix LC — Tăiere laser industrială | oțel carbon și inox';
+    ? 'Laser cutting in Neamț, Romania — carbon & stainless steel | Promix LC'
+    : 'Debitare laser Neamț — tăiere laser oțel și inox | Promix LC';
   listeners.forEach(fn => fn(lang));
 }
