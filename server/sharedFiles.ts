@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 
 
 
@@ -87,7 +88,7 @@ export function registerSharedFiles(app: Express): void {
 
     const filename = safeName(decodeB64Header(req.headers['x-file-name-b64']) || 'fisier');
     const mime = decodeB64Header(req.headers['x-file-mime-b64']) || 'application/octet-stream';
-    const storedName = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}_${filename}`;
+    const storedName = `${Date.now()}_${crypto.randomBytes(8).toString('hex')}_${filename}`;
     const destPath = path.join(filesDir(), storedName);
 
     const ws = fs.createWriteStream(destPath);

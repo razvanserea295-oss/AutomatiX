@@ -4,6 +4,7 @@ import { SharedStoragePool, SharedFolders, type CreateSharedFileRequest } from '
 import { CommandError } from '../electron/middleware/errors';
 import { getDb } from './db';
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 
 const SHARED_FILES_DIR = path.join(process.cwd(), 'data', 'shared-files');
@@ -140,8 +141,10 @@ export function registerSharedStorageApi(app: Application): void {
     
     ensureDir(SHARED_FILES_DIR);
     
-    const ext = filename.split('.').pop() || 'bin';
-    const storedName = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}.${ext}`;
+    // Extension comes from a client-supplied name: keep it to plain letters and
+    // digits so it can never carry a path separator into the stored file name.
+    const ext = (String(filename).split('.').pop() || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12) || 'bin';
+    const storedName = `${Date.now()}_${crypto.randomBytes(8).toString('hex')}.${ext}`;
     const storagePath = path.join(SHARED_FILES_DIR, storedName);
     
     if (req.body.file_data || req.body.data) {

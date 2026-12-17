@@ -38,6 +38,8 @@ import {
 import { listAuditUnified, countAuditUnified, exportAuditUnifiedCsv, type AuditListFilters } from '../electron/db/audit';
 import { validateCommandArgs } from './inputValidation';
 import { emit as sseEmit } from './eventHub';
+import { issueTicket } from './internalHop';
+import { RUSTDESK_WS_TICKET_PURPOSE, RUSTDESK_WS_TICKET_TTL_MS } from './rustdeskWsProxy';
 
 
 
@@ -251,6 +253,18 @@ export function registerCommandHandlers(): void {
     return user;
   }
 
+  // Ticket for the embedded RustDesk viewer's WebSockets (see rustdeskWsProxy).
+  // Any signed-in user who can open the viewer may ask; the sockets themselves
+  // refuse to open without it.
+  ipcRegister('get_remote_ws_ticket', async (args: any) => {
+    const token = args?.token;
+    if (!token) throw CommandError.unauthorized('Token lipsă');
+    const user = AuthService.validateSession(getDb(), token);
+    return {
+      ticket: issueTicket(RUSTDESK_WS_TICKET_PURPOSE, user.id, RUSTDESK_WS_TICKET_TTL_MS),
+      expires_in: Math.floor(RUSTDESK_WS_TICKET_TTL_MS / 1000),
+    };
+  });
   ipcRegister('backup_status', async (args: any) => {
     requireAdminFromArgs(args);
     const list = listBackupsServer();

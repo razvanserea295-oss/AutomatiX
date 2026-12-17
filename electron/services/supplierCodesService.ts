@@ -155,7 +155,15 @@ export class SupplierCodesService {
     const codes = this.list(db, { role_name: 'admin' } as UserWithRole, false);
     if (codes.length === 0) return null;
     
-    const alternation = codes.map(c => c.code).join('|');
+    // Defence in depth: create/update already restrict codes to ^[A-Z]{2,10}$
+    // (admin only), but a row that reached the table another way (restore,
+    // import, manual edit) must still match literally instead of becoming a
+    // live pattern in this regex.
+    const alternation = codes
+      .map(c => String(c.code || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .filter(Boolean)
+      .join('|');
+    if (!alternation) return null;
     const re = new RegExp(`^(${alternation})[_\\-\\s]`, 'i');
     const m = name.match(re);
     return m ? m[1].toUpperCase() : null;

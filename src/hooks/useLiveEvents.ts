@@ -35,8 +35,10 @@ export function useLiveEvents(): void {
     const token = getPromixToken();
     if (!token) return;
 
-    const url = `${getServerUrl().replace(/\/+$/, '')}/api/events?token=${encodeURIComponent(token)}`;
-    const es = new EventSource(url);
+    const base = getServerUrl().replace(/\/+$/, '');
+    let es: EventSource | null = null;
+    let cancelled = false;
+    let retry: number | undefined;
 
     
     
@@ -47,7 +49,7 @@ export function useLiveEvents(): void {
       pending[topic] = window.setTimeout(() => { fn(); delete pending[topic]; }, 250);
     };
 
-    es.onmessage = (e) => {
+    const onMessage = (e: MessageEvent) => {
       let evt: AppEvent;
       try { evt = JSON.parse(e.data) as AppEvent; }
       catch { return; }
@@ -87,18 +89,41 @@ export function useLiveEvents(): void {
       }
     };
 
-    
-    
-    es.onerror = () => {
-      
-      if (es.readyState === EventSource.CLOSED) {
-        console.warn('[live] SSE connection closed');
+    // EventSource can't send headers, so the stream used to put the session
+    // token in the URL (where it lands in proxy logs and browser history).
+    // Instead the session, sent in a header, is traded for a one-minute ticket
+    // each time the stream is opened.
+    const open = async () => {
+      if (cancelled) return;
+      try {
+        const r = await fetch(`${base}/api/events/ticket`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (r.status === 401) return; // session gone — the app handles re-login
+        if (!r.ok) throw new Error(`ticket ${r.status}`);
+        const { ticket } = await r.json() as { ticket: string };
+        if (cancelled) return;
+        es = new EventSource(`${base}/api/events?ticket=${encodeURIComponent(ticket)}`);
+        es.onmessage = onMessage;
+        es.onerror = () => {
+          // The ticket in the URL expires, so the browser's built-in reconnect
+          // would retry with a dead one: close and reconnect with a fresh ticket.
+          es?.close();
+          es = null;
+          if (!cancelled) retry = window.setTimeout(() => { void open(); }, 5_000);
+        };
+      } catch {
+        if (!cancelled) retry = window.setTimeout(() => { void open(); }, 15_000);
       }
     };
+    void open();
 
     return () => {
+      cancelled = true;
+      if (retry) window.clearTimeout(retry);
       Object.values(pending).forEach((id) => id && window.clearTimeout(id));
-      es.close();
+      es?.close();
     };
   }, []);
 }

@@ -78,3 +78,6 @@ tsc-now.txt
 # installer build artifacts
 updates/
 src-tauri/nsis/*.exe
+
+# Shared secret for internal server-to-server hops (generated at first boot).
+tenants/.internal-secret

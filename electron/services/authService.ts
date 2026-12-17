@@ -69,13 +69,14 @@ function logAudit(db: Database, log: {
   }
 }
 
-function queryUser(db: Database, whereClause: string, params: any[]): UserWithRole {
+function queryUser(db: Database, whereClause: string, params: any[]): AuthRow {
   const stmt = db.prepare(
     `SELECT u.id, u.username, u.email, u.password_hash, u.full_name, u.role_id,
             r.name as role_name, r.description as role_description,
             u.active, u.last_login, u.custom_pages, u.must_change_password,
             u.job_title,
-            u.created_at, u.updated_at, u.avatar_path
+            u.created_at, u.updated_at, u.avatar_path,
+            u.failed_login_attempts, u.locked_until, u.totp_enabled, u.totp_secret
      FROM users u
      JOIN roles r ON u.role_id = r.id
      ${whereClause}`
@@ -107,7 +108,53 @@ function queryUser(db: Database, whereClause: string, params: any[]): UserWithRo
     created_at: row[13] as string,
     updated_at: row[14] as string,
     avatar_path: row[15] as string | null,
-  };
+    // Internal auth state. Lockout and 2FA were silently skipped at login while
+    // these columns were missing from the SELECT. Never returned to a client:
+    // every public return path goes through toSafeUser().
+    failed_login_attempts: (row[16] as number | null) || 0,
+    locked_until: (row[17] as string | null) || null,
+    totp_enabled: !!(row[18]),
+    totp_secret: (row[19] as string | null) || null,
+  } as AuthRow;
+}
+
+/** A users row plus the auth-only columns that must never leave the server. */
+type AuthRow = UserWithRole & {
+  failed_login_attempts: number;
+  locked_until: string | null;
+  totp_enabled: boolean;
+  totp_secret: string | null;
+};
+
+/** Strip the password hash, the TOTP secret and lockout state before a user leaves the server. */
+function toSafeUser(user: UserWithRole): UserWithRole {
+  const {
+    password_hash: _p, failed_login_attempts: _f, locked_until: _l,
+    totp_secret: _s, ...safe
+  } = user as AuthRow;
+  // totp_enabled stays: it is a plain on/off flag the Settings page reads to
+  // show whether 2FA is active. The secret itself never leaves the server.
+  return safe as UserWithRole;
+}
+
+const LOCKOUT_THRESHOLD    = 5;
+const LOCKOUT_DURATION_MIN = 15;
+
+/** Count one failed credential (password or 2FA code); lock the account at the threshold. */
+function registerFailedAttempt(db: Database, user: AuthRow): { attempts: number; lockUntil: string | null } {
+  const attempts = (user.failed_login_attempts || 0) + 1;
+  const lockUntil = attempts >= LOCKOUT_THRESHOLD
+    ? new Date(Date.now() + LOCKOUT_DURATION_MIN * 60_000).toISOString()
+    : null;
+  db.run(
+    `UPDATE users SET failed_login_attempts = ?, locked_until = ? WHERE id = ?`,
+    [attempts, lockUntil, user.id],
+  );
+  return { attempts, lockUntil };
+}
+
+function isLocked(user: AuthRow): boolean {
+  return !!user.locked_until && new Date(user.locked_until).getTime() > Date.now();
 }
 
 
@@ -143,7 +190,7 @@ export class AuthService {
     
     
     
-    let user: UserWithRole | null = null;
+    let user: AuthRow | null = null;
     try {
       user = queryUser(db, 'WHERE u.username = ? AND u.active = 1', [username]);
     } catch {
@@ -170,10 +217,8 @@ export class AuthService {
     
     
     
-    const LOCKOUT_THRESHOLD    = 5;
-    const LOCKOUT_DURATION_MIN = 15;
-    const lockedUntil = (user as any).locked_until as string | null;
-    if (lockedUntil && new Date(lockedUntil).getTime() > Date.now()) {
+    const lockedUntil = user.locked_until;
+    if (isLocked(user)) {
       logAudit(db, {
         user_id: null, action: 'LOGIN_FAILED', entity_type: 'user',
         entity_id: user.id,
@@ -194,16 +239,9 @@ export class AuthService {
     const valid = await verifyPassword(password, passwordHash);
     if (!valid) {
       
-      const prev = ((user as any).failed_login_attempts as number | null) || 0;
-      const next = prev + 1;
-      let lockUntil: string | null = null;
-      if (next >= LOCKOUT_THRESHOLD) {
-        lockUntil = new Date(Date.now() + LOCKOUT_DURATION_MIN * 60_000).toISOString();
-      }
-      db.run(
-        `UPDATE users SET failed_login_attempts = ?, locked_until = ? WHERE id = ?`,
-        [next, lockUntil, user.id],
-      );
+      // An expired lock starts a fresh count instead of re-locking on the first miss.
+      if (user.locked_until) user.failed_login_attempts = 0;
+      const { attempts: next, lockUntil } = registerFailedAttempt(db, user);
       logAudit(db, {
         user_id: null,
         action: lockUntil ? 'ACCOUNT_LOCKED' : 'LOGIN_FAILED',
@@ -216,7 +254,10 @@ export class AuthService {
     }
 
     
-    if (((user as any).failed_login_attempts as number | null) || (user as any).locked_until) {
+    // With 2FA on, the password alone is not a successful login: the counter is
+    // cleared only after the code is accepted (loginVerify2FA), so wrong codes
+    // keep counting toward the lock.
+    if (!user.totp_enabled && (user.failed_login_attempts || user.locked_until)) {
       db.run(
         `UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = ?`,
         [user.id],
@@ -227,7 +268,7 @@ export class AuthService {
     
     
     
-    if ((user as any).totp_enabled) {
+    if (user.totp_enabled) {
       const challenge = issue2FAChallenge(user.id, ip);
       const dummy: LoginRequires2FA = { requires_2fa: true, challenge };
       
@@ -261,8 +302,7 @@ export class AuthService {
     });
 
     
-    const { password_hash: _, ...safeUser } = user;
-    return { token, user: safeUser as UserWithRole };
+    return { token, user: toSafeUser(user) };
   }
 
   static logout(db: Database, token: string, clientIp?: string): void {
@@ -312,8 +352,7 @@ export class AuthService {
       throw CommandError.unauthorized('Sesiune invalidă sau expirată');
     }
 
-    const { password_hash: _, ...safeUser } = user;
-    return safeUser as UserWithRole;
+    return toSafeUser(user);
   }
 
   static async changePassword(
@@ -436,7 +475,7 @@ export class AuthService {
     stmt.free();
     const secretBase32 = row.totp_secret as string | null;
     if (!secretBase32) throw CommandError.badRequest('Trebuie să apelați enable_2fa_start mai întâi');
-    if (!verifyTotp(secretBase32, code)) {
+    if (!verifyTotpOnce(user.id, secretBase32, code)) {
       throw CommandError.unauthorized('Cod 2FA invalid');
     }
     db.run('UPDATE users SET totp_enabled = 1 WHERE id = ?', [user.id]);
@@ -460,7 +499,7 @@ export class AuthService {
     const row = stmt.getAsObject() as any;
     stmt.free();
     if (!row.totp_enabled) throw CommandError.badRequest('2FA nu este activat');
-    if (!row.totp_secret || !verifyTotp(row.totp_secret as string, code)) {
+    if (!row.totp_secret || !verifyTotpOnce(user.id, row.totp_secret as string, code)) {
       throw CommandError.unauthorized('Cod 2FA invalid');
     }
     db.run('UPDATE users SET totp_enabled = 0, totp_secret = NULL WHERE id = ?', [user.id]);
@@ -490,13 +529,25 @@ export class AuthService {
     const user = queryUser(db, 'WHERE u.id = ? AND u.active = 1', [userId]);
     if (!user) throw CommandError.unauthorized('Utilizator invalid');
 
-    const secret = (user as any).totp_secret as string | null;
-    if (!secret || !verifyTotp(secret, code)) {
+    if (isLocked(user)) {
+      throw CommandError.unauthorized('Cont blocat temporar din cauza încercărilor eșuate. Încearcă mai târziu.');
+    }
+
+    const secret = user.totp_secret;
+    if (!secret || !user.totp_enabled || !verifyTotpOnce(user.id, secret, code)) {
+      // A wrong (or replayed) code counts toward the same lockout as a wrong
+      // password, so the 6-digit space can't be walked by re-logging in.
+      if (user.locked_until) user.failed_login_attempts = 0;
+      const { attempts, lockUntil } = registerFailedAttempt(db, user);
       logAudit(db, {
-        user_id: null, action: 'LOGIN_2FA_FAILED', entity_type: 'user',
-        entity_id: user.id, details: null, ip_address: ip,
+        user_id: null, action: lockUntil ? 'ACCOUNT_LOCKED' : 'LOGIN_2FA_FAILED', entity_type: 'user',
+        entity_id: user.id, details: JSON.stringify({ attempts, locked_until: lockUntil }), ip_address: ip,
       });
       throw CommandError.unauthorized('Cod 2FA invalid');
+    }
+
+    if (user.failed_login_attempts || user.locked_until) {
+      db.run(`UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = ?`, [user.id]);
     }
 
     const sessionId = uuidv4();
@@ -513,8 +564,7 @@ export class AuthService {
       entity_id: user.id, details: null, ip_address: ip,
     });
 
-    const { password_hash: _, ...safeUser } = user as any;
-    return { token, user: safeUser as UserWithRole };
+    return { token, user: toSafeUser(user) };
   }
 }
 
@@ -549,15 +599,35 @@ function consume2FAChallenge(challenge: string, ip: string | null): number | nul
   return entry.userId;
 }
 
-function verifyTotp(secretBase32: string, code: string): boolean {
-  if (!code || !/^\d{6}$/.test(code)) return false;
+const TOTP_PERIOD_S = 30;
+/** Highest TOTP time step already accepted, per user. A code is valid for up to
+ *  ~90s (window ±1), so without this a code seen once (shoulder-surfed, phished,
+ *  replayed from a proxy) could be used again. In-memory is enough: an entry only
+ *  matters for those ~90s. */
+const lastTotpStep = new Map<number, number>();
+
+/** Verify a code and burn it: the same or an older time step is refused afterwards. */
+function verifyTotpOnce(userId: number, secretBase32: string, code: string): boolean {
+  const step = matchTotpStep(secretBase32, code);
+  if (step === null) return false;
+  const last = lastTotpStep.get(userId);
+  if (last !== undefined && step <= last) return false;
+  lastTotpStep.set(userId, step);
+  return true;
+}
+
+/** Returns the absolute time step the code matched, or null when invalid. */
+function matchTotpStep(secretBase32: string, code: string): number | null {
+  if (!code || !/^\d{6}$/.test(code)) return null;
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const OTPAuth = require('otpauth');
   const totp = new OTPAuth.TOTP({
-    algorithm: 'SHA1', digits: 6, period: 30,
+    algorithm: 'SHA1', digits: 6, period: TOTP_PERIOD_S,
     secret: OTPAuth.Secret.fromBase32(secretBase32),
   });
-  
-  const delta = totp.validate({ token: code, window: 1 });
-  return delta !== null;
+
+  const now = Date.now();
+  const delta = totp.validate({ token: code, window: 1, timestamp: now });
+  if (delta === null) return null;
+  return Math.floor(now / 1000 / TOTP_PERIOD_S) + delta;
 }

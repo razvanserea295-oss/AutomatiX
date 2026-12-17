@@ -39,7 +39,7 @@ function getFsSandboxRoot(): string {
 
 
 
-function resolveSandboxPath(p: unknown): string {
+export function resolveSandboxPath(p: unknown): string {
   if (typeof p !== 'string' || p.length === 0) {
     throw CommandError.badRequest('path lipsă sau invalid');
   }
