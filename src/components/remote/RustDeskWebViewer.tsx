@@ -74,8 +74,8 @@ export default function RustDeskWebViewer({
     let conn: Awaited<ReturnType<typeof connect>> | null = null;
     const tenantSlug = getStorage(STORAGE_KEYS.TENANT_SLUG);
     const wsHint = tenantSlug
-      ? `wss://${host}/t/${tenantSlug}/ws/id`
-      : `wss://${host}/ws/id`;
+      ? `wss://${host}/t/${tenantSlug}/wsk/…/ws/id`
+      : `wss://${host}/wsk/…/ws/id`;
 
     setPhase('connecting');
     setStatusLine(`Conectare la ${wsHint}…`);
@@ -100,8 +100,13 @@ export default function RustDeskWebViewer({
 
     (async () => {
       try {
+        // The proxy only opens the id/relay sockets for a signed-in user. The
+        // RustDesk client builds `wss://${host}/ws/id` itself and can't send
+        // headers, so the short-lived ticket rides in the path, after the host.
+        const { ticket } = await apiCommand<{ ticket: string }>('get_remote_ws_ticket');
+        if (cancelled) return;
         conn = await connect({
-          host,
+          host: `${host}/wsk/${ticket}`,
           key: config.key,
           remoteId: rustdeskId.replace(/\s+/g, ''),
           remotePassword: password,

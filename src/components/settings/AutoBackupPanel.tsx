@@ -100,12 +100,20 @@ export default function AutoBackupPanel() {
     try {
       const token = getStorage(STORAGE_KEYS.TOKEN);
       if (!token) { toast.error('Sesiune expirată — autentifică-te din nou'); return; }
+      // Send the session in a header, not in the URL (URLs end up in proxy
+      // logs and browser history), then hand the file to the browser as a blob.
+      const r = await fetch(`${window.location.origin}/api/auto-backup/${encodeURIComponent(name)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!r.ok) throw new Error(r.status === 403 ? 'Necesită drepturi de administrator' : `Descărcare eșuată (${r.status})`);
+      const blobUrl = URL.createObjectURL(await r.blob());
       const a = document.createElement('a');
-      a.href = `${window.location.origin}/api/auto-backup/${encodeURIComponent(name)}?token=${encodeURIComponent(token)}`;
+      a.href = blobUrl;
       a.download = name;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
     } catch (e: unknown) {
       toast.error(getErrorMessage(e, 'Descărcare eșuată'));
     }

@@ -18,6 +18,10 @@ services:
       PROMIX_PORT: "3500"
       # Behind Caddy → read real client IPs from X-Forwarded-For.
       PROMIX_TRUST_PROXY: "1"
+      # Only these peers may set X-Forwarded-For. Caddy reaches the app from the
+      # compose network (a private address), so private ranges are trusted here;
+      # port 3500 is not published, so nothing else can connect directly.
+      PROMIX_TRUSTED_PROXIES: "loopback,uniquelocal"
       # Lock CORS to your public origin so a malicious site can't ride a
       # logged-in user's session.
       PROMIX_ALLOWED_ORIGINS: "https://${PROMIX_DOMAIN}"

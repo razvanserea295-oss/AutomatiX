@@ -42,3 +42,6 @@ test-results
 # OS
 .DS_Store
 Thumbs.db
+
+# Shared secret for internal server-to-server hops (generated at first boot).
+tenants/.internal-secret

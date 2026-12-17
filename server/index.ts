@@ -25,7 +25,7 @@ import './loadProjectEnv';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -67,6 +67,7 @@ import { registerLicense, instanceLicensed, ACTIVATION_ALLOWLIST } from './licen
 import { registerLeads } from './leads';
 import { registerRemoteSupportRoutes } from './remoteSupport';
 import { attachRustDeskWsProxy } from './rustdeskWsProxy';
+import { hopHeaders, trustedHop, forwardableHeaders, issueTicket, verifyTicket } from './internalHop';
 
 const PORT = parseInt(process.env.PROMIX_PORT || '3500', 10);
 const UPDATES_DIR = process.env.PROMIX_UPDATES_DIR || path.join(process.cwd(), 'updates');
@@ -107,7 +108,30 @@ const app = express();
 
 
 
-if (TRUST_PROXY) app.set('trust proxy', 1);
+// Which direct peers may speak for the client via X-Forwarded-For.
+// This used to be `1` ("trust whoever connects"). Because trust-proxy mode also
+// binds all interfaces, anyone who could reach the port directly (LAN) could send
+// any X-Forwarded-For and pick their own IP — a fresh rate-limit bucket per
+// request, or 127.0.0.1 to be exempted altogether. Now only named proxies are
+// believed. Default 'loopback' fits cloudflared / Caddy / nginx on this machine;
+// a proxy on another host or container must be listed in PROMIX_TRUSTED_PROXIES
+// (comma-separated IPs / CIDRs, or the express keywords loopback, linklocal,
+// uniquelocal).
+const TRUSTED_PROXIES = (process.env.PROMIX_TRUSTED_PROXIES || 'loopback')
+  .split(',').map(s => s.trim()).filter(Boolean);
+if (TRUST_PROXY) app.set('trust proxy', TRUSTED_PROXIES);
+
+/**
+ * The real client address. For a request forwarded by our own login broker or
+ * /t/<slug> proxy (proved by the shared secret) that is the IP they state;
+ * otherwise it is what Express derived from the trusted proxy chain.
+ */
+function clientIpOf(req: express.Request): string {
+  const hop = trustedHop(req.headers);
+  if (hop && hop.clientIp) return hop.clientIp;
+  return req.ip || req.socket.remoteAddress || '';
+}
+const rateKey = (req: express.Request): string => ipKeyGenerator(clientIpOf(req) || 'unknown');
 
 
 
@@ -239,7 +263,18 @@ app.use((req, res, next) => {
   if (fwd === '' || fwd[0] === '?') fwd = '/' + fwd;
   if (port === OWN_PORT) { req.url = fwd; return next(); } // host tenant — serve directly
   const proxyReq = http.request(
-    { hostname: '127.0.0.1', port, path: fwd, method: req.method, headers: { ...req.headers, host: `127.0.0.1:${port}` } },
+    {
+      hostname: '127.0.0.1', port, path: fwd, method: req.method,
+      // Hop-by-hop headers are dropped and re-derived by Node (no smuggling via a
+      // forwarded Transfer-Encoding/Connection); the firm's backend learns the
+      // real client IP through the authenticated hop headers, so its rate limit
+      // and audit log see the client instead of 127.0.0.1.
+      headers: {
+        ...forwardableHeaders(req.headers),
+        host: `127.0.0.1:${port}`,
+        ...hopHeaders('proxy', req.ip || req.socket.remoteAddress || ''),
+      },
+    },
     (proxyRes) => { res.writeHead(proxyRes.statusCode || 502, proxyRes.headers as Record<string, string | string[]>); proxyRes.pipe(res); },
   );
   proxyReq.on('error', () => { if (!res.headersSent) res.status(502).json({ code: 502, message: 'Firma este indisponibilă' }); });
@@ -257,6 +292,7 @@ const globalLimiter = rateLimit({
   max: 600,                 
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: rateKey,
 });
 const authLimiter = rateLimit({
   windowMs: 5 * 60_000,
@@ -264,12 +300,14 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: true,
-  // Loopback is trusted host context (the tenant-login broker fans a single
-  // external attempt out to each tenant's /api/cmd/login over 127.0.0.1, and
-  // local admin tools like restart-no-uac.ps1 log in over loopback). Skipping
-  // it keeps those internal hops from filling the real client's rate bucket.
-  // The external attempt is still limited by req.ip via the broker route below.
-  skip: (req) => { const ip = req.ip || ''; return ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1'; },
+  keyGenerator: rateKey,
+  // The tenant-login broker fans ONE external attempt out to each firm's
+  // /api/cmd/login, and that attempt was already counted on the broker route
+  // below — so the broker's own hop is not counted again. It is recognised by
+  // the shared secret, never by address: the old "skip 127.0.0.1" rule exempted
+  // anyone who could spoof X-Forwarded-For: 127.0.0.1. Local admin tools that
+  // log in over loopback are now rate-limited like everyone else.
+  skip: (req) => trustedHop(req.headers)?.kind === 'broker',
   message: { code: 429, message: 'Prea multe încercări. Așteaptă câteva minute.' },
 });
 
@@ -282,6 +320,7 @@ const tokenLimiter = rateLimit({
   max: 30,                  
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: rateKey,
   message: { code: 429, message: 'Prea multe încercări. Așteaptă un minut.' },
 });
 
@@ -358,13 +397,43 @@ app.get('/api/tenants', (_req, res) => {
 
 
 
-app.get('/api/events', (req, res) => {
-  const token = (req.query.token as string) || '';
+// EventSource cannot send an Authorization header, so the stream URL used to
+// carry the 24h session token (?token=…) — which then sits in proxy/access logs
+// and browser history. The client now trades its session (sent in a header) for
+// a 60-second ticket that is only good for opening this stream, on this firm.
+const SSE_TICKET_PURPOSE = `sse:${PORT}`;
+app.post('/api/events/ticket', tokenLimiter, (req, res) => {
+  const token = req.headers.authorization?.replace(/^Bearer\s+/i, '') || '';
   if (!token) { res.status(401).json({ message: 'token required' }); return; }
-  let user;
-  try { user = AuthService.validateSession(getServerDb(), token); }
-  catch { res.status(401).json({ message: 'invalid token' }); return; }
-  if (!user) { res.status(401).json({ message: 'invalid token' }); return; }
+  try {
+    const user = AuthService.validateSession(getServerDb(), token);
+    res.set('Cache-Control', 'no-store');
+    res.json({ ticket: issueTicket(SSE_TICKET_PURPOSE, user.id, 60_000) });
+  } catch { res.status(401).json({ message: 'invalid token' }); }
+});
+
+app.get('/api/events', (req, res) => {
+  const ticket = typeof req.query.ticket === 'string' ? req.query.ticket : '';
+  const token = typeof req.query.token === 'string' ? req.query.token : '';
+  let user: { id: number } | null = null;
+  if (ticket) {
+    const uid = Number(verifyTicket(SSE_TICKET_PURPOSE, ticket));
+    if (Number.isInteger(uid) && uid > 0) {
+      // The ticket proves who asked; make sure the account is still active.
+      try {
+        const st = getServerDb().prepare('SELECT id FROM users WHERE id = ? AND active = 1');
+        st.bind([uid]);
+        if (st.step()) user = { id: uid };
+        st.free();
+      } catch { user = null; }
+    }
+  } else if (token) {
+    // Legacy path for a client still running the previous frontend bundle.
+    try { user = AuthService.validateSession(getServerDb(), token); } catch { user = null; }
+  } else {
+    res.status(401).json({ message: 'ticket required' }); return;
+  }
+  if (!user) { res.status(401).json({ message: 'invalid ticket' }); return; }
 
   const teardown = sseSubscribe(user.id, res);
 
@@ -470,7 +539,11 @@ app.use('/ai', (req, res) => {
   
   const isWriteMethod = req.method !== 'GET' && req.method !== 'HEAD';
   const bodyStr = isWriteMethod ? JSON.stringify(req.body || {}) : '';
-  const headers = { ...req.headers, host: `127.0.0.1:${AI_PORT}` };
+  // Never forward the client's Transfer-Encoding/Connection: the body is
+  // re-serialised below with an explicit Content-Length, and sending both lets
+  // the AI service disagree with us about where the request ends (smuggling).
+  const headers: Record<string, string | string[]> = { ...forwardableHeaders(req.headers), host: `127.0.0.1:${AI_PORT}` };
+  delete headers['content-length'];
   if (isWriteMethod) {
     headers['content-length'] = Buffer.byteLength(bodyStr).toString();
     headers['content-type'] = 'application/json';
@@ -546,9 +619,12 @@ const LANDING_HOSTS = new Set(
     .split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
 );
 function axHostOf(req: express.Request): string {
-  const xfh = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim();
-  const h = xfh || req.headers.host || req.hostname || '';
-  return h.toLowerCase().split(':')[0];
+  // req.hostname honours X-Forwarded-Host only when the request really came
+  // through a trusted proxy. Reading the header directly let any client pick
+  // which HTML shell a given URL returns (cache-poisoning primitive).
+  let h = '';
+  try { h = req.hostname || ''; } catch { h = ''; }
+  return h.toLowerCase();
 }
 function wantsLanding(req: express.Request): boolean {
   return LANDING_HOSTS.size > 0 && LANDING_HOSTS.has(axHostOf(req));
@@ -823,9 +899,10 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
     try {
       const r = await fetch(`http://127.0.0.1:${port}/api/cmd/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // clientIp flows into the tenant's audit log / lockout accounting.
-        body: JSON.stringify({ username, password, clientIp: req.ip }),
+        // The hop headers carry the real client IP (audit log, 2FA challenge
+        // binding) and mark this as the broker's already-rate-limited attempt.
+        headers: { 'Content-Type': 'application/json', ...hopHeaders('broker', clientIpOf(req)) },
+        body: JSON.stringify({ username, password }),
       });
       if (r.status === 200) {
         // 200 = this tenant owns the user. Body is either {token,user} or the
@@ -891,7 +968,7 @@ app.post('/api/cmd/:command',
     
     
     const token = headerToken || body.token || '';
-    const args = { ...body, token, client_ip: req.ip };
+    const args = { ...body, token, client_ip: clientIpOf(req) };
 
     // ── Per-tenant license gate ──────────────────────────────────────────────
     // Until this instance has a valid, non-revoked license, only the activation
@@ -1120,7 +1197,14 @@ async function main() {
   startBackupScheduler();
 
   const httpServer = http.createServer(app);
-  attachRustDeskWsProxy(httpServer);
+  attachRustDeskWsProxy(httpServer, {
+    // Same rule as CORS, plus plain same-origin (LAN installs have no allowlist).
+    isAllowedOrigin: (origin, hostHeader) => {
+      if (CORS_ALLOW_ALL || EFFECTIVE_ORIGINS.has(origin) || isLoopbackOrigin(origin)) return true;
+      try { return !!hostHeader && new URL(origin).host.toLowerCase() === hostHeader.toLowerCase(); }
+      catch { return false; }
+    },
+  });
 
   httpServer.listen(PORT, BIND_HOST, () => {
     console.log(`[server] automatiX server running on http://${BIND_HOST}:${PORT}`);
@@ -1134,7 +1218,7 @@ async function main() {
     if (CORS_ALLOW_ALL) logger.warn('[server] ⚠  CORS: PROMIX_ALLOWED_ORIGINS contains "*" — ALL origins allowed. Dev/diagnostic only; lock this down before production.');
     else if (ALLOWED_ORIGINS.length > 0) console.log(`[server] CORS allowlist: ${ALLOWED_ORIGINS.join(', ')} (+ loopback)`);
     else console.log('[server] CORS: strict (same-origin + loopback only). Set PROMIX_ALLOWED_ORIGINS for cross-origin web clients.');
-    if (TRUST_PROXY) console.log('[server] Trust-proxy mode: ON (X-Forwarded-For honored)');
+    if (TRUST_PROXY) console.log(`[server] Trust-proxy mode: ON (X-Forwarded-For honored only from: ${TRUSTED_PROXIES.join(', ')}). If every user shows the proxy's IP, add the proxy to PROMIX_TRUSTED_PROXIES.`);
     logServerEvent('STARTUP', `server listening on ${BIND_HOST}:${PORT} (v${APP_VERSION})`);
   });
 
